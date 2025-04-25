@@ -1,5 +1,5 @@
 import { Preferences } from '@capacitor/preferences';
-import axiosClient from './axiosClient';
+import { apiClient } from './apiClient';
 
 const AUTH_TOKEN_KEY = 'auth_token';
 
@@ -16,8 +16,7 @@ export interface LoginResponse {
 export const authService = {
   async login(credentials: LoginRequest): Promise<LoginResponse> {
     try {
-      const response = await axiosClient.post('/login', credentials);
-      const data = response.data;
+      const data = await apiClient.post('/login', credentials);
       if (data.user_api_hash) {
         await this.saveToken(data.user_api_hash);
         return { token: data.user_api_hash };
@@ -28,8 +27,8 @@ export const authService = {
         throw new Error('No authentication token in response');
       }
     } catch (error: any) {
-        console.error('Login error:', error);
-      throw new Error(error.response?.data?.message || 'Login failed');
+      console.error('Login error:', error);
+      throw new Error(error.message || 'Login failed');
     }
   },
 
@@ -42,7 +41,7 @@ export const authService = {
 
   async getToken(): Promise<string | null> {
     const { value } = await Preferences.get({ key: AUTH_TOKEN_KEY });
-    return value;
+    return value || null;
   },
 
   async isAuthenticated(): Promise<boolean> {

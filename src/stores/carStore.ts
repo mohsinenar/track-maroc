@@ -1,7 +1,7 @@
 import { defineStore } from 'pinia';
 import { ref } from 'vue';
 import { authService } from '@/services/authService';
-import axiosClient from '@/services/axiosClient';
+import { apiClient } from '@/services/apiClient';
 
 export const useCarStore = defineStore('carStore', () => {
   const groups = ref([]);
@@ -18,10 +18,10 @@ export const useCarStore = defineStore('carStore', () => {
         loading.value = false;
         return;
       }
-      const response = await axiosClient.get('/get_devices', {
+      const data = await apiClient.get('/get_devices', {
         params: { user_api_hash: token }
       });
-      groups.value = response.data;
+      groups.value = data;
     } catch (err: any) {
       error.value = err.message || 'Failed to load cars';
     } finally {

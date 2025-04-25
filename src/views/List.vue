@@ -76,7 +76,8 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted, computed } from 'vue';
+import { computed, ref, onMounted } from 'vue';
+import { useCarStore } from '@/stores/carStore';
 import { 
   IonPage, 
   IonHeader, 
@@ -95,47 +96,17 @@ import {
   IonSegment,
   IonSegmentButton
 } from '@ionic/vue';
-import { authService } from '@/services/authService';
-import axiosClient from '@/services/axiosClient';
 import { carOutline, carSportOutline, pauseCircleOutline, powerOutline, speedometer, locationOutline } from 'ionicons/icons';
 
-const groups = ref([]);
-const loading = ref(true);
-const error = ref('');
 const search = ref('');
 const statusFilter = ref('all');
 
-const fetchCars = async () => {
-  loading.value = true;
-  error.value = '';
-  try {
-    const token = await authService.getToken();
-    if (!token) {
-      error.value = 'Authentication required';
-      loading.value = false;
-      return;
-    }
-    axiosClient.get('/get_devices', {
-      params: {
-        user_api_hash: token
-      }
-    })
-    .then(response => {
-      const data = response.data;
-      groups.value = data;
-      loading.value = false;
-    })
-    .catch(err => {
-      error.value = `Failed to fetch cars: ${err.message}`;
-      loading.value = false;
-    });
-  } catch (err: any) {
-    error.value = err.message || 'Failed to load cars';
-    loading.value = false;
-  }
-};
+const carStore = useCarStore();
+const { groups, loading, error, fetchCars } = carStore;
 
-onMounted(fetchCars);
+onMounted(() => {
+  if (!groups.length) fetchCars();
+});
 
 const getStatusColor = (status: string) => {
   if (status === 'online') return '#2dd36f'; // green
@@ -165,23 +136,22 @@ const onSearchInput = (event: any) => {
 };
 
 const filteredGroups = computed(() => {
-  let filtered = groups.value.map(group => ({ ...group }));
+  let filtered = groups.map(group => ({ ...group }));
   if (search.value.trim()) {
     const term = search.value.trim().toLowerCase();
     filtered = filtered
       .map(group => ({
         ...group,
-        items: (group.items || []).filter((car: any) => (car.name || '').toLowerCase().includes(term))
+        items: (group.items || []).filter((car) => (car.name || '').toLowerCase().includes(term))
       }));
   }
   if (statusFilter.value !== 'all') {
     filtered = filtered
       .map(group => ({
         ...group,
-        items: (group.items || []).filter((car: any) => car.online === statusFilter.value)
+        items: (group.items || []).filter((car) => car.online === statusFilter.value)
       }));
   }
-  // Only return groups with at least one car
   return filtered.filter(group => group.items && group.items.length > 0);
 });
 </script>

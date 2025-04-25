@@ -14,12 +14,20 @@
         </ion-item>
       </ion-list>
     </ion-content>
+    <ion-footer>
+      <ion-toolbar>
+        <ion-button expand="block" color="danger" @click="logout">
+          <ion-icon name="log-out-outline" slot="start"></ion-icon>
+          Logout
+        </ion-button>
+      </ion-toolbar>
+    </ion-footer>
   </ion-menu>
 </template>
 
 <script lang="ts">
 import { defineComponent, computed } from 'vue';
-import { useRoute } from 'vue-router';
+import { useRoute, useRouter } from 'vue-router';
 import {
   IonMenu,
   IonHeader,
@@ -33,6 +41,8 @@ import {
   menuController
 } from '@ionic/vue';
 import { homeOutline, mapOutline, listOutline, documentTextOutline } from 'ionicons/icons';
+import { logOutOutline } from 'ionicons/icons';
+import { authService } from '@/services/authService';
 
 export default defineComponent({
   name: 'SideMenu',
@@ -49,6 +59,7 @@ export default defineComponent({
   },
   setup() {
     const route = useRoute();
+    const router = useRouter();
     
     const menuItems = [
       { title: 'Home', path: '/home', icon: homeOutline },
@@ -65,10 +76,18 @@ export default defineComponent({
       menuController.close();
     };
 
+    const logout = async () => {
+      await authService.logout?.(); // If you have a logout method
+      router.replace('/login');
+      menuController.close();
+    };
+
     return {
       menuItems,
       isActive,
-      closeMenu
+      closeMenu,
+      logout,
+      logOutOutline
     };
   }
 });

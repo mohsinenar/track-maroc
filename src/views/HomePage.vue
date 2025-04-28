@@ -11,83 +11,103 @@
     <ion-content :fullscreen="true">
       <ion-grid>
         <!-- Status Cards Row -->
-        <ion-row>
+        <ion-row class="status-row">
           <ion-col size="12">
-            <ion-card class="simple-status-card">
-              <ion-card-content>
-                <ion-label>Total véhicules : <b>{{ totalVehicules }}</b></ion-label>
-              </ion-card-content>
-            </ion-card>
+            <div class="status-ui-card total horizontal">
+              <div class="status-icon-circle total">
+                <ion-icon :icon="carSportOutline" />
+                <span class="status-dot total"></span>
+              </div>
+              <div class="status-text">
+                <div class="status-count">{{ totalVehicules }}</div>
+                <div class="status-label">Total véhicules</div>
+              </div>
+            </div>
           </ion-col>
-          <ion-col size="4">
-            <ion-card class="simple-status-card">
-              <ion-card-content>
-                <ion-label>En marche : <b>{{ onlineCount }}</b></ion-label>
-              </ion-card-content>
-            </ion-card>
+          <ion-col size="12">
+            <div class="status-ui-card marche horizontal">
+              <div class="status-icon-circle marche">
+                <ion-icon :icon="carSportOutline" />
+                <span class="status-dot marche"></span>
+              </div>
+              <div class="status-text">
+                <div class="status-count">{{ onlineCount }}</div>
+                <div class="status-label">En marche</div>
+              </div>
+            </div>
           </ion-col>
-          <ion-col size="4">
-            <ion-card class="simple-status-card">
-              <ion-card-content>
-                <ion-label>En parking : <b>{{ ackCount }}</b></ion-label>
-              </ion-card-content>
-            </ion-card>
+          <ion-col size="12">
+            <div class="status-ui-card parking horizontal">
+              <div class="status-icon-circle parking">
+                <ion-icon :icon="pauseCircleOutline" />
+                <span class="status-dot parking"></span>
+              </div>
+              <div class="status-text">
+                <div class="status-count">{{ ackCount }}</div>
+                <div class="status-label">En parking</div>
+              </div>
+            </div>
           </ion-col>
-          <ion-col size="4">
-            <ion-card class="simple-status-card">
-              <ion-card-content>
-                <ion-label>Arrêté : <b>{{ offlineCount }}</b></ion-label>
-              </ion-card-content>
-            </ion-card>
+          <ion-col size="12">
+            <div class="status-ui-card stop horizontal">
+              <div class="status-icon-circle stop">
+                <ion-icon :icon="powerOutline" />
+                <span class="status-dot stop"></span>
+              </div>
+              <div class="status-text">
+                <div class="status-count">{{ offlineCount }}</div>
+                <div class="status-label">Arrêté</div>
+              </div>
+            </div>
           </ion-col>
         </ion-row>
         <!-- Main Navigation Cards -->
         <ion-row>
-          <ion-col size="6" size-md="4">
-            <ion-card button class="card-bg nav-card" @click="goTo('/list')" :style="{ backgroundImage: `url('/list-cars.jpg')` }">
-              <ion-card-content class="card-vertical">
-                <ion-icon :icon="carSportOutline" class="card-icon-top" />
-                <ion-label class="card-label">Liste</ion-label>
+          <ion-col size="12">
+            <ion-card button class="dark-nav-card" @click="goTo('/list')" :style="{ backgroundImage: `url('/list-cars.jpg')` }">
+              <ion-card-content class="dark-card-content">
+                <ion-icon :icon="carSportOutline" class="dark-card-icon" />
+                <ion-label class="dark-card-label">Liste</ion-label>
               </ion-card-content>
             </ion-card>
           </ion-col>
-          <ion-col size="6" size-md="4">
-            <ion-card button class="card-bg nav-card" @click="goTo('/map')" :style="{ backgroundImage: `url('/bg.jpeg')` }">
-              <ion-card-content class="card-vertical">
-                <ion-icon :icon="mapOutline" class="card-icon-top" />
-                <ion-label class="card-label">Carte</ion-label>
+          <ion-col size="12">
+            <ion-card button class="dark-nav-card" @click="goTo('/map')" :style="{ backgroundImage: `url('/map.png')` }">
+              <ion-card-content class="dark-card-content">
+                <ion-icon :icon="mapOutline" class="dark-card-icon" />
+                <ion-label class="dark-card-label">Carte</ion-label>
               </ion-card-content>
             </ion-card>
           </ion-col>
-          <ion-col size="6" size-md="4">
-            <ion-card button class="card-bg nav-card" @click="goTo('/events')" :style="{ backgroundImage: `url('/events.png')` }">
-              <ion-card-content class="card-vertical">
-                <ion-icon :icon="calendarOutline" class="card-icon-top" />
-                <ion-label class="card-label">Événements</ion-label>
+          <ion-col size="12">
+            <ion-card button class="dark-nav-card" @click="goTo('/events')" :style="{ backgroundImage: `url('/events.png')` }">
+              <ion-card-content class="dark-card-content">
+                <ion-icon :icon="calendarOutline" class="dark-card-icon" />
+                <ion-label class="dark-card-label">Événements</ion-label>
               </ion-card-content>
             </ion-card>
           </ion-col>
-          <ion-col size="6" size-md="4">
-            <ion-card button class="card-bg nav-card" @click="goTo('/historique')" :style="{ backgroundImage: `url('/history.png')` }">
-              <ion-card-content class="card-vertical">
-                <ion-icon :icon="timeOutline" class="card-icon-top" />
-                <ion-label class="card-label">Historique</ion-label>
+          <ion-col size="12">
+            <ion-card button class="dark-nav-card" @click="goTo('/historique')" :style="{ backgroundImage: `url('/history.png')` }">
+              <ion-card-content class="dark-card-content">
+                <ion-icon :icon="timeOutline" class="dark-card-icon" />
+                <ion-label class="dark-card-label">Historique</ion-label>
               </ion-card-content>
             </ion-card>
           </ion-col>
-          <ion-col size="6" size-md="4">
-            <ion-card button class="card-bg nav-card" @click="goTo('/rapports')" :style="{ backgroundImage: `url('/rapports.png')` }">
-              <ion-card-content class="card-vertical">
-                <ion-icon :icon="barChartOutline" class="card-icon-top" />
-                <ion-label class="card-label">Rapports</ion-label>
+          <ion-col size="12">
+            <ion-card button class="dark-nav-card" @click="goTo('/rapports')" :style="{ backgroundImage: `url('/rapports.png')` }">
+              <ion-card-content class="dark-card-content">
+                <ion-icon :icon="barChartOutline" class="dark-card-icon" />
+                <ion-label class="dark-card-label">Rapports</ion-label>
               </ion-card-content>
             </ion-card>
           </ion-col>
-          <ion-col size="6" size-md="4">
-            <ion-card button class="card-bg nav-card" @click="contactSupport" :style="{ backgroundImage: `url('/support.png')` }">
-              <ion-card-content class="card-vertical">
-                <ion-icon :icon="logoWhatsapp" class="card-icon-top" color="success" />
-                <ion-label class="card-label">Support</ion-label>
+          <ion-col size="12">
+            <ion-card button class="dark-nav-card" @click="contactSupport" :style="{ backgroundImage: `url('/support.png')` }">
+              <ion-card-content class="dark-card-content">
+                <ion-icon :icon="logoWhatsapp" class="dark-card-icon" />
+                <ion-label class="dark-card-label">Support</ion-label>
               </ion-card-content>
             </ion-card>
           </ion-col>
@@ -122,89 +142,139 @@ function contactSupport() {
 </script>
 
 <style scoped>
-.simple-status-card {
-  border-radius: 12px;
-  margin-bottom: 10px;
-  box-shadow: none;
-  background: #fff;
-  color: #222;
+.status-row {
+  margin-bottom: 18px;
 }
-.status-card {
-  border-radius: 16px;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.07);
-  margin-bottom: 12px;
+.status-ui-card {
+  background: #1e1e1e; /* Dark background instead of white */
+  border-radius: 18px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 12px 0 10px 0;
+  position: relative;
+  min-height: 120px;
+  transition: box-shadow 0.2s;
 }
-.status-content {
+.status-ui-card:hover {
+  box-shadow: 0 4px 16px rgba(0,0,0,0.25);
+}
+.status-icon-circle {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
   display: flex;
   align-items: center;
-  gap: 16px;
-  padding: 18px 10px;
+  justify-content: center;
+  margin-bottom: 10px;
+  position: relative;
+  font-size: 1.7em;
+  background: #2a2a2a; /* Darker background for icon circles */
+}
+.status-icon-circle.total {
+  background: rgba(56, 128, 255, 0.2);
+  color: #3880ff;
+}
+.status-icon-circle.marche {
+  background: rgba(45, 211, 111, 0.2);
+  color: #2dd36f;
+}
+.status-icon-circle.parking {
+  background: rgba(255, 196, 9, 0.2);
+  color: #ffc409;
+}
+.status-icon-circle.stop {
+  background: rgba(235, 68, 90, 0.2);
+  color: #eb445a;
+}
+.status-dot {
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  box-shadow: 0 0 8px rgba(0,0,0,0.12);
+  animation: pulse 1.2s infinite;
+}
+.status-dot.marche {
+  background: #2dd36f;
+}
+.status-dot.parking {
+  background: #ffc409;
+}
+.status-dot.stop {
+  background: #eb445a;
+}
+@keyframes pulse {
+  0% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.3); opacity: 0.7; }
+  100% { transform: scale(1); opacity: 1; }
+}
+.status-count {
+  font-size: 2.1em;
+  font-weight: 700;
+  margin-bottom: 2px;
+  color: #ffffff; /* White text instead of dark */
 }
 .status-label {
   font-size: 1em;
-  color: #666;
+  color: #a0a0a0; /* Light gray instead of dark gray */
+  font-weight: 500;
+  margin-top: 2px;
 }
-.status-count {
-  font-size: 1.5em;
-  font-weight: bold;
-  color: #222;
-}
-.online {
-  color: #2dd36f;
-  background: #e6f9ef;
-}
-.ack {
-  color: #ffc409;
-  background: #fffbe6;
-}
-.offline {
-  color: #eb445a;
-  background: #fde8ea;
-}
-.total {
-  color: #3880ff;
-  background: #e6f0fd;
-}
-.total-card {
-  margin-bottom: 18px;
-}
-.card-bg {
+.dark-nav-card {
   background-size: cover;
   background-position: center;
-  position: relative;
+  border-radius: 12px;
   color: #fff;
+  text-align: center;
+  margin-bottom: 12px;
+  box-shadow: none;
+  position: relative;
   overflow: hidden;
-  min-height: 110px;
 }
-.card-bg::before {
+.dark-nav-card::before {
   content: '';
   position: absolute;
-  inset: 0;
-  background: rgba(0,0,0,0.38);
-  z-index: 0;
-}
-.card-vertical, .card-label, .card-icon-top {
-  position: relative;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.65); /* Darker overlay */
   z-index: 1;
 }
-.card-vertical {
+.dark-card-content {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  min-height: 90px;
-  padding: 18px 0;
+  padding: 20px 0;
+  position: relative;
+  z-index: 2; /* Ensure content stays above overlay */
 }
-.card-icon-top {
-  margin-bottom: 6px;
-  font-size: 2.2em;
+.dark-card-icon {
+  font-size: 2.5em;
+  margin-bottom: 10px;
+  color: #fff;
 }
-.card-label {
-  font-size: 0.95em;
-  margin-top: 0;
-  font-weight: 500;
+.dark-card-label {
+  font-size: 1.3em;
+  font-weight: bold;
+  color: #fff;
+  text-align: center;
 }
-.nav-card {
-  margin-bottom: 8px;
+.status-ui-card.horizontal {
+  flex-direction: row;
+  justify-content: flex-start;
+  padding: 15px 20px;
+  min-height: auto;
+}
+.status-text {
+  margin-left: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
 }
 </style>

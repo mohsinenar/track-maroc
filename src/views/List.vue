@@ -32,21 +32,18 @@
       </ion-toolbar>
     </ion-header>
     <ion-content :fullscreen="true">
-      <div v-if="loading" class="ion-padding ion-text-center">
+      <div v-if="loading || error" class="ion-padding ion-text-center">
         <ion-spinner></ion-spinner>
         <p>Loading cars...</p>
       </div>
       <ion-list v-else class="car-list sleek-list">
         <template v-for="(group, gIdx) in filteredGroups" :key="group.id || gIdx">
-          <ion-item-divider class="group-divider">
-            <ion-label><strong>{{ group.name }}</strong></ion-label>
-          </ion-item-divider>
-          <div v-for="(car, cIdx) in group.items" :key="car.id || cIdx" class="sleek-car-card">
+          <ion-item v-for="(car, cIdx) in group.items" :key="car.id || cIdx" class="sleek-car-card">
             <div class="car-status-bar" :style="{ background: getStatusColor(car.online) }"></div>
             <div class="car-card-content">
               <div class="car-card-header">
-                <ion-icon :icon="getStatusIcon(car.online)" class="car-status-icon" :style="{ color: getStatusColor(car.online) }" />
                 <span class="car-name">{{ car.name || car.title }}</span>
+                <ion-icon :icon="getStatusIcon(car.online)" class="car-status-icon" :style="{ color: getStatusColor(car.online) }" />
                 <span class="car-status-label" :style="{ color: getStatusColor(car.online) }">{{ getStatusLabel(car.online) }}</span>
               </div>
               <div class="car-card-details">
@@ -60,7 +57,7 @@
                 </div>
               </div>
             </div>
-          </div>
+          </ion-item>
         </template>
         <ion-item v-if="groups.length === 0">
           <ion-label class="ion-text-center">
@@ -68,9 +65,6 @@
           </ion-label>
         </ion-item>
       </ion-list>
-      <ion-text color="danger" v-if="error" class="ion-padding ion-text-center">
-        <p>{{ error }}</p>
-      </ion-text>
     </ion-content>
   </ion-page>
 </template>
@@ -91,7 +85,7 @@ import {
   IonLabel,
   IonSpinner,
   IonText,
-  IonAvatar,
+  IonSearchbar,
   IonIcon,
   IonSegment,
   IonSegmentButton
@@ -159,13 +153,6 @@ const filteredGroups = computed(() => {
 <style scoped>
 .sleek-list {
   padding: 0 0.5rem;
-}
-.group-divider {
-  margin-top: 18px;
-  background: var(--ion-color-light, #f6f8fa);
-  border-radius: 8px 8px 0 0;
-  font-size: 1.05em;
-  letter-spacing: 0.5px;
 }
 .sleek-car-card {
   display: flex;

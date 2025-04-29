@@ -38,7 +38,7 @@
       </div>
       <ion-list v-else class="car-list sleek-list">
         <template v-for="(group, gIdx) in filteredGroups" :key="group.id || gIdx">
-          <ion-item v-for="(car, cIdx) in group.items" :key="car.id || cIdx" class="sleek-car-card">
+          <ion-item v-for="(car, cIdx) in group.items" :key="car.id || cIdx" class="sleek-car-card" @click="openCarModal(car)">
             <div class="car-status-bar" :style="{ background: getStatusColor(car.online) }"></div>
             <div class="car-card-content">
               <div class="car-card-header">
@@ -65,6 +65,9 @@
           </ion-label>
         </ion-item>
       </ion-list>
+      
+      <!-- Car Modal Component -->
+      <car-modal :is-open="isModalOpen" :car="selectedCar" @update:is-open="isModalOpen = $event" />
     </ion-content>
   </ion-page>
 </template>
@@ -91,9 +94,12 @@ import {
   IonSegmentButton
 } from '@ionic/vue';
 import { carOutline, carSportOutline, pauseCircleOutline, powerOutline, speedometer, locationOutline } from 'ionicons/icons';
+import CarModal from '@/components/CarModal.vue';
 
 const search = ref('');
 const statusFilter = ref('all');
+const isModalOpen = ref(false);
+const selectedCar = ref(null);
 
 const carStore = useCarStore();
 const { groups, loading, error, fetchCars } = carStore;
@@ -148,6 +154,11 @@ const filteredGroups = computed(() => {
   }
   return filtered.filter(group => group.items && group.items.length > 0);
 });
+
+const openCarModal = (car) => {
+  selectedCar.value = car;
+  isModalOpen.value = true;
+};
 </script>
 
 <style scoped>

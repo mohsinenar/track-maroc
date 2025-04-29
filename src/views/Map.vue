@@ -8,16 +8,31 @@
         <ion-title>Map</ion-title>
       </ion-toolbar>
     </ion-header>
-
-    <ion-content :fullscreen="true" >
+    <ion-content :fullscreen="true">
       <div class="map-container">
         <l-map ref="map" v-model:zoom="zoom" :center="center" :use-global-leaflet="false" @ready="onMapReady">
-          <l-tile-layer url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png" layer-type="base" name="OpenStreetMap"></l-tile-layer>
-          
+          <l-tile-layer
+          url="https://mt0.google.com/vt/lyrs=y&hl=en&x={x}&y={y}&z={z}&s=Ga"
+          layer-type="base"
+          name="Google Satellite Imagery"
+          key="Google Satellite Imagery"
+      ></l-tile-layer>
+          <!-- Car markers -->
           <l-marker v-for="car in cars" :key="car.id" :lat-lng="[car.lat, car.lng]" @click="openCarModal(car)">
             <l-icon :icon-url="getCarIcon(car)" :icon-size="[30, 30]" :icon-anchor="[15, 15]"></l-icon>
             <l-tooltip>{{ car.name }}</l-tooltip>
           </l-marker>
+          
+          <!-- Car trails -->
+          <l-polyline 
+            v-for="car in cars" 
+            :key="`trail-${car.id}`" 
+            :lat-lngs="getCarTrail(car)"
+            :color="getCarTrailColor(car)"
+            :weight="3"
+            :opacity="0.7"
+            @click="openCarModal(car)">
+          </l-polyline>
         </l-map>
       </div>
 
@@ -43,7 +58,7 @@ import CarModal from '@/components/CarModal.vue';
 import "leaflet/dist/leaflet.css";
 
 // Import Vue Leaflet components
-import { LMap, LTileLayer, LMarker, LIcon, LTooltip } from '@vue-leaflet/vue-leaflet';
+import { LMap, LTileLayer, LMarker, LIcon, LTooltip, LPolyline } from '@vue-leaflet/vue-leaflet';
 
 const map = ref(null);
 const zoom = ref(6);
@@ -58,29 +73,55 @@ const { groups, loading, error, fetchCars } = carStore;
 
 
 const cars = computed(() => {
-  if (!groups.value || !Array.isArray(groups.value)) {
+  if (!carStore.groups) {
+    console.debug('Groups is undefined or null');
     return [];
   }
-  return groups.value.flatMap(group => (group.items || []));
+  
+  if (!Array.isArray(carStore.groups)) {
+    console.error('Invalid groups data (not an array):', carStore.groups);
+    return [];
+  }
+  
+  const allCars = carStore.groups.flatMap(group => {
+    if (!group.items || !Array.isArray(group.items)) {
+      console.warn('Group missing items array:', group);
+      return [];
+    }
+    return group.items;
+  });
+  
+  console.log(`Found ${allCars.length} cars across all groups`);
+  return allCars;
 });
 
 onMounted(async () => {
-  if (!groups.value?.length) {
-    await fetchCars();
+  if (!carStore.groups?.length) {
+    console.log('Fetching cars data for map...');
+    await carStore.fetchCars();
+    console.log('After fetch, groups data:', JSON.stringify(carStore.groups).slice(0, 300) + '...');
   }
+  
+  // Force re-evaluation of cars computed property
+  setTimeout(() => {
+    console.log('Cars data available for map:', cars.value.length);
+    if (cars.value.length > 0) {
+      console.log('First car sample:', JSON.stringify(cars.value[0]).slice(0, 300) + '...');
+    }
+  }, 1000);
 });
 
 // Map ready callback
 const onMapReady = () => {
   // Fit bounds to car markers if there are cars
-  if (cars.value.length) {
+  if (cars.value && cars.value.length) {
     fitMapToCars();
   }
 };
 
 // Fit map to all car markers
 const fitMapToCars = () => {
-  if (map.value && cars.value.length) {
+  if (map.value && cars.value && cars.value.length) {
     const bounds = [];
     
     for (const car of cars.value) {
@@ -115,6 +156,38 @@ const getCarIcon = (car) => {
 const openCarModal = (car) => {
   selectedCar.value = car;
   isModalOpen.value = true;
+};
+
+// Get car trail for a given car
+const getCarTrail = (car) => {
+  if (!car || !car.tail || !Array.isArray(car.tail) || car.tail.length === 0) {
+    return [];
+  }
+  
+  // Convert the tail coordinates from strings to numbers and create lat-lng pairs
+  return car.tail.map(point => {
+    // Handle both string and number formats for coordinates
+    const lat = typeof point.lat === 'string' ? parseFloat(point.lat) : point.lat;
+    const lng = typeof point.lng === 'string' ? parseFloat(point.lng) : point.lng;
+    
+    return [lat, lng];
+  });
+};
+
+// Get color for car trail based on car status
+const getCarTrailColor = (car) => {
+  if (!car || !car.online) return 'gray'; // Default color
+  
+  // Choose color based on car status
+  if (car.online === 'online') {
+    return 'green';
+  } else if (car.online === 'offline') {
+    return 'red';
+  } else if (car.online === 'ack') {
+    return 'yellow';
+  }
+  
+  return 'blue';
 };
 </script>
 

@@ -32,7 +32,7 @@
       </ion-toolbar>
     </ion-header>
     <ion-content :fullscreen="true">
-      <div v-if="loading || error" class="ion-padding ion-text-center">
+      <div v-if="carStore.loading || carStore.error" class="ion-padding ion-text-center">
         <ion-spinner></ion-spinner>
         <p>Loading cars...</p>
       </div>
@@ -59,7 +59,7 @@
             </div>
           </ion-item>
         </template>
-        <ion-item v-if="groups.length === 0">
+        <ion-item v-if="carStore.groups?.length === 0">
           <ion-label class="ion-text-center">
             <p>No cars found</p>
           </ion-label>
@@ -105,7 +105,8 @@ const carStore = useCarStore();
 const { groups, loading, error, fetchCars } = carStore;
 
 onMounted(() => {
-  if (!groups.length) fetchCars();
+  console.log('List component: groups is', carStore.groups);
+  if (!carStore.groups?.length) carStore.fetchCars();
 });
 
 const getStatusColor = (status: string) => {
@@ -136,7 +137,11 @@ const onSearchInput = (event: any) => {
 };
 
 const filteredGroups = computed(() => {
-  let filtered = groups.map(group => ({ ...group }));
+  if (!carStore.groups || !Array.isArray(carStore.groups)) {
+    return [];
+  }
+
+  let filtered = carStore.groups.map(group => ({ ...group }));
   if (search.value.trim()) {
     const term = search.value.trim().toLowerCase();
     filtered = filtered

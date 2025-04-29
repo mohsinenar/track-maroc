@@ -12,58 +12,46 @@
       <ion-grid>
         <!-- Status Cards Row -->
         <ion-row class="status-row">
-          <ion-col size="12">
-            <div class="status-ui-card total horizontal">
+          <ion-col size="6">
+            <div class="status-ui-card total">
               <div class="status-icon-circle total">
-                <ion-icon :icon="carSportOutline" />
-                <span class="status-dot total"></span>
+          <ion-icon :icon="carSportOutline" />
               </div>
-              <div class="status-text">
-                <div class="status-count">{{ totalVehicules }}</div>
-                <div class="status-label">Total véhicules</div>
-              </div>
+              <div class="status-count">{{ totalVehicules }}</div>
+              <div class="status-label">Total</div>
             </div>
           </ion-col>
-          <ion-col size="12">
-            <div class="status-ui-card marche horizontal">
+          <ion-col size="6">
+            <div class="status-ui-card marche">
               <div class="status-icon-circle marche">
-                <ion-icon :icon="carSportOutline" />
-                <span class="status-dot marche"></span>
+          <ion-icon :icon="carSportOutline" />
               </div>
-              <div class="status-text">
-                <div class="status-count">{{ onlineCount }}</div>
-                <div class="status-label">En marche</div>
-              </div>
+              <div class="status-count">{{ onlineCount }}</div>
+              <div class="status-label">Marche</div>
             </div>
           </ion-col>
-          <ion-col size="12">
-            <div class="status-ui-card parking horizontal">
+          <ion-col size="6">
+            <div class="status-ui-card parking">
               <div class="status-icon-circle parking">
-                <ion-icon :icon="pauseCircleOutline" />
-                <span class="status-dot parking"></span>
+          <ion-icon :icon="pauseCircleOutline" />
               </div>
-              <div class="status-text">
-                <div class="status-count">{{ ackCount }}</div>
-                <div class="status-label">En parking</div>
-              </div>
+              <div class="status-count">{{ ackCount }}</div>
+              <div class="status-label">Parking</div>
             </div>
           </ion-col>
-          <ion-col size="12">
-            <div class="status-ui-card stop horizontal">
+          <ion-col size="6">
+            <div class="status-ui-card stop">
               <div class="status-icon-circle stop">
-                <ion-icon :icon="powerOutline" />
-                <span class="status-dot stop"></span>
+          <ion-icon :icon="powerOutline" />
               </div>
-              <div class="status-text">
-                <div class="status-count">{{ offlineCount }}</div>
-                <div class="status-label">Arrêté</div>
-              </div>
+              <div class="status-count">{{ offlineCount }}</div>
+              <div class="status-label">Arrêté</div>
             </div>
           </ion-col>
         </ion-row>
         <!-- Main Navigation Cards -->
         <ion-row>
-          <ion-col size="12">
+          <ion-col size="6">
             <ion-card button class="dark-nav-card" @click="goTo('/list')" :style="{ backgroundImage: `url('/list-cars.jpg')` }">
               <ion-card-content class="dark-card-content">
                 <ion-icon :icon="carSportOutline" class="dark-card-icon" />
@@ -71,7 +59,7 @@
               </ion-card-content>
             </ion-card>
           </ion-col>
-          <ion-col size="12">
+          <ion-col size="6">
             <ion-card button class="dark-nav-card" @click="goTo('/map')" :style="{ backgroundImage: `url('/map.png')` }">
               <ion-card-content class="dark-card-content">
                 <ion-icon :icon="mapOutline" class="dark-card-icon" />
@@ -79,7 +67,7 @@
               </ion-card-content>
             </ion-card>
           </ion-col>
-          <ion-col size="12">
+          <ion-col size="6">
             <ion-card button class="dark-nav-card" @click="goTo('/events')" :style="{ backgroundImage: `url('/events.png')` }">
               <ion-card-content class="dark-card-content">
                 <ion-icon :icon="calendarOutline" class="dark-card-icon" />
@@ -87,7 +75,7 @@
               </ion-card-content>
             </ion-card>
           </ion-col>
-          <ion-col size="12">
+          <ion-col size="6">
             <ion-card button class="dark-nav-card" @click="goTo('/historique')" :style="{ backgroundImage: `url('/history.png')` }">
               <ion-card-content class="dark-card-content">
                 <ion-icon :icon="timeOutline" class="dark-card-icon" />
@@ -95,7 +83,7 @@
               </ion-card-content>
             </ion-card>
           </ion-col>
-          <ion-col size="12">
+          <ion-col size="6">
             <ion-card button class="dark-nav-card" @click="goTo('/rapports')" :style="{ backgroundImage: `url('/rapports.png')` }">
               <ion-card-content class="dark-card-content">
                 <ion-icon :icon="barChartOutline" class="dark-card-icon" />
@@ -103,7 +91,7 @@
               </ion-card-content>
             </ion-card>
           </ion-col>
-          <ion-col size="12">
+          <ion-col size="6">
             <ion-card button class="dark-nav-card" @click="contactSupport" :style="{ backgroundImage: `url('/support.png')` }">
               <ion-card-content class="dark-card-content">
                 <ion-icon :icon="logoWhatsapp" class="dark-card-icon" />

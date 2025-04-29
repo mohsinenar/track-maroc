@@ -12,15 +12,16 @@
       <div class="map-container">
         <l-map ref="map" v-model:zoom="zoom" :center="center" :use-global-leaflet="false" @ready="onMapReady">
           <l-tile-layer
-          url="https://mt0.google.com/vt/lyrs=y&hl=en&x={x}&y={y}&z={z}&s=Ga"
-          layer-type="base"
-          name="Google Satellite Imagery"
-          key="Google Satellite Imagery"
-      ></l-tile-layer>
-          <!-- Car markers -->
+            url="https://mt0.google.com/vt/lyrs=y&hl=en&x={x}&y={y}&z={z}&s=Ga"
+            layer-type="base"
+            name="Google Satellite Imagery"
+            key="Google Satellite Imagery">
+          </l-tile-layer>
+          
+          <!-- Car markers with tooltips for names -->
           <l-marker v-for="car in cars" :key="car.id" :lat-lng="[car.lat, car.lng]" @click="openCarModal(car)">
             <l-icon :icon-url="getCarIcon(car)" :icon-size="[30, 30]" :icon-anchor="[15, 15]"></l-icon>
-            <l-tooltip>{{ car.name }}</l-tooltip>
+            <l-tooltip :options="{ permanent: true, direction: 'top' }">{{ car.name }}</l-tooltip>
           </l-marker>
           
           <!-- Car trails -->
@@ -59,7 +60,6 @@ import "leaflet/dist/leaflet.css";
 
 // Import Vue Leaflet components
 import { LMap, LTileLayer, LMarker, LIcon, LTooltip, LPolyline } from '@vue-leaflet/vue-leaflet';
-
 const map = ref(null);
 const zoom = ref(6);
 const center = ref([31.7917, -7.0926]); // Morocco center coordinates
@@ -189,6 +189,21 @@ const getCarTrailColor = (car) => {
   
   return 'blue';
 };
+
+// Get HTML for car name with styling
+const getCarNameHtml = (car) => {
+  if (!car || !car.name) return '';
+  
+  const statusColor = car.online === 'online' ? '#2dd36f' : 
+                     car.online === 'offline' ? '#eb445a' : 
+                     car.online === 'ack' ? '#ffc409' : '#92949c';
+  
+  return `
+    <div class="car-label" style="color: ${statusColor}">
+      ${car.name}
+    </div>
+  `;
+};
 </script>
 
 <style scoped>
@@ -216,5 +231,20 @@ const getCarTrailColor = (car) => {
 
 :deep(.leaflet-tooltip-top:before) {
   border-top-color: rgba(0, 0, 0, 0.7);
+}
+
+/* Style for car name labels */
+:deep(.car-label) {
+  white-space: nowrap;
+  text-align: center;
+  font-weight: bold;
+  font-size: 12px;
+  text-shadow: -1px -1px 0 white, 1px -1px 0 white, -1px 1px 0 white, 1px 1px 0 white;
+  padding: 3px 5px;
+  border-radius: 4px;
+  background-color: rgba(255, 255, 255, 0.7);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+  transform: translateY(-30px);
+  pointer-events: none;
 }
 </style>

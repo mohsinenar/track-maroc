@@ -11,22 +11,22 @@
         <ion-searchbar  @input="onSearchInput" placeholder="Rechercher par nom de voiture..." :debounce="300" />
       </ion-toolbar>
       <ion-toolbar>
-        <ion-segment v-model="statusFilter" value="all">
+        <ion-segment v-model="statusFilter" value="all" scrollable>
           <ion-segment-button value="all">
-            <ion-icon :icon="carOutline" />
-            <ion-label>Tous</ion-label>
+        <ion-icon :icon="carOutline" style="color: #92949c;" />
+        <ion-label>Tous</ion-label>
           </ion-segment-button>
           <ion-segment-button value="online">
-            <ion-icon :icon="carSportOutline" />
-            <ion-label>En marche</ion-label>
+        <ion-icon :icon="carSportOutline" style="color: #2dd36f;" />
+        <ion-label>En marche</ion-label>
           </ion-segment-button>
           <ion-segment-button value="ack">
-            <ion-icon :icon="pauseCircleOutline" />
-            <ion-label>En parking</ion-label>
+        <ion-icon :icon="pauseCircleOutline" style="color: #ffc409;" />
+        <ion-label>En parking</ion-label>
           </ion-segment-button>
           <ion-segment-button value="offline">
-            <ion-icon :icon="powerOutline" />
-            <ion-label>Arrêté</ion-label>
+        <ion-icon :icon="powerOutline" style="color: #eb445a;" />
+        <ion-label>Arrêté</ion-label>
           </ion-segment-button>
         </ion-segment>
       </ion-toolbar>

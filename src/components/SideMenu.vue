@@ -17,7 +17,7 @@
     <ion-footer>
       <ion-toolbar>
         <ion-button expand="block" color="danger" @click="logout">
-          <ion-icon name="log-out-outline" slot="start"></ion-icon>
+          <ion-icon :icon="logOutOutline" slot="start"></ion-icon>
           Logout
         </ion-button>
       </ion-toolbar>
@@ -38,10 +38,11 @@ import {
   IonItem,
   IonIcon,
   IonLabel,
+  IonFooter,
+  IonButton,
   menuController
 } from '@ionic/vue';
-import { homeOutline, mapOutline, listOutline, documentTextOutline } from 'ionicons/icons';
-import { logOutOutline } from 'ionicons/icons';
+import { homeOutline, mapOutline, listOutline, documentTextOutline, logOutOutline } from 'ionicons/icons';
 import { authService } from '@/services/authService';
 
 export default defineComponent({
@@ -55,7 +56,9 @@ export default defineComponent({
     IonList,
     IonItem,
     IonIcon,
-    IonLabel
+    IonLabel,
+    IonFooter,
+    IonButton
   },
   setup() {
     const route = useRoute();

@@ -4,7 +4,7 @@
       <ion-icon :icon="stopOutline" slot="start" color="danger"></ion-icon>
       <ion-label>
         <h2>Arrêté</h2>
-        <p>{{event.time}}</p>
+        <p>{{ getMovementTime() }}</p>
       </ion-label>
       <ion-badge slot="end" color="danger">Arrêté</ion-badge>
     </ion-item>
@@ -12,7 +12,7 @@
       <ion-icon :icon="timeOutline" slot="start" color="secondary"></ion-icon>
       <ion-label>
         <h2>Durée</h2>
-        <p>{{ getMovementTime() }}</p>
+        <p>{{event.time}}</p>
       </ion-label>
     </ion-item>
   </div>
@@ -32,14 +32,6 @@ const props = defineProps({
   }
 });
 
-function getSensorValue(sensorId) {
-  if (!props.event || !props.event.sensors_data || !Array.isArray(props.event.sensors_data)) {
-    return null;
-  }
-  
-  const sensor = props.event.sensors_data.find(s => s.id === sensorId);
-  return sensor ? sensor.value : null;
-}
 function getMovementTime() {
   if (props.event && props.event.raw_time) {
     const date = new Date(props.event.raw_time);

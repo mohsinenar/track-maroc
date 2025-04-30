@@ -22,32 +22,7 @@ const props = defineProps({
   }
 });
 
-const formatDate = (dateString) => {
-  if (!dateString) return 'N/A';
-  const date = new Date(dateString);
-  return format(date, 'MMM dd, yyyy');
-};
 
-const formatTime = (dateString) => {
-  if (!dateString) return 'N/A';
-  const date = new Date(dateString);
-  return format(date, 'HH:mm');
-};
-
-const formatDuration = (seconds) => {
-  if (!seconds) return '0m';
-  
-  const hours = Math.floor(seconds / 3600);
-  const minutes = Math.floor((seconds % 3600) / 60);
-  
-  if (hours > 0) {
-    return `${hours}h ${minutes}m`;
-  } else {
-    return `${minutes}m`;
-  }
-};
-
-// Compute the status component based on item.status
 const statusComponent = computed(() => {
   switch (props.item.status) {
     case 1: 

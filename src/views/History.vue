@@ -70,13 +70,6 @@
           </ion-grid>
         </ion-card-content>
       </ion-card>
-
-      <ion-item lines="none" class="snap-to-road-toggle">
-        <ion-toggle v-model="snapToRoad" labelPlacement="start">
-          <ion-label>Suivre les routes</ion-label>
-        </ion-toggle>
-      </ion-item>
-
       <ion-button class="search-button" expand="block" @click="fetchHistory" :disabled="!isFormValid || loading" color="primary">
         <ion-icon :icon="searchOutline" slot="start"></ion-icon>
         Rechercher
@@ -106,7 +99,7 @@
             presentation="date" 
             v-model="toDate" 
             locale="fr-FR" 
-            first-day-of-week="1"
+            :first-day-of-week="1"
             size="cover"
             :min="fromDate"
           ></ion-datetime>
@@ -169,6 +162,9 @@
           <ion-segment-button value="details">
             <ion-label>Détails</ion-label>
           </ion-segment-button>
+          <ion-segment-button value="map">
+            <ion-label>map</ion-label>
+          </ion-segment-button>
         </ion-segment>
 
         <div v-if="activeTab === 'summary'">
@@ -229,7 +225,6 @@
                 v-for="(item, index) in historyData.items" 
                 :key="index" 
                 :item="item" 
-                @click="showEventDetails(item)" 
             />
             </ion-item-group>
           </ion-list>
@@ -241,14 +236,10 @@
             </ion-card-content>
           </ion-card>
         </div>
+        <div>
+          map
+        </div>
       </div>
-
-      <!-- Using the HistoryItemDetails component instead of inline modal -->
-      <HistoryItemDetails 
-        :is-open="showEventModal" 
-        :event="selectedEvent"
-        @update:is-open="showEventModal = $event"
-      />
     </ion-content>
   </ion-page>
 </template>
@@ -307,7 +298,6 @@ import {useCarStore} from '@/stores/carStore';
 import {apiClient} from '@/services/apiClient';
 import {authService} from '@/services/authService';
 import {format} from 'date-fns';
-import HistoryItemDetails from '@/components/history/HistoryItemDetails.vue';
 import HistoryItem from '@/components/history/HistoryItem.vue';
 
 const carStore = useCarStore();
@@ -337,7 +327,6 @@ const fromDate = ref(format(new Date(), 'yyyy-MM-dd'));
 const fromTime = ref('00:00');
 const toDate = ref(format(new Date(), 'yyyy-MM-dd'));
 const toTime = ref('23:59');
-const snapToRoad = ref(true);
 const selectedPeriod = ref('today');
 const activeTab = ref('summary');
 
@@ -428,7 +417,7 @@ async function fetchHistory() {
       from_time: fromTime.value,
       to_date: toDate.value,
       to_time: toTime.value,
-      snap_to_road: snapToRoad.value,
+      snap_to_road: false,
       lang: 'fr',
       user_api_hash: token
     };
@@ -460,26 +449,6 @@ function getCarTypeIcon(car) {
   }
   
   return carSportOutline;
-}
-
-function showEventDetails(event) {
-  selectedEvent.value = event;
-  showEventModal.value = true;
-}
-
-function formatDateTime(timestamp) {
-  if (!timestamp) return 'N/A';
-  
-  if (typeof timestamp === 'string' && /^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$/.test(timestamp)) {
-    return timestamp;
-  }
-  
-  try {
-    const date = new Date(typeof timestamp === 'string' ? parseInt(timestamp) * 1000 : timestamp * 1000);
-    return format(date, 'dd/MM/yyyy HH:mm:ss');
-  } catch (e) {
-    return timestamp?.toString() || 'N/A';
-  }
 }
 
 function formatDateDisplay(dateString) {

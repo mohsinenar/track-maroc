@@ -8,9 +8,6 @@
         </ion-buttons>
       </ion-toolbar>
     </ion-header>
-    <pre>
-        {{ event }}
-    </pre>
     <ion-content class="ion-padding" v-if="event">
       <ion-list>
         <ion-item>

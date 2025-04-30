@@ -26,24 +26,24 @@
 </template>
 
 <script lang="ts">
-import { defineComponent, computed } from 'vue';
-import { useRoute, useRouter } from 'vue-router';
+import {defineComponent} from 'vue';
+import {useRoute, useRouter} from 'vue-router';
 import {
-  IonMenu,
-  IonHeader,
-  IonToolbar,
-  IonTitle,
-  IonContent,
-  IonList,
-  IonItem,
-  IonIcon,
-  IonLabel,
-  IonFooter,
   IonButton,
+  IonContent,
+  IonFooter,
+  IonHeader,
+  IonIcon,
+  IonItem,
+  IonLabel,
+  IonList,
+  IonMenu,
+  IonTitle,
+  IonToolbar,
   menuController
 } from '@ionic/vue';
-import { homeOutline, mapOutline, listOutline, documentTextOutline, logOutOutline } from 'ionicons/icons';
-import { authService } from '@/services/authService';
+import {documentTextOutline, homeOutline, listOutline, logOutOutline, mapOutline, timeOutline} from 'ionicons/icons';
+import {authService} from '@/services/authService';
 
 export default defineComponent({
   name: 'SideMenu',
@@ -68,6 +68,7 @@ export default defineComponent({
       { title: 'Home', path: '/home', icon: homeOutline },
       { title: 'Map', path: '/map', icon: mapOutline },
       { title: 'List', path: '/list', icon: listOutline },
+      { title: 'Historique', path: '/history', icon: timeOutline },
       { title: 'Rapports', path: '/rapports', icon: documentTextOutline }
     ];
 

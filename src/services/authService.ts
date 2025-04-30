@@ -1,5 +1,5 @@
-import { Preferences } from '@capacitor/preferences';
-import { apiClient } from './apiClient';
+import {Preferences} from '@capacitor/preferences';
+import {apiClient} from './apiClient';
 
 const AUTH_TOKEN_KEY = 'auth_token';
 

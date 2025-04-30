@@ -44,22 +44,15 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted, computed } from 'vue';
-import { 
-  IonPage, 
-  IonHeader, 
-  IonToolbar, 
-  IonTitle, 
-  IonContent,
-  IonButtons,
-  IonMenuButton
-} from '@ionic/vue';
-import { useCarStore } from '@/stores/carStore';
+import {computed, onMounted, ref} from 'vue';
+import {IonButtons, IonContent, IonHeader, IonMenuButton, IonPage, IonTitle, IonToolbar} from '@ionic/vue';
+import {useCarStore} from '@/stores/carStore';
 import CarModal from '@/components/CarModal.vue';
 import "leaflet/dist/leaflet.css";
 
 // Import Vue Leaflet components
-import { LMap, LTileLayer, LMarker, LIcon, LTooltip, LPolyline } from '@vue-leaflet/vue-leaflet';
+import {LIcon, LMap, LMarker, LPolyline, LTileLayer, LTooltip} from '@vue-leaflet/vue-leaflet';
+
 const map = ref(null);
 const zoom = ref(6);
 const center = ref([31.7917, -7.0926]); // Morocco center coordinates

@@ -39,25 +39,25 @@
 </template>
 
 <script lang="ts">
-import { defineComponent, ref } from 'vue';
-import { 
-  IonPage, 
-  IonHeader, 
-  IonToolbar, 
-  IonTitle, 
-  IonContent, 
-  IonButton, 
-  IonItem, 
-  IonLabel, 
-  IonInput,
+import {defineComponent, ref} from 'vue';
+import {
+  IonButton,
   IonCard,
   IonCardContent,
-  IonText,
+  IonContent,
+  IonHeader,
+  IonInput,
+  IonItem,
+  IonLabel,
+  IonPage,
   IonSpinner,
-  useIonRouter,
-  toastController
+  IonText,
+  IonTitle,
+  IonToolbar,
+  toastController,
+  useIonRouter
 } from '@ionic/vue';
-import { authService } from '@/services/authService';
+import {authService} from '@/services/authService';
 
 export default defineComponent({
   name: 'LoginPage',

@@ -1,4 +1,4 @@
-import { CapacitorHttp } from '@capacitor/core';
+import {CapacitorHttp} from '@capacitor/core';
 
 const BASE_URL = 'http://trackmaroc.com/api';
 

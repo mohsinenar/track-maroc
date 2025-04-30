@@ -30,21 +30,21 @@
 </template>
 
 <script lang="ts">
-import { defineComponent, ref } from 'vue';
-import { 
-  IonPage, 
-  IonHeader, 
-  IonToolbar, 
-  IonTitle, 
-  IonContent,
+import {defineComponent, ref} from 'vue';
+import {
+  IonButton,
   IonButtons,
-  IonMenuButton,
   IonCard,
-  IonCardHeader,
-  IonCardTitle,
-  IonCardSubtitle,
   IonCardContent,
-  IonButton
+  IonCardHeader,
+  IonCardSubtitle,
+  IonCardTitle,
+  IonContent,
+  IonHeader,
+  IonMenuButton,
+  IonPage,
+  IonTitle,
+  IonToolbar
 } from '@ionic/vue';
 
 export default defineComponent({

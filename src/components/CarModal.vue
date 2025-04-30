@@ -73,37 +73,34 @@
 </template>
 
 <script setup lang="ts">
-import { defineProps, defineEmits } from 'vue';
-import { 
-  IonModal, 
-  IonHeader, 
-  IonToolbar, 
-  IonTitle, 
-  IonContent,
-  IonButtons,
+import {defineEmits, defineProps} from 'vue';
+import {
   IonButton,
-  IonList,
-  IonItem,
-  IonLabel,
-  IonIcon,
+  IonButtons,
   IonCard,
+  IonCardContent,
   IonCardHeader,
   IonCardTitle,
-  IonCardContent
+  IonContent,
+  IonHeader,
+  IonIcon,
+  IonModal,
+  IonTitle,
+  IonToolbar
 } from '@ionic/vue';
-import { 
-  carOutline, 
-  carSportOutline, 
-  pauseCircleOutline, 
+import {
+  analyticsOutline,
+  carOutline,
+  carSportOutline,
+  flameOutline,
+  locationOutline,
+  navigateOutline,
+  pauseCircleOutline,
   powerOutline,
   speedometerOutline,
   thermometerOutline,
-  waterOutline,
-  flameOutline,
   toggleOutline,
-  navigateOutline,
-  analyticsOutline,
-  locationOutline
+  waterOutline
 } from 'ionicons/icons';
 
 const props = defineProps({

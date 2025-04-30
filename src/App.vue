@@ -23,12 +23,12 @@
 </template>
 
 <script setup lang="ts">
-import { IonPage, IonTabs, IonRouterOutlet, IonTabBar, IonTabButton, IonLabel, IonIcon } from '@ionic/vue';
+import {IonIcon, IonLabel, IonPage, IonRouterOutlet, IonTabBar, IonTabButton, IonTabs} from '@ionic/vue';
 import SideMenu from '@/components/SideMenu.vue';
-import { computed, onMounted, onUnmounted } from 'vue';
-import { useRoute } from 'vue-router';
-import { useCarStore } from '@/stores/carStore';
-import { homeOutline, listOutline, mapOutline } from 'ionicons/icons';
+import {computed, onMounted, onUnmounted} from 'vue';
+import {useRoute} from 'vue-router';
+import {useCarStore} from '@/stores/carStore';
+import {homeOutline, listOutline, mapOutline} from 'ionicons/icons';
 
 const route = useRoute();
 const showMenu = computed(() => route.path !== '/login');

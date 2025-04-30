@@ -73,27 +73,33 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref, onMounted } from 'vue';
-import { useCarStore } from '@/stores/carStore';
-import { 
-  IonPage, 
-  IonHeader, 
-  IonToolbar, 
-  IonTitle, 
-  IonContent,
+import {computed, onMounted, ref} from 'vue';
+import {useCarStore} from '@/stores/carStore';
+import {
   IonButtons,
-  IonMenuButton,
-  IonList,
+  IonContent,
+  IonHeader,
+  IonIcon,
   IonItem,
   IonLabel,
-  IonSpinner,
-  IonText,
+  IonList,
+  IonMenuButton,
+  IonPage,
   IonSearchbar,
-  IonIcon,
   IonSegment,
-  IonSegmentButton
+  IonSegmentButton,
+  IonSpinner,
+  IonTitle,
+  IonToolbar
 } from '@ionic/vue';
-import { carOutline, carSportOutline, pauseCircleOutline, powerOutline, speedometer, locationOutline } from 'ionicons/icons';
+import {
+  carOutline,
+  carSportOutline,
+  locationOutline,
+  pauseCircleOutline,
+  powerOutline,
+  speedometer
+} from 'ionicons/icons';
 import CarModal from '@/components/CarModal.vue';
 
 const search = ref('');

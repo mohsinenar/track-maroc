@@ -1,11 +1,12 @@
-import { createRouter, createWebHistory } from '@ionic/vue-router';
-import { RouteRecordRaw } from 'vue-router';
+import {createRouter, createWebHistory} from '@ionic/vue-router';
+import {RouteRecordRaw} from 'vue-router';
 import HomePage from '../views/HomePage.vue';
 import Login from '../views/Login.vue';
 import Map from '../views/Map.vue';
 import List from '../views/List.vue';
 import Rapports from '../views/Rapports.vue';
-import { authService } from '../services/authService';
+import History from '../views/History.vue';
+import {authService} from '../services/authService';
 
 const routes: Array<RouteRecordRaw> = [
   {
@@ -40,6 +41,12 @@ const routes: Array<RouteRecordRaw> = [
     path: '/rapports',
     name: 'Rapports',
     component: Rapports,
+    meta: { requiresAuth: true }
+  },
+  {
+    path: '/history',
+    name: 'History',
+    component: History,
     meta: { requiresAuth: true }
   }
 ];

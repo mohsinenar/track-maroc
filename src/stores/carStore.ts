@@ -1,6 +1,6 @@
-import { defineStore } from 'pinia';
-import { authService } from '@/services/authService';
-import { apiClient } from '@/services/apiClient';
+import {defineStore} from 'pinia';
+import {authService} from '@/services/authService';
+import {apiClient} from '@/services/apiClient';
 
 export const useCarStore = defineStore('carStore', {
   state: () => ({

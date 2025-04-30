@@ -76,7 +76,7 @@
             </ion-card>
           </ion-col>
           <ion-col size="6">
-            <ion-card button class="dark-nav-card" @click="goTo('/historique')" :style="{ backgroundImage: `url('/history.png')` }">
+            <ion-card button class="dark-nav-card" @click="goTo('/history')" :style="{ backgroundImage: `url('/history.png')` }">
               <ion-card-content class="dark-card-content">
                 <ion-icon :icon="timeOutline" class="dark-card-icon" />
                 <ion-label class="dark-card-label">Historique</ion-label>
@@ -106,11 +106,35 @@
 </template>
 
 <script setup lang="ts">
-import { IonPage, IonHeader, IonToolbar, IonTitle, IonContent, IonButtons, IonMenuButton, IonGrid, IonRow, IonCol, IonCard, IonCardContent, IonIcon, IonLabel } from '@ionic/vue';
-import { carSportOutline, pauseCircleOutline, powerOutline, mapOutline, calendarOutline, timeOutline, barChartOutline, logoWhatsapp } from 'ionicons/icons';
-import { useCarStore } from '@/stores/carStore';
-import { computed } from 'vue';
-import { useRouter } from 'vue-router';
+import {
+  IonButtons,
+  IonCard,
+  IonCardContent,
+  IonCol,
+  IonContent,
+  IonGrid,
+  IonHeader,
+  IonIcon,
+  IonLabel,
+  IonMenuButton,
+  IonPage,
+  IonRow,
+  IonTitle,
+  IonToolbar
+} from '@ionic/vue';
+import {
+  barChartOutline,
+  calendarOutline,
+  carSportOutline,
+  logoWhatsapp,
+  mapOutline,
+  pauseCircleOutline,
+  powerOutline,
+  timeOutline
+} from 'ionicons/icons';
+import {useCarStore} from '@/stores/carStore';
+import {computed} from 'vue';
+import {useRouter} from 'vue-router';
 
 const carStore = useCarStore();
 const router = useRouter();

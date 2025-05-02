@@ -18,9 +18,17 @@
             key="Google Satellite Imagery">
           </l-tile-layer>
           
-          <!-- Car markers with tooltips for names -->
-          <l-marker v-for="car in cars" :key="car.id" :lat-lng="[car.lat, car.lng]" @click="openCarModal(car)">
-            <l-icon :icon-url="getCarIcon(car)" :icon-size="[30, 30]" :icon-anchor="[15, 15]"></l-icon>
+          <!-- Car markers -->
+          <l-marker 
+            v-for="car in cars"
+            :key="car.id"
+            :lat-lng="[car.lat, car.lng]"
+            @click="openCarModal(car)">
+            <l-icon
+              :icon-size="getIconSize(car)"
+              :icon-anchor="getIconAnchor(car)"
+              :icon-url="getCarIconUrl(car)"
+            />
             <l-tooltip :options="{ permanent: true, direction: 'top' }">{{ car.name }}</l-tooltip>
           </l-marker>
           
@@ -129,20 +137,20 @@ const fitMapToCars = () => {
   }
 };
 
-// Get appropriate car icon based on car status
-const getCarIcon = (car) => {
-  if (!car || !car.online) return '/favicon.png'; // Default icon
+// Get color for car square based on car status
+const getCarColor = (car) => {
+  if (!car || !car.online) return 'gray'; // Default color
   
-  // Choose icon based on car status
+  // Choose color based on car status
   if (car.online === 'online') {
-    return '/assets/marker-green.png';
+    return '#2dd36f'; // Green
   } else if (car.online === 'offline') {
-    return '/assets/marker-red.png';
+    return '#eb445a'; // Red
   } else if (car.online === 'ack') {
-    return '/assets/marker-yellow.png';
+    return '#ffc409'; // Yellow
   }
   
-  return '/assets/marker-blue.png';
+  return '#3880ff'; // Blue
 };
 
 // Open car modal when marker is clicked
@@ -183,6 +191,22 @@ const getCarTrailColor = (car) => {
   return 'blue';
 };
 
+// Calculate square bounds for car location (creates a square around the car position)
+const getSquareBounds = (car) => {
+  if (!car || !car.lat || !car.lng) {
+    return [[0, 0], [0, 0]]; // Default bounds if no car position
+  }
+  
+  // Size of the square in degrees (adjust based on zoom level for appropriate size)
+  const offset = 0.0002; // roughly 20 meters at equator
+  
+  // Create a square around the car position
+  return [
+    [parseFloat(car.lat) - offset, parseFloat(car.lng) - offset],
+    [parseFloat(car.lat) + offset, parseFloat(car.lng) + offset]
+  ];
+};
+
 // Get HTML for car name with styling
 const getCarNameHtml = (car) => {
   if (!car || !car.name) return '';
@@ -197,6 +221,51 @@ const getCarNameHtml = (car) => {
     </div>
   `;
 };
+
+// Define dynamic icon size and anchor
+const dynamicSize = [30, 40];
+const dynamicAnchor = [15, 30];
+
+// Get icon URL based on car status
+const getCarIcon = (car) => {
+  if (!car || !car.online) return '/favicon.png'; // Default icon
+  
+  // Choose icon based on car status
+  if (car.online === 'online') {
+    return '/assets/marker-green.png';
+  } else if (car.online === 'offline') {
+    return '/assets/marker-red.png';
+  } else if (car.online === 'ack') {
+    return '/assets/marker-yellow.png';
+  }
+  
+  return '/assets/marker-blue.png';
+};
+
+// Get icon size based on icon data from car
+const getIconSize = (car) => {
+  if (car?.icon?.width && car?.icon?.height) {
+    return [car.icon.width, car.icon.height];
+  }
+  return [25, 33]; // Default size if not specified in car data
+};
+
+// Get icon anchor based on icon data
+const getIconAnchor = (car) => {
+  if (car?.icon?.width && car?.icon?.height) {
+    // Center horizontally, bottom vertically
+    return [car.icon.width / 2, car.icon.height];
+  }
+  return [12.5, 33]; // Default anchor if not specified in car data
+};
+
+// Get icon URL from car data
+const getCarIconUrl = (car) => {
+  // prefux with http://www.trackmaroc.com/
+  return car?.icon?.path ? `http://www.trackmaroc.com/${car.icon.url}` : '/favicon.png'; // Default icon
+  }
+  
+
 </script>
 
 <style scoped>

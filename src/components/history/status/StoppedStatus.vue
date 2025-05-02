@@ -1,18 +1,18 @@
 <template>
-  <div>
+  <div class="compact-stopped-status">
     <ion-item>
-      <ion-icon :icon="stopOutline" slot="start" color="danger"></ion-icon>
+      <ion-icon :icon="stopOutline" slot="start" color="danger" class="status-icon"></ion-icon>
       <ion-label>
-        <h2>Arrêté</h2>
-        <p>{{ getMovementTime() }}</p>
+        <h3 class="status-title">Arrêté</h3>
+        <p class="status-subtitle">{{ getMovementTime() }}</p>
       </ion-label>
-      <ion-badge slot="end" color="danger">Arrêté</ion-badge>
+      <ion-badge slot="end" color="danger" class="status-badge">Arrêté</ion-badge>
     </ion-item>
     <ion-item v-if="getMovementTime()">
-      <ion-icon :icon="timeOutline" slot="start" color="secondary"></ion-icon>
+      <ion-icon :icon="timeOutline" slot="start" color="secondary" class="status-icon"></ion-icon>
       <ion-label>
-        <h2>Durée</h2>
-        <p>{{event.time}}</p>
+        <h3 class="status-title">Durée</h3>
+        <p class="status-subtitle">{{event.time}}</p>
       </ion-label>
     </ion-item>
   </div>
@@ -40,3 +40,32 @@ function getMovementTime() {
   return null;
 }
 </script>
+
+<style scoped>
+.compact-stopped-status ion-item {
+  --min-height: 36px;
+}
+
+.status-icon {
+  font-size: 16px;
+  margin-inline-end: 8px;
+}
+
+.status-title {
+  font-size: 13px;
+  font-weight: 500;
+  margin-bottom: 1px;
+}
+
+.status-subtitle {
+  font-size: 11px;
+  color: var(--ion-color-medium);
+  margin-top: 0;
+}
+
+.status-badge {
+  font-size: 9px;
+  padding: 3px 6px;
+  height: auto;
+}
+</style>

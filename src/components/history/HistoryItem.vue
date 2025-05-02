@@ -43,17 +43,17 @@ const statusComponent = computed(() => {
 
 <style scoped>
 .history-item {
-  margin-bottom: 16px;
-  border-radius: 8px;
+  margin-bottom: 8px; /* Reduced from 16px */
+  border-radius: 6px; /* Slightly smaller radius */
   overflow: hidden;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08); /* Smaller shadow */
 }
 
 .header-item {
-  --padding-start: 12px;
-  --padding-end: 12px;
-  --padding-top: 12px;
-  --padding-bottom: 8px;
+  --padding-start: 10px;
+  --padding-end: 10px;
+  --padding-top: 8px; /* Reduced padding */
+  --padding-bottom: 6px;
   --background: var(--ion-color-light-shade);
 }
 
@@ -69,29 +69,30 @@ const statusComponent = computed(() => {
 }
 
 .car-icon {
-  margin-right: 6px;
-  font-size: 18px;
+  margin-right: 4px; /* Smaller margin */
+  font-size: 16px; /* Smaller icon */
 }
 
 .car-name {
   font-weight: bold;
+  font-size: 14px; /* Smaller text */
 }
 
 .trip-date {
   display: flex;
   align-items: center;
-  font-size: 14px;
+  font-size: 12px; /* Reduced from 14px */
   color: var(--ion-color-medium);
 }
 
 .date-icon {
-  margin-right: 4px;
-  font-size: 16px;
+  margin-right: 3px; /* Smaller margin */
+  font-size: 14px; /* Smaller icon */
 }
 
 .trip-details {
-  --padding-start: 8px;
-  --padding-end: 8px;
+  --padding-start: 6px;
+  --padding-end: 6px;
   --padding-top: 0;
   --padding-bottom: 0;
 }
@@ -100,30 +101,30 @@ const statusComponent = computed(() => {
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 8px 0;
+  padding: 6px 0; /* Reduced padding */
 }
 
 .detail-item ion-icon {
-  font-size: 20px;
+  font-size: 16px; /* Smaller icon */
   color: var(--ion-color-primary);
-  margin-bottom: 4px;
+  margin-bottom: 2px; /* Reduced margin */
 }
 
 .detail-value {
   font-weight: bold;
-  font-size: 14px;
+  font-size: 12px; /* Smaller text */
 }
 
 .detail-label {
-  font-size: 12px;
+  font-size: 10px; /* Smaller text */
   color: var(--ion-color-medium);
 }
 
 .trip-status {
-  --padding-start: 12px;
-  --padding-end: 12px;
+  --padding-start: 10px;
+  --padding-end: 10px;
   --padding-top: 0;
-  --padding-bottom: 8px;
+  --padding-bottom: 6px;
   display: flex;
   justify-content: flex-end;
 }
@@ -135,9 +136,15 @@ const statusComponent = computed(() => {
 
 /* Make the status components more compact in the history item view */
 .compact-status :deep(ion-item) {
-  --min-height: 30px;
-  font-size: 0.9em;
+  --min-height: 24px; /* Reduced from 30px */
+  font-size: 0.8em; /* Smaller font */
+  --padding-top: 2px;
+  --padding-bottom: 2px;
 }
 
-
+.compact-status :deep(ion-item:not(:first-child)) {
+  display: block; /* Show all items, not just the first one */
+  border-top: 1px solid rgba(0, 0, 0, 0.05); /* Add a subtle separator */
+  margin-top: 2px;
+}
 </style>

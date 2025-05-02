@@ -12,10 +12,10 @@
       <div class="car-modal-content">
         <!-- Status Indicator -->
         <div class="car-status-indicator" :style="{ background: getStatusColor(car.online) }">
-          <ion-icon :icon="getStatusIcon(car.online)" class="status-icon" />
+          <ion-icon :icon="getStatusIcon(car.online)" class="status-icon"/>
           <span class="status-text">{{ getStatusLabel(car.online) }}</span>
         </div>
-        
+
         <!-- Basic Car Info -->
         <ion-card class="info-card">
           <ion-card-header>
@@ -26,18 +26,18 @@
               <!-- Speed Item -->
               <div class="sensor-item">
                 <div class="sensor-icon-container speed-sensor">
-                  <ion-icon :icon="speedometerOutline" />
+                  <ion-icon :icon="speedometerOutline"/>
                 </div>
                 <div class="sensor-data">
                   <h3>Speed</h3>
                   <p class="sensor-value" :class="getSpeedClass(car.speed)">{{ car.speed }} km/h</p>
                 </div>
               </div>
-              
+
               <!-- Location Item -->
               <div class="sensor-item">
                 <div class="sensor-icon-container location-sensor">
-                  <ion-icon :icon="locationOutline" />
+                  <ion-icon :icon="locationOutline"/>
                 </div>
                 <div class="sensor-data">
                   <h3>Location</h3>
@@ -55,9 +55,10 @@
           </ion-card-header>
           <ion-card-content>
             <div class="sensor-grid">
-              <div v-for="(sensor, index) in car.sensors" :key="index" class="sensor-item" :class="getSensorCardClass(sensor)">
+              <div v-for="(sensor, index) in car.sensors" :key="index" class="sensor-item"
+                   :class="getSensorCardClass(sensor)">
                 <div class="sensor-icon-container" :class="getSensorIconClass(sensor)">
-                  <ion-icon :icon="getSensorIcon(sensor)" />
+                  <ion-icon :icon="getSensorIcon(sensor)"/>
                 </div>
                 <div class="sensor-data">
                   <h3>{{ sensor.name }}</h3>
@@ -158,29 +159,29 @@ const getSensorIcon = (sensor: any) => {
   if (name.includes('temperature') || name.includes('temp')) return thermometerOutline;
   if (name.includes('rpm') || name.includes('moteur')) return speedometerOutline;
   if (name.includes('conso')) return flameOutline;
-  
+
   return analyticsOutline; // default icon
 };
 
 const getSensorIconClass = (sensor: any) => {
   const type = sensor.type?.toLowerCase();
   const name = sensor.name?.toLowerCase();
-  
+
   if (type === 'acc') return 'contact-sensor';
   if (name.includes('carburant') || type === 'fuel_tank') return 'fuel-sensor';
   if (name.includes('temperature') || name.includes('temp')) return 'temp-sensor';
   if (name.includes('rpm') || name.includes('moteur')) return 'engine-sensor';
-  
+
   return '';
 };
 
 const getSensorCardClass = (sensor: any) => {
   const type = sensor.type?.toLowerCase();
-  
+
   if (type === 'acc') {
     return sensor.value === 'On' ? 'active-sensor' : 'inactive-sensor';
   }
-  
+
   return '';
 };
 </script>

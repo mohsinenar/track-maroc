@@ -13,8 +13,17 @@
       <div class="vehicle-selection">
         <h4>Sélectionner un véhicule</h4>
         <ion-item>
-          <ion-select v-model="selectedDeviceId" placeholder="Sélectionnez un véhicule">
-            <ion-select-option v-for="car in cars" :key="car.id" :value="car.id">{{ car.name }}</ion-select-option>
+          <ion-icon :icon="getCarTypeIcon(cars.find(car => car.id === selectedDeviceId))" slot="start"></ion-icon>
+          <ion-select
+            :value="selectedDeviceId"
+            aria-label="Sélectionner un véhicule"
+            placeholder="Sélectionnez un véhicule"
+            interface="alert"
+            @ionChange="onDeviceChange"
+          >
+            <ion-select-option v-for="car in cars" :key="car.id" :value="car.id">
+              {{ car.name }}
+            </ion-select-option>
           </ion-select>
         </ion-item>
       </div>
@@ -90,7 +99,7 @@
             presentation="date" 
             v-model="fromDate" 
             locale="fr-FR" 
-            first-day-of-week="1"
+            :first-day-of-week="1"
             size="cover"
             :max="toDate"
           ></ion-datetime>
@@ -268,11 +277,13 @@ import {
   IonNote,
   IonPage,
   IonRow,
+  IonSelect,
+  IonSelectOption,
   IonSegment,
   IonSegmentButton,
   IonSpinner,
   IonTitle,
-  IonToggle,
+
   IonToolbar
 } from '@ionic/vue';
 import {
@@ -294,10 +305,10 @@ import {
   todayOutline,
   waterOutline
 } from 'ionicons/icons';
-import {useCarStore} from '@/stores/carStore';
-import {apiClient} from '@/services/apiClient';
-import {authService} from '@/services/authService';
-import {format} from 'date-fns';
+import {useCarStore}from '@/stores/carStore';
+import {apiClient}from '@/services/apiClient';
+import {authService}from '@/services/authService';
+import {format}from 'date-fns';
 import HistoryItem from '@/components/history/HistoryItem.vue';
 
 const carStore = useCarStore();
@@ -483,28 +494,8 @@ function formatTimeDisplay(timeString) {
   }
 }
 
-function getStatusLabel(status) {
-  const statusMap = {
-    '1': 'En marche',
-    '2': 'Arrêté',
-    '3': 'Ralenti',
-    '4': 'Hors ligne',
-    '5': 'Notification'
-  };
-  
-  return statusMap[status] || status;
-}
-
-function getStatusColor(status) {
-  const colorMap = {
-    '1': 'success',
-    '2': 'danger',
-    '3': 'warning',
-    '4': 'medium',
-    '5': 'tertiary'
-  };
-  
-  return colorMap[status] || 'primary';
+function onDeviceChange(event) {
+  selectedDeviceId.value = event.detail.value;
 }
 </script>
 

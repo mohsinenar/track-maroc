@@ -32,11 +32,7 @@
       </ion-toolbar>
     </ion-header>
     <ion-content :fullscreen="true">
-      <div v-if="carStore.loading || carStore.error" class="ion-padding ion-text-center">
-        <ion-spinner></ion-spinner>
-        <p>Loading cars...</p>
-      </div>
-      <ion-list v-else class="car-list sleek-list">
+      <ion-list class="car-list sleek-list">
         <template v-for="(group, gIdx) in filteredGroups" :key="group.id || gIdx">
           <ion-item v-for="(car, cIdx) in group.items" :key="car.id || cIdx" class="sleek-car-card" @click="openCarModal(car)">
             <div class="car-status-bar" :style="{ background: getStatusColor(car.online) }"></div>
@@ -174,30 +170,31 @@ const openCarModal = (car) => {
 
 <style scoped>
 .sleek-list {
-  padding: 0 0.5rem;
+  padding: 0 0.4rem;
 }
 .sleek-car-card {
   display: flex;
   background: var(--ion-item-background, #fff);
-  border-radius: 12px;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.07);
-  margin-bottom: 16px;
+  border-radius: 6px;  /* Reduced from 8px */
+  box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+  margin-bottom: 6px;  /* Reduced from 10px */
   overflow: hidden;
   transition: box-shadow 0.2s;
+  --min-height: 60px; /* Reduced from 70px */
 }
 .sleek-car-card:hover {
-  box-shadow: 0 4px 16px rgba(0,0,0,0.13);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
 }
 .car-status-bar {
-  width: 6px;
-  min-width: 6px;
+  width: 3px;  /* Reduced from 4px */
+  min-width: 3px;  /* Reduced from 4px */
   height: 100%;
   background: #2dd36f;
 }
 .car-card-content {
   background: transparent;
   flex: 1;
-  padding: 14px 18px 12px 16px;
+  padding: 6px 10px;  /* Reduced from 8px 12px */
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -205,40 +202,40 @@ const openCarModal = (car) => {
 .car-card-header {
   display: flex;
   align-items: center;
-  gap: 10px;
-  margin-bottom: 6px;
+  gap: 5px;  /* Reduced from 6px */
+  margin-bottom: 2px;  /* Reduced from 4px */
 }
 .car-status-icon {
-  font-size: 1.5em;
+  font-size: 1.1em;  /* Reduced from 1.2em */
   vertical-align: middle;
 }
 .car-name {
-  font-size: 1.13em;
+  font-size: 0.95em;  /* Reduced from 1em */
   font-weight: 600;
   flex: 1;
   color: var(--ion-text-color, #222);
 }
 .car-status-label {
-  font-size: 0.98em;
+  font-size: 0.75em;  /* Reduced from 0.8em */
   font-weight: 500;
-  padding: 2px 10px;
-  border-radius: 8px;
+  padding: 1px 6px;  /* Reduced horizontal padding from 8px */
+  border-radius: 4px;  /* Reduced from 6px */
   background: rgba(0,0,0,0.04);
 }
 .car-card-details {
   display: flex;
-  gap: 18px;
-  margin-top: 2px;
+  gap: 10px;  /* Reduced from 12px */
+  margin-top: 0;  /* Reduced from 1px */
 }
 .car-detail {
   display: flex;
   align-items: center;
-  gap: 4px;
-  font-size: 0.98em;
+  gap: 2px;  /* Reduced from 3px */
+  font-size: 0.8em;  /* Reduced from 0.85em */
   color: #444;
 }
 .car-detail-icon {
-  font-size: 1.1em;
+  font-size: 0.95em;  /* Reduced from 1em */
   color: var(--ion-color-medium, #666);
 }
 .car-speed.speed-high {
@@ -253,9 +250,14 @@ const openCarModal = (car) => {
   color: #92949c;
 }
 .car-address {
-  max-width: 180px;
+  max-width: 170px;  /* Reduced from 180px */
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+/* Make segment button labels smaller */
+ion-segment-button ion-label {
+  font-size: 0.75em;
 }
 </style>

@@ -1,35 +1,35 @@
 <template>
-  <div>
+  <div class="compact-moving-status">
     <ion-item>
-      <ion-icon :icon="carSportOutline" slot="start" color="success"></ion-icon>
+      <ion-icon :icon="carSportOutline" slot="start" color="success" class="status-icon"></ion-icon>
       <ion-label>
-        <h2>En marche</h2>
-        <p> {{ getMovementTime() }}</p>
+        <h3 class="status-title">En marche</h3>
+        <p class="status-subtitle">{{ getMovementTime() }}</p>
       </ion-label>
-      <ion-badge slot="end" color="success">En marche</ion-badge>
+      <ion-badge slot="end" color="success" class="status-badge">En marche</ion-badge>
     </ion-item>
 
     <ion-item v-if="event.speed !== null && event.speed !== undefined">
-      <ion-icon :icon="speedometerOutline" slot="start" color="primary"></ion-icon>
+      <ion-icon :icon="speedometerOutline" slot="start" color="primary" class="status-icon"></ion-icon>
       <ion-label>
-        <h2>Vitesse</h2>
-        <p>{{ event.speed }} km/h</p>
+        <h3 class="status-title">Vitesse</h3>
+        <p class="status-subtitle">{{ event.speed }} km/h</p>
       </ion-label>
     </ion-item>
 
     <ion-item v-if="event.distance !== null && event.distance !== undefined">
-      <ion-icon :icon="navigateOutline" slot="start" color="tertiary"></ion-icon>
+      <ion-icon :icon="navigateOutline" slot="start" color="tertiary" class="status-icon"></ion-icon>
       <ion-label>
-        <h2>Distance parcourue</h2>
-        <p>{{ event.distance }} km</p>
+        <h3 class="status-title">Distance parcourue</h3>
+        <p class="status-subtitle">{{ event.distance }} km</p>
       </ion-label>
     </ion-item>
 
     <ion-item v-if="getMovementTime()">
-      <ion-icon :icon="timeOutline" slot="start" color="secondary"></ion-icon>
+      <ion-icon :icon="timeOutline" slot="start" color="secondary" class="status-icon"></ion-icon>
       <ion-label>
-        <h2>Durée</h2>
-        <p>{{event.time}}</p>
+        <h3 class="status-title">Durée</h3>
+        <p class="status-subtitle">{{event.time}}</p>
       </ion-label>
     </ion-item>
   </div>
@@ -57,3 +57,32 @@ function getMovementTime() {
   return null;
 }
 </script>
+
+<style scoped>
+.compact-moving-status ion-item {
+  --min-height: 36px;
+}
+
+.status-icon {
+  font-size: 16px;
+  margin-inline-end: 8px;
+}
+
+.status-title {
+  font-size: 13px;
+  font-weight: 500;
+  margin-bottom: 1px;
+}
+
+.status-subtitle {
+  font-size: 11px;
+  color: var(--ion-color-medium);
+  margin-top: 0;
+}
+
+.status-badge {
+  font-size: 9px;
+  padding: 3px 6px;
+  height: auto;
+}
+</style>

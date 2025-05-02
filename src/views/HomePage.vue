@@ -14,38 +14,54 @@
         <ion-row class="status-row">
           <ion-col size="6">
             <div class="status-ui-card total">
-              <div class="status-icon-circle total">
-          <ion-icon :icon="carSportOutline" />
+              <div class="status-card-content">
+                <div class="status-icon-circle total">
+                  <ion-icon :icon="carSportOutline" />
+                </div>
+                <div class="status-text">
+                  <div class="status-count">{{ totalVehicules }}</div>
+                  <div class="status-label">Total</div>
+                </div>
               </div>
-              <div class="status-count">{{ totalVehicules }}</div>
-              <div class="status-label">Total</div>
             </div>
           </ion-col>
           <ion-col size="6">
             <div class="status-ui-card marche">
-              <div class="status-icon-circle marche">
-          <ion-icon :icon="carSportOutline" />
+              <div class="status-card-content">
+                <div class="status-icon-circle marche">
+                  <ion-icon :icon="carSportOutline" />
+                </div>
+                <div class="status-text">
+                  <div class="status-count">{{ onlineCount }}</div>
+                  <div class="status-label">Marche</div>
+                </div>
               </div>
-              <div class="status-count">{{ onlineCount }}</div>
-              <div class="status-label">Marche</div>
             </div>
           </ion-col>
           <ion-col size="6">
             <div class="status-ui-card parking">
-              <div class="status-icon-circle parking">
-          <ion-icon :icon="pauseCircleOutline" />
+              <div class="status-card-content">
+                <div class="status-icon-circle parking">
+                  <ion-icon :icon="pauseCircleOutline" />
+                </div>
+                <div class="status-text">
+                  <div class="status-count">{{ ackCount }}</div>
+                  <div class="status-label">Parking</div>
+                </div>
               </div>
-              <div class="status-count">{{ ackCount }}</div>
-              <div class="status-label">Parking</div>
             </div>
           </ion-col>
           <ion-col size="6">
             <div class="status-ui-card stop">
-              <div class="status-icon-circle stop">
-          <ion-icon :icon="powerOutline" />
+              <div class="status-card-content">
+                <div class="status-icon-circle stop">
+                  <ion-icon :icon="powerOutline" />
+                </div>
+                <div class="status-text">
+                  <div class="status-count">{{ offlineCount }}</div>
+                  <div class="status-label">Arrêté</div>
+                </div>
               </div>
-              <div class="status-count">{{ offlineCount }}</div>
-              <div class="status-label">Arrêté</div>
             </div>
           </ion-col>
         </ion-row>
@@ -155,34 +171,35 @@ function contactSupport() {
 
 <style scoped>
 .status-row {
-  margin-bottom: 18px;
+  margin-bottom: 12px; /* Reduced from 18px */
 }
 .status-ui-card {
-  background: #1e1e1e; /* Dark background instead of white */
-  border-radius: 18px;
+  background: #1e1e1e;
+  border-radius: 16px; /* Slightly reduced radius */
   box-shadow: 0 2px 8px rgba(0,0,0,0.2);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 12px 0 10px 0;
   position: relative;
-  min-height: 120px;
+  min-height: 80px; /* Reduced further from 100px */
   transition: box-shadow 0.2s;
+  padding: 8px;
 }
 .status-ui-card:hover {
   box-shadow: 0 4px 16px rgba(0,0,0,0.25);
 }
+.status-card-content {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
 .status-icon-circle {
-  width: 48px;
-  height: 48px;
+  width: 40px; /* Reduced from 48px */
+  height: 40px; /* Reduced from 48px */
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-bottom: 10px;
   position: relative;
-  font-size: 1.7em;
-  background: #2a2a2a; /* Darker background for icon circles */
+  font-size: 1.5em; /* Reduced from 1.7em */
+  background: #2a2a2a;
 }
 .status-icon-circle.total {
   background: rgba(56, 128, 255, 0.2);
@@ -199,6 +216,20 @@ function contactSupport() {
 .status-icon-circle.stop {
   background: rgba(235, 68, 90, 0.2);
   color: #eb445a;
+}
+.status-text {
+  margin-left: 12px;
+}
+.status-count {
+  font-size: 1.8em; /* Reduced from 2.1em */
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.1;
+}
+.status-label {
+  font-size: 0.9em; /* Reduced from 1em */
+  color: #a0a0a0;
+  font-weight: 500;
 }
 .status-dot {
   position: absolute;
@@ -224,25 +255,13 @@ function contactSupport() {
   50% { transform: scale(1.3); opacity: 0.7; }
   100% { transform: scale(1); opacity: 1; }
 }
-.status-count {
-  font-size: 2.1em;
-  font-weight: 700;
-  margin-bottom: 2px;
-  color: #ffffff; /* White text instead of dark */
-}
-.status-label {
-  font-size: 1em;
-  color: #a0a0a0; /* Light gray instead of dark gray */
-  font-weight: 500;
-  margin-top: 2px;
-}
 .dark-nav-card {
   background-size: cover;
   background-position: center;
-  border-radius: 12px;
+  border-radius: 10px; /* Reduced from 12px */
   color: #fff;
   text-align: center;
-  margin-bottom: 12px;
+  margin-bottom: 8px; /* Reduced from 12px */
   box-shadow: none;
   position: relative;
   overflow: hidden;
@@ -254,7 +273,7 @@ function contactSupport() {
   left: 0;
   right: 0;
   bottom: 0;
-  background: rgba(0, 0, 0, 0.65); /* Darker overlay */
+  background: rgba(0, 0, 0, 0.65);
   z-index: 1;
 }
 .dark-card-content {
@@ -262,17 +281,17 @@ function contactSupport() {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 20px 0;
+  padding: 14px 0; /* Reduced from 20px 0 */
   position: relative;
-  z-index: 2; /* Ensure content stays above overlay */
+  z-index: 2;
 }
 .dark-card-icon {
-  font-size: 2.5em;
-  margin-bottom: 10px;
+  font-size: 2.2em; /* Reduced from 2.5em */
+  margin-bottom: 6px; /* Reduced from 10px */
   color: #fff;
 }
 .dark-card-label {
-  font-size: 1.3em;
+  font-size: 1.2em; /* Reduced from 1.3em */
   font-weight: bold;
   color: #fff;
   text-align: center;
@@ -280,11 +299,11 @@ function contactSupport() {
 .status-ui-card.horizontal {
   flex-direction: row;
   justify-content: flex-start;
-  padding: 15px 20px;
+  padding: 12px 16px; /* Reduced from 15px 20px */
   min-height: auto;
 }
 .status-text {
-  margin-left: 20px;
+  margin-left: 16px; /* Reduced from 20px */
   display: flex;
   flex-direction: column;
   align-items: flex-start;

@@ -69,7 +69,7 @@
 </template>
 
 <script setup lang="ts">
-import {computed, onMounted, ref} from 'vue';
+import {computed, onMounted, ref, watch} from 'vue';
 import {useCarStore} from '@/stores/carStore';
 import {
   IonButtons,
@@ -97,11 +97,13 @@ import {
   speedometer
 } from 'ionicons/icons';
 import CarModal from '@/components/CarModal.vue';
+import { useRoute } from 'vue-router';
 
 const search = ref('');
 const statusFilter = ref('all');
 const isModalOpen = ref(false);
 const selectedCar = ref(null);
+const route = useRoute();
 
 const carStore = useCarStore();
 const { groups, loading, error, fetchCars } = carStore;
@@ -109,6 +111,16 @@ const { groups, loading, error, fetchCars } = carStore;
 onMounted(() => {
   console.log('List component: groups is', carStore.groups);
   if (!carStore.groups?.length) carStore.fetchCars();
+  
+  // Check if statusFilter is provided in the URL query
+  if (route.query.statusFilter && typeof route.query.statusFilter === 'string') {
+    const validFilters = ['all', 'online', 'offline', 'ack'];
+    const filterFromQuery = route.query.statusFilter;
+    
+    if (validFilters.includes(filterFromQuery)) {
+      statusFilter.value = filterFromQuery;
+    }
+  }
 });
 
 const getStatusColor = (status: string) => {

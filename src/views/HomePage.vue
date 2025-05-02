@@ -13,7 +13,7 @@
         <!-- Status Cards Row -->
         <ion-row class="status-row">
           <ion-col size="6">
-            <div class="status-ui-card total">
+            <div class="status-ui-card total" @click="goTo('/list')">
               <div class="status-card-content">
                 <div class="status-icon-circle total">
                   <ion-icon :icon="carSportOutline" />
@@ -26,7 +26,7 @@
             </div>
           </ion-col>
           <ion-col size="6">
-            <div class="status-ui-card marche">
+            <div class="status-ui-card marche" @click="goTo('/list', { statusFilter: 'online' })">
               <div class="status-card-content">
                 <div class="status-icon-circle marche">
                   <ion-icon :icon="carSportOutline" />
@@ -39,7 +39,7 @@
             </div>
           </ion-col>
           <ion-col size="6">
-            <div class="status-ui-card parking">
+            <div class="status-ui-card parking" @click="goTo('/list', { statusFilter: 'ack' })">
               <div class="status-card-content">
                 <div class="status-icon-circle parking">
                   <ion-icon :icon="pauseCircleOutline" />
@@ -52,7 +52,7 @@
             </div>
           </ion-col>
           <ion-col size="6">
-            <div class="status-ui-card stop">
+            <div class="status-ui-card stop" @click="goTo('/list', { statusFilter: 'offline' })">
               <div class="status-card-content">
                 <div class="status-icon-circle stop">
                   <ion-icon :icon="powerOutline" />
@@ -161,8 +161,8 @@ const onlineCount = computed(() => allCars.value.filter(car => car.online === 'o
 const ackCount = computed(() => allCars.value.filter(car => car.online === 'ack').length);
 const offlineCount = computed(() => allCars.value.filter(car => car.online === 'offline').length);
 
-function goTo(path: string) {
-  router.push(path);
+function goTo(path: string, query?: object) {
+  router.push({ path, query });
 }
 function contactSupport() {
   window.open('https://wa.me/212600000000', '_blank');

@@ -5,12 +5,17 @@
         <ion-title>Menu</ion-title>
       </ion-toolbar>
     </ion-header>
-    
+
     <ion-content>
       <ion-list>
-        <ion-item v-for="item in menuItems" :key="item.path" :router-link="item.path" router-direction="root" :class="{ 'selected': isActive(item.path) }" @click="closeMenu">
+        <ion-item v-for="item in menuItems" :key="item.path" :router-link="item.path" router-direction="root"
+          :class="{ 'selected': isActive(item.path) }" @click="closeMenu">
           <ion-icon :icon="item.icon" slot="start"></ion-icon>
           <ion-label>{{ item.title }}</ion-label>
+        </ion-item>
+        <ion-item>
+          <ion-icon :icon="logoWhatsapp" slot="start"></ion-icon>
+          <ion-label @click="openWhatsApp">Support</ion-label>
         </ion-item>
       </ion-list>
     </ion-content>
@@ -25,9 +30,8 @@
   </ion-menu>
 </template>
 
-<script lang="ts">
-import {defineComponent} from 'vue';
-import {useRoute, useRouter} from 'vue-router';
+<script lang="ts" setup>
+import { useRoute, useRouter } from 'vue-router';
 import {
   IonButton,
   IonContent,
@@ -42,59 +46,37 @@ import {
   IonToolbar,
   menuController
 } from '@ionic/vue';
-import {documentTextOutline, homeOutline, listOutline, logOutOutline, mapOutline, timeOutline} from 'ionicons/icons';
-import {authService} from '@/services/authService';
+import { documentTextOutline, homeOutline, listOutline, logOutOutline, logoWhatsapp, mapOutline, timeOutline } from 'ionicons/icons';
+import { authService } from '@/services/authService';
 
-export default defineComponent({
-  name: 'SideMenu',
-  components: {
-    IonMenu,
-    IonHeader,
-    IonToolbar,
-    IonTitle,
-    IonContent,
-    IonList,
-    IonItem,
-    IonIcon,
-    IonLabel,
-    IonFooter,
-    IonButton
-  },
-  setup() {
-    const route = useRoute();
-    const router = useRouter();
-    
-    const menuItems = [
-      { title: 'Home', path: '/home', icon: homeOutline },
-      { title: 'Map', path: '/map', icon: mapOutline },
-      { title: 'List', path: '/list', icon: listOutline },
-      { title: 'Historique', path: '/history', icon: timeOutline },
-      { title: 'Rapports', path: '/rapports', icon: documentTextOutline }
-    ];
+const route = useRoute();
+const router = useRouter();
+const openWhatsApp = () => {
+  const phoneNumber = '1234567890'; // Replace with the actual phone number
+  const url = `https://wa.me/${phoneNumber}?text=`;
+  window.open(url, '_blank');
+};
+const menuItems = [
+  { title: 'Home', path: '/home', icon: homeOutline },
+  { title: 'Map', path: '/map', icon: mapOutline },
+  { title: 'List', path: '/list', icon: listOutline },
+  { title: 'Historique', path: '/history', icon: timeOutline },
+  { title: 'Rapports', path: '/rapports', icon: documentTextOutline }
+];
 
-    const isActive = (path: string) => {
-      return route.path === path;
-    };
+const isActive = (path: string) => {
+  return route.path === path;
+};
 
-    const closeMenu = () => {
-      menuController.close();
-    };
+const closeMenu = () => {
+  menuController.close();
+};
 
-    const logout = async () => {
-      await authService.logout?.(); // If you have a logout method
-      router.replace('/login');
-      menuController.close();
-    };
-
-    return {
-      menuItems,
-      isActive,
-      closeMenu,
-      logout,
-      logOutOutline
-    };
-  }
-});
+const logout = async () => {
+  await authService.logout?.(); // If you have a logout method
+  router.replace('/login');
+  menuController.close();
+};
 </script>
 
 <style scoped>

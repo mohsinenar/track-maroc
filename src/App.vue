@@ -16,6 +16,10 @@
           <ion-icon :icon="mapOutline" />
           <ion-label>Map</ion-label>
         </ion-tab-button>
+        <ion-tab-button tab="support" @click="openWhatsApp">
+          <ion-icon :icon="logoWhatsapp" />
+          <ion-label>support</ion-label>
+        </ion-tab-button>
       </ion-tab-bar>
     </ion-tabs>
     <ion-router-outlet v-else id="main-content"></ion-router-outlet>
@@ -28,7 +32,7 @@ import SideMenu from '@/components/SideMenu.vue';
 import {computed, onMounted, onUnmounted} from 'vue';
 import {useRoute} from 'vue-router';
 import {useCarStore} from '@/stores/carStore';
-import {homeOutline, listOutline, mapOutline} from 'ionicons/icons';
+import {homeOutline, listOutline, logoWhatsapp, mapOutline} from 'ionicons/icons';
 
 const route = useRoute();
 const showMenu = computed(() => route.path !== '/login');
@@ -46,6 +50,12 @@ onMounted(() => {
 onUnmounted(() => {
   if (intervalId) clearInterval(intervalId);
 });
+
+const openWhatsApp = () => {
+  const phoneNumber = '1234567890'; // Replace with the actual phone number
+  const url = `https://wa.me/${phoneNumber}?text=`;
+  window.open(url, '_blank');
+};
 </script>
 
 <style scoped>

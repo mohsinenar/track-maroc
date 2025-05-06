@@ -210,7 +210,7 @@
               <div class="summary-row">
                 <div class="summary-tile">
                   <ion-icon :icon="waterOutline" color="danger"></ion-icon>
-                  <div class="summary-value">{{ historyData.fuel_consumption || '0' }} <span>L</span></div>
+                  <div class="summary-value">{{ computeFuel(historyData)|| '0' }} <span>L</span></div>
                   <div class="summary-label">Carburant</div>
                 </div>
                 
@@ -324,7 +324,22 @@ const cars = computed(() => {
     return group.items;
   });
 });
-
+const computeFuel = function (historyData) {
+  const first_array = historyData.items[0].items[0].other_arr;
+  const last_array = historyData.items[historyData.items.length - 1].items[0].other_arr;
+  
+  const get_fuel = function(arr: string[]): number {
+    for (const item of arr) {
+      if (item.split(":")[0] === 'io107') {
+        return Number(item.split(":")[1]);
+      }
+    }
+    return 0;
+  };
+  const fuelDifference = get_fuel(last_array) - get_fuel(first_array);
+  console.log('Fuel difference:', fuelDifference);
+  return fuelDifference/100;
+};
 const periods = [
   { label: "Aujourd'hui", value: 'today', icon: todayOutline },
   { label: "Hier", value: 'yesterday', icon: calendarOutline },

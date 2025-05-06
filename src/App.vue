@@ -52,7 +52,7 @@ onUnmounted(() => {
 });
 
 const openWhatsApp = () => {
-  const phoneNumber = '1234567890'; // Replace with the actual phone number
+  const phoneNumber = '+212662244939'; // Replace with the actual phone number
   const url = `https://wa.me/${phoneNumber}?text=`;
   window.open(url, '_blank');
 };

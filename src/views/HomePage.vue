@@ -165,7 +165,7 @@ function goTo(path: string, query?: object) {
   router.push({ path, query });
 }
 function contactSupport() {
-  window.open('https://wa.me/212600000000', '_blank');
+  window.open('https://wa.me/212662244939', '_blank');
 }
 </script>
 

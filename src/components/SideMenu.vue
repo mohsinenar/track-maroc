@@ -52,7 +52,7 @@ import { authService } from '@/services/authService';
 const route = useRoute();
 const router = useRouter();
 const openWhatsApp = () => {
-  const phoneNumber = '1234567890'; // Replace with the actual phone number
+  const phoneNumber = '212662244939'; // Replace with the actual phone number
   const url = `https://wa.me/${phoneNumber}?text=`;
   window.open(url, '_blank');
 };

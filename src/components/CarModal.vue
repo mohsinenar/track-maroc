@@ -9,8 +9,12 @@
       </ion-toolbar>
     </ion-header>
     <ion-content class="ion-padding" v-if="car">
+
       <div class="car-modal-content">
-        <!-- Status Indicator -->
+        <div class="car-status-indicator" @click="goToCarMap" style="background: #007aff;">
+          <ion-icon :icon="mapOutline" class="status-icon"/>
+          <span class="status-text">Map</span>
+        </div>
         <div class="car-status-indicator" :style="{ background: getStatusColor(car.online) }">
           <ion-icon :icon="getStatusIcon(car.online)" class="status-icon"/>
           <span class="status-text">{{ getStatusLabel(car.online) }}</span>
@@ -95,6 +99,7 @@ import {
   carSportOutline,
   flameOutline,
   locationOutline,
+  mapOutline,
   navigateOutline,
   pauseCircleOutline,
   powerOutline,
@@ -103,6 +108,7 @@ import {
   toggleOutline,
   waterOutline
 } from 'ionicons/icons';
+import { useRouter } from 'vue-router';
 
 const props = defineProps({
   isOpen: {
@@ -116,11 +122,15 @@ const props = defineProps({
 });
 
 const emit = defineEmits(['update:isOpen']);
-
+const router = useRouter();
 const closeModal = () => {
   emit('update:isOpen', false);
 };
 
+const goToCarMap = () => {
+  closeModal();
+  router.push({ name: 'CarMap', params: { carId: props.car.id } });
+};
 const getStatusColor = (status: string) => {
   if (status === 'online') return '#2dd36f'; // green
   if (status === 'offline') return '#eb445a'; // red

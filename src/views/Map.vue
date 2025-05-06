@@ -31,7 +31,7 @@
               :icon-url="getCarIconUrl(car)"
             />
             <h1>hello</h1>
-            <l-tooltip :options="{ permanent: true, direction: 'top' }">{{ car.name }}</l-tooltip>
+            <l-tooltip :options="{ permanent: true, direction: 'right' }">{{ car.name }}</l-tooltip>
           </l-marker>
           
           <!-- Car trails -->

@@ -29,12 +29,10 @@
             :lat-lng="carPosition"
             @click="openCarModal(car)">
             <l-icon
-              :icon-size="getIconSize(car)"
               :icon-anchor="getIconAnchor(car)"
               :icon-url="getCarIconUrl(car)"
               :style="getRotationStyle(car)"
             />
-            <l-tooltip :options="{ permanent: true, direction: 'right' }">{{ car.name }}</l-tooltip>
           </l-marker>
           
           <!-- Car trail -->
@@ -157,13 +155,6 @@ const getCarTrailColor = (car) => {
   return 'blue';
 };
 
-// Get icon size based on icon data from car
-const getIconSize = (car) => {
-  if (car?.icon?.width && car?.icon?.height) {
-    return [car.icon.width, car.icon.height];
-  }
-  return [25, 33];
-};
 
 // Get icon anchor based on icon data
 const getIconAnchor = (car) => {
@@ -174,8 +165,8 @@ const getIconAnchor = (car) => {
 };
 
 const getCarIconUrl = (car) => {
-  console.log(car.icon.path);
-  return  "http://www.trackmaroc.com/" + car.icon.path;
+  console.log(car.online);
+  return  "assets/" + car.online + ".png";
 };
 
 // Get rotation style based on car course

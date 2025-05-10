@@ -20,18 +20,14 @@
           
           <!-- Car markers with rotation based on course -->
           <l-marker 
-          :style="getRotationStyle(car)"
             v-for="car in cars"
             :key="car.id"
             :lat-lng="[car.lat, car.lng]"
             @click="openCarModal(car)">
             <l-icon
-              :icon-size="getIconSize(car)"
               :icon-anchor="getIconAnchor(car)"
               :icon-url="getCarIconUrl(car)"
             />
-            <h1>hello</h1>
-            <l-tooltip :options="{ permanent: true, direction: 'right' }">{{ car.name }}</l-tooltip>
           </l-marker>
           
           <!-- Car trails -->
@@ -94,22 +90,17 @@ const cars = computed(() => {
     return group.items;
   });
   
-  console.log(`Found ${allCars.length} cars across all groups`);
   return allCars;
 });
 
 onMounted(async () => {
   if (!carStore.groups?.length) {
-    console.log('Fetching cars data for map...');
     await carStore.fetchCars();
-    console.log('After fetch, groups data:', JSON.stringify(carStore.groups).slice(0, 300) + '...');
   }
   
   // Force re-evaluation of cars computed property
   setTimeout(() => {
-    console.log('Cars data available for map:', cars.value.length);
     if (cars.value.length > 0) {
-      console.log('First car sample:', JSON.stringify(cars.value[0]).slice(0, 300) + '...');
     }
   }, 1000);
 });
@@ -224,19 +215,6 @@ const getCarNameHtml = (car) => {
   `;
 };
 
-// Define dynamic icon size and anchor
-const dynamicSize = [30, 40];
-const dynamicAnchor = [15, 30];
-
-
-// Get icon size based on icon data from car
-const getIconSize = (car) => {
-  if (car?.icon?.width && car?.icon?.height) {
-    return [car.icon.width, car.icon.height];
-  }
-  return [25, 33]; 
-};
-
 const getIconAnchor = (car) => {
   if (car?.icon?.width && car?.icon?.height) {
     return [car.icon.width / 2, car.icon.height];
@@ -246,20 +224,7 @@ const getIconAnchor = (car) => {
 
 // Get icon URL from car data
 const getCarIconUrl = (car) => {
-  console.log(car.icon.path);
-  return  "http://www.trackmaroc.com/" + car.icon.path;
-};
-
-// Get rotation style based on car course
-const getRotationStyle = (car) => {
-  if (!car || car.course === undefined || car.course === null) {
-    return {};
-  }
-  
-  return {
-    transform: `rotate(${car.course}deg)`,
-    transformOrigin: 'center'
-  };
+  return  "assets/" + car.online + ".png";
 };
 
 </script>

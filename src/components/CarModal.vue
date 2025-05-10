@@ -78,7 +78,6 @@
 </template>
 
 <script setup lang="ts">
-import {defineEmits, defineProps} from 'vue';
 import {
   IonButton,
   IonButtons,

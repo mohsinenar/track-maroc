@@ -1,14 +1,14 @@
 <template>
-  <div class="compact-idle-status">
+  <div class="status-component idle">
     <ion-item>
       <ion-icon :icon="pauseCircleOutline" slot="start" color="warning" class="status-icon"></ion-icon>
       <ion-label>
         <h3 class="status-title">En parking</h3>
-        <p class="status-subtitle">{{ getMovementTime() }}</p>
+        <p class="status-subtitle">{{ formatTime(event.raw_time) }}</p>
       </ion-label>
       <ion-badge slot="end" color="warning" class="status-badge">En parking</ion-badge>
     </ion-item>
-    <ion-item v-if="getMovementTime()">
+    <ion-item v-if="event.time">
       <ion-icon :icon="timeOutline" slot="start" color="secondary" class="status-icon"></ion-icon>
       <ion-label>
         <h3 class="status-title">Durée</h3>
@@ -21,9 +21,7 @@
 <script setup lang="ts">
 import {IonBadge, IonIcon, IonItem, IonLabel} from '@ionic/vue';
 import {pauseCircleOutline, timeOutline} from 'ionicons/icons';
-import {defineProps} from 'vue';
-import {format} from 'date-fns';
-import {fr} from 'date-fns/locale';
+import {formatTime} from '../../../utils/dateUtils';
 
 const props = defineProps({
   event: {
@@ -31,18 +29,10 @@ const props = defineProps({
     required: true
   }
 });
-
-function getMovementTime() {
-  if (props.event && props.event.raw_time) {
-    const date = new Date(props.event.raw_time);
-    return format(date, 'dd MMMM yyyy à HH:mm:ss', { locale: fr });
-  }
-  return null;
-}
 </script>
 
 <style scoped>
-.compact-idle-status ion-item {
+.status-component ion-item {
   --min-height: 36px;
 }
 

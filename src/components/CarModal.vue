@@ -1,8 +1,8 @@
 <template>
-  <ion-modal :is-open="isOpen" @didDismiss="closeModal" class="car-details-modal compact-modal">
+  <ion-modal :is-open="isOpen" @didDismiss="closeModal">
     <ion-header>
-      <ion-toolbar color="light">
-        <ion-title size="small">{{ car?.name || car?.title || 'Car Details' }}</ion-title>
+      <ion-toolbar>
+        <ion-title>{{ car?.name || car?.title || 'Car Details' }}</ion-title>
         <ion-buttons slot="end">
           <ion-button @click="closeModal">
             <ion-icon :icon="closeOutline" slot="icon-only"></ion-icon>
@@ -10,57 +10,51 @@
         </ion-buttons>
       </ion-toolbar>
     </ion-header>
-    <ion-content class="ion-padding-horizontal">
-      <div class="car-modal-content">
-        <!-- Status Bar -->
-        <div class="status-bar">
-          <div class="car-status-badge" @click="goToCarMap">
-            <ion-icon :icon="mapOutline" class="status-icon"/>
-            <span class="badge-text">Map</span>
-          </div>
-          <div class="car-status-badge" :class="car.online">
-            <ion-icon :icon="getStatusIcon(car.online)" class="status-icon"/>
-            <span class="badge-text">{{ getStatusLabel(car.online) }}</span>
-          </div>
-          <div class="car-status-badge" :class="getSpeedClass(car.speed)">
-            <ion-icon :icon="speedometerOutline" class="status-icon"/>
-            <span class="badge-text">{{ car.speed }} km/h</span>
-          </div>
-        </div>
 
-        <!-- Basic Car Info -->
-        <ion-card class="info-card">
-          <ion-card-header>
-            <ion-card-subtitle>Vehicle Information</ion-card-subtitle>
-          </ion-card-header>
-          <ion-list lines="full">
-            <!-- Location Item -->
-            <ion-item>
-              <ion-icon :icon="locationOutline" slot="start" color="primary"></ion-icon>
+    <ion-content v-if="car">
+      <!-- Car Status Section -->
+      <ion-list >
+        <ion-item>
+          <ion-grid>
+            <ion-row>
+              <ion-col size="12">
+                <ion-chip :color="getStatusChipColor(car.online)" @click="goToCarMap">
+                  <ion-icon :icon="getStatusIcon(car.online)"></ion-icon>
+                  <ion-label>{{ getStatusLabel(car.online) }}</ion-label>
+                </ion-chip>
+              </ion-col>
+              <ion-col size="6">
+                <ion-chip :color="getSpeedChipColor(car.speed)">
+                  <ion-icon :icon="speedometerOutline"></ion-icon>
+                  <ion-label>{{ car.speed }} km/h</ion-label>
+                </ion-chip>
+              </ion-col>
+              <ion-col size="6">
+                <ion-chip color="primary" @click="goToCarMap">
+                  <ion-icon :icon="mapOutline"></ion-icon>
+                  <ion-label>Voir sur le map </ion-label>
+                </ion-chip>
+              </ion-col>
+            </ion-row>
+          </ion-grid>
+        </ion-item>
+      </ion-list>
+
+      <!-- Location Section -->
+      <ion-item lines="full">
+        <ion-icon :icon="locationOutline" slot="start" color="primary"></ion-icon>
+        <ion-label>
+          <ion-note>Location</ion-note>
+          <p>{{ car.address && car.address !== '-' ? car.address : 'Not available' }}</p>
+        </ion-label>
+      </ion-item>
+      <ion-item lines="full" v-for="(sensor, index) in car.sensors" :key="index">
+              <ion-icon :icon="getSensorIcon(sensor)" slot="start" :color="getSensorColor(sensor)"></ion-icon>
               <ion-label>
-                <p class="label-title">Location</p>
-                <h3>{{ car.address && car.address !== '-' ? car.address : 'Not available' }}</h3>
+                <ion-note>{{ sensor.name }}</ion-note>
+                <p>{{ sensor.value }}</p>
               </ion-label>
             </ion-item>
-          </ion-list>
-        </ion-card>
-
-        <!-- Sensors -->
-        <ion-card class="sensor-card" v-if="car.sensors && car.sensors.length">
-          <ion-card-header>
-            <ion-card-subtitle>Sensors</ion-card-subtitle>
-          </ion-card-header>
-          <ion-list lines="full">
-            <ion-item v-for="(sensor, index) in car.sensors" :key="index" :class="getSensorCardClass(sensor)">
-              <ion-icon :icon="getSensorIcon(sensor)" slot="start"></ion-icon>
-              <ion-label>
-                <p class="label-title">{{ sensor.name }}</p>
-                <h3>{{ sensor.value }}</h3>
-              </ion-label>
-            </ion-item>
-          </ion-list>
-        </ion-card>
-      </div>
     </ion-content>
   </ion-modal>
 </template>
@@ -69,18 +63,23 @@
 import {
   IonButton,
   IonButtons,
-  IonCard,
-  IonCardHeader,
-  IonCardSubtitle,
   IonContent,
   IonHeader,
   IonIcon,
   IonItem,
   IonLabel,
-  IonList,
   IonModal,
   IonTitle,
   IonToolbar,
+  IonAccordion,
+  IonAccordionGroup,
+  IonChip,
+  IonGrid,
+  IonRow,
+  IonCol,
+  IonList,
+  IonListHeader,
+  IonNote
 } from '@ionic/vue';
 import {
   analyticsOutline,
@@ -163,18 +162,6 @@ const getSensorIcon = (sensor: any) => {
   return analyticsOutline; // default icon
 };
 
-const getSensorIconClass = (sensor: any) => {
-  const type = sensor.type?.toLowerCase();
-  const name = sensor.name?.toLowerCase();
-
-  if (type === 'acc') return 'contact-sensor';
-  if (name.includes('carburant') || type === 'fuel_tank') return 'fuel-sensor';
-  if (name.includes('temperature') || name.includes('temp')) return 'temp-sensor';
-  if (name.includes('rpm') || name.includes('moteur')) return 'engine-sensor';
-
-  return '';
-};
-
 const getSensorCardClass = (sensor: any) => {
   const type = sensor.type?.toLowerCase();
 
@@ -184,144 +171,41 @@ const getSensorCardClass = (sensor: any) => {
 
   return '';
 };
+
+const getStatusChipColor = (status: string) => {
+  if (status === 'online') return 'success';
+  if (status === 'offline') return 'danger';
+  if (status === 'ack') return 'warning';
+  return 'medium';
+};
+
+const getSpeedChipColor = (speed: number) => {
+  if (speed > 80) return 'danger';
+  if (speed > 0) return 'success';
+  return 'medium';
+};
+
+const getSensorColor = (sensor: any) => {
+  const type = sensor.type?.toLowerCase();
+  const name = sensor.name?.toLowerCase();
+
+  if (type === 'acc' || name.includes('contacte')) return 'tertiary';
+  if (name.includes('carburant')) return 'primary';
+  if (name.includes('kilometrage') || name.includes('distance')) return 'secondary';
+  if (name.includes('temperature') || name.includes('temp')) return 'warning';
+  if (name.includes('rpm') || name.includes('moteur')) return 'danger';
+  if (name.includes('conso')) return 'success';
+
+  return 'medium'; // default color
+};
 </script>
 
 <style scoped>
-.car-modal-content {
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  padding-bottom: 20px;
-}
-
-.car-status-indicator {
+/* Minimal styling - most styling comes from Ionic components */
+ion-chip {
+  height: auto;
+  margin: 4px auto;
+  padding: 8px 12px;
   width: 100%;
-  padding: 16px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: 16px;
-  border-radius: 8px;
-}
-
-.status-icon {
-  font-size: 2em;
-  margin-right: 8px;
-}
-
-.status-text {
-  font-size: 1.2em;
-  font-weight: 500;
-  color: white;
-}
-
-.car-speed.speed-high {
-  color: #eb445a;
-  font-weight: 600;
-}
-
-.car-speed.speed-moving {
-  color: #2dd36f;
-  font-weight: 600;
-}
-
-.car-speed.speed-stopped {
-  color: #92949c;
-}
-
-.info-card, .sensor-card {
-  margin-bottom: 20px;
-  border-radius: 12px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-}
-
-ion-card-title {
-  font-size: 1.2rem;
-  font-weight: 600;
-}
-
-/* Sensor Grid Styling */
-.sensor-grid {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  padding: 8px 0;
-}
-
-.sensor-item {
-  background: #f8f8f8;
-  border-radius: 10px;
-  padding: 14px;
-  width: 100%;
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  transition: transform 0.2s, box-shadow 0.2s;
-  border-left: 4px solid #ddd;
-  gap: 16px;
-}
-
-.sensor-item:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-}
-
-.sensor-icon-container {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  min-width: 50px;
-  height: 50px;
-  border-radius: 50%;
-  background-color: #e1e1e1;
-  flex-shrink: 0;
-}
-
-.sensor-icon-container ion-icon {
-  font-size: 26px;
-  color: #555;
-}
-
-.sensor-data {
-  flex: 1;
-  text-align: left;
-}
-
-.sensor-data h3 {
-  margin: 0 0 6px 0;
-  font-size: 0.9rem;
-  font-weight: 600;
-  color: #222;
-}
-
-.sensor-value {
-  margin: 0;
-  font-size: 1.1rem;
-  font-weight: 500;
-  color: #444;
-}
-
-.active-sensor {
-  border-left: 4px solid #2dd36f;
-}
-
-.inactive-sensor {
-  border-left: 4px solid #eb445a;
-}
-
-.speed-sensor {
-  background-color: #ffeaf4;
-}
-
-.speed-sensor ion-icon {
-  color: #cf2e74;
-}
-
-.location-sensor {
-  background-color: #e8f8ff;
-}
-
-.location-sensor ion-icon {
-  color: #0088cc;
 }
 </style>

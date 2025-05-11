@@ -328,7 +328,7 @@ const computeFuel = function (historyData) {
   const first_array = historyData.items[0].items[0].other_arr;
   const last_array = historyData.items[historyData.items.length - 1].items[0].other_arr;
   
-  const get_fuel = function(arr: string[]): number {
+  const getFuel = function(arr: string[]): number {
     for (const item of arr) {
       if (item.split(":")[0] === 'io107') {
         return Number(item.split(":")[1]);
@@ -336,9 +336,8 @@ const computeFuel = function (historyData) {
     }
     return 0;
   };
-  const fuelDifference = get_fuel(last_array) - get_fuel(first_array);
-  console.log('Fuel difference:', fuelDifference);
-  return fuelDifference/100;
+  const fuelDifference = getFuel(last_array) - getFuel(first_array);
+  return Math.round(fuelDifference * 0.1);
 };
 const periods = [
   { label: "Aujourd'hui", value: 'today', icon: todayOutline },

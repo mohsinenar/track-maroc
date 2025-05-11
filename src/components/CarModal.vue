@@ -44,8 +44,8 @@
       <ion-item lines="full">
         <ion-icon :icon="locationOutline" slot="start" color="primary"></ion-icon>
         <ion-label>
-          <ion-note>Location</ion-note>
-          <p>{{ car.address && car.address !== '-' ? car.address : 'Not available' }}</p>
+          <ion-note><Address></Address></ion-note>
+          <p>{{ car.address && car.address !== '-' ? car.address : '-' }}</p>
         </ion-label>
       </ion-item>
       <ion-item lines="full" v-for="(sensor, index) in car.sensors" :key="index">

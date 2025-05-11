@@ -1,76 +1,64 @@
 <template>
-  <ion-modal :is-open="isOpen" @didDismiss="closeModal" class="car-details-modal">
+  <ion-modal :is-open="isOpen" @didDismiss="closeModal" class="car-details-modal compact-modal">
     <ion-header>
-      <ion-toolbar>
-        <ion-title>{{ car?.name || car?.title || 'Car Details' }}</ion-title>
+      <ion-toolbar color="light">
+        <ion-title size="small">{{ car?.name || car?.title || 'Car Details' }}</ion-title>
         <ion-buttons slot="end">
-          <ion-button @click="closeModal">Close</ion-button>
+          <ion-button @click="closeModal">
+            <ion-icon :icon="closeOutline" slot="icon-only"></ion-icon>
+          </ion-button>
         </ion-buttons>
       </ion-toolbar>
     </ion-header>
-    <ion-content class="ion-padding" v-if="car">
-
+    <ion-content class="ion-padding-horizontal">
       <div class="car-modal-content">
-        <div class="car-status-indicator" @click="goToCarMap" style="background: #007aff;">
-          <ion-icon :icon="mapOutline" class="status-icon"/>
-          <span class="status-text">Map</span>
-        </div>
-        <div class="car-status-indicator" :style="{ background: getStatusColor(car.online) }">
-          <ion-icon :icon="getStatusIcon(car.online)" class="status-icon"/>
-          <span class="status-text">{{ getStatusLabel(car.online) }}</span>
+        <!-- Status Bar -->
+        <div class="status-bar">
+          <div class="car-status-badge" @click="goToCarMap">
+            <ion-icon :icon="mapOutline" class="status-icon"/>
+            <span class="badge-text">Map</span>
+          </div>
+          <div class="car-status-badge" :class="car.online">
+            <ion-icon :icon="getStatusIcon(car.online)" class="status-icon"/>
+            <span class="badge-text">{{ getStatusLabel(car.online) }}</span>
+          </div>
+          <div class="car-status-badge" :class="getSpeedClass(car.speed)">
+            <ion-icon :icon="speedometerOutline" class="status-icon"/>
+            <span class="badge-text">{{ car.speed }} km/h</span>
+          </div>
         </div>
 
         <!-- Basic Car Info -->
         <ion-card class="info-card">
           <ion-card-header>
-            <ion-card-title>Basic Information</ion-card-title>
+            <ion-card-subtitle>Vehicle Information</ion-card-subtitle>
           </ion-card-header>
-          <ion-card-content>
-            <div class="sensor-grid">
-              <!-- Speed Item -->
-              <div class="sensor-item">
-                <div class="sensor-icon-container speed-sensor">
-                  <ion-icon :icon="speedometerOutline"/>
-                </div>
-                <div class="sensor-data">
-                  <h3>Speed</h3>
-                  <p class="sensor-value" :class="getSpeedClass(car.speed)">{{ car.speed }} km/h</p>
-                </div>
-              </div>
-
-              <!-- Location Item -->
-              <div class="sensor-item">
-                <div class="sensor-icon-container location-sensor">
-                  <ion-icon :icon="locationOutline"/>
-                </div>
-                <div class="sensor-data">
-                  <h3>Location</h3>
-                  <p class="sensor-value">{{ car.address && car.address !== '-' ? car.address : 'Not available' }}</p>
-                </div>
-              </div>
-            </div>
-          </ion-card-content>
+          <ion-list lines="full">
+            <!-- Location Item -->
+            <ion-item>
+              <ion-icon :icon="locationOutline" slot="start" color="primary"></ion-icon>
+              <ion-label>
+                <p class="label-title">Location</p>
+                <h3>{{ car.address && car.address !== '-' ? car.address : 'Not available' }}</h3>
+              </ion-label>
+            </ion-item>
+          </ion-list>
         </ion-card>
 
         <!-- Sensors -->
         <ion-card class="sensor-card" v-if="car.sensors && car.sensors.length">
           <ion-card-header>
-            <ion-card-title>Sensors</ion-card-title>
+            <ion-card-subtitle>Sensors</ion-card-subtitle>
           </ion-card-header>
-          <ion-card-content>
-            <div class="sensor-grid">
-              <div v-for="(sensor, index) in car.sensors" :key="index" class="sensor-item"
-                   :class="getSensorCardClass(sensor)">
-                <div class="sensor-icon-container" :class="getSensorIconClass(sensor)">
-                  <ion-icon :icon="getSensorIcon(sensor)"/>
-                </div>
-                <div class="sensor-data">
-                  <h3>{{ sensor.name }}</h3>
-                  <p class="sensor-value">{{ sensor.value }}</p>
-                </div>
-              </div>
-            </div>
-          </ion-card-content>
+          <ion-list lines="full">
+            <ion-item v-for="(sensor, index) in car.sensors" :key="index" :class="getSensorCardClass(sensor)">
+              <ion-icon :icon="getSensorIcon(sensor)" slot="start"></ion-icon>
+              <ion-label>
+                <p class="label-title">{{ sensor.name }}</p>
+                <h3>{{ sensor.value }}</h3>
+              </ion-label>
+            </ion-item>
+          </ion-list>
         </ion-card>
       </div>
     </ion-content>
@@ -82,20 +70,23 @@ import {
   IonButton,
   IonButtons,
   IonCard,
-  IonCardContent,
   IonCardHeader,
-  IonCardTitle,
+  IonCardSubtitle,
   IonContent,
   IonHeader,
   IonIcon,
+  IonItem,
+  IonLabel,
+  IonList,
   IonModal,
   IonTitle,
-  IonToolbar
+  IonToolbar,
 } from '@ionic/vue';
 import {
   analyticsOutline,
   carOutline,
   carSportOutline,
+  closeOutline,
   flameOutline,
   locationOutline,
   mapOutline,
@@ -107,7 +98,7 @@ import {
   toggleOutline,
   waterOutline
 } from 'ionicons/icons';
-import { useRouter } from 'vue-router';
+import {useRouter} from 'vue-router';
 
 const props = defineProps({
   isOpen: {

@@ -44,9 +44,6 @@
       <ion-item lines="full">
         <ion-icon :icon="locationOutline" slot="start" color="primary"></ion-icon>
         <ion-label>
-          <ion-note>
-            <Address></Address>
-          </ion-note>
           <p>{{ car.address && car.address !== '-' ? car.address : '-' }}</p>
         </ion-label>
       </ion-item>

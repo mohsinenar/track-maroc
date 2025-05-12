@@ -11,9 +11,10 @@
     <ion-content :fullscreen="true">
       <div class="map-container">
         <l-map
+          v-if="car"
             ref="map"
             v-model:zoom="zoom"
-            :center="carPosition"
+            :center="center"
             :use-global-leaflet="false"
             @ready="onMapReady">
           <l-tile-layer
@@ -25,11 +26,10 @@
 
           <!-- Single car marker with rotation -->
           <l-marker
-              v-if="car"
               :lat-lng="carPosition"
               @click="openCarModal(car)">
             <l-icon
-                :icon-anchor="getIconAnchor(car)"
+                :icon-anchor="[13.5, 44]"
                 :icon-url="getCarIconUrl(car)"
                 :style="getRotationStyle(car)"
             />
@@ -62,7 +62,7 @@ import "leaflet/dist/leaflet.css";
 
 // Import Vue Leaflet components
 import {LIcon, LMap, LMarker, LPolyline, LTileLayer} from '@vue-leaflet/vue-leaflet';
-
+const center = ref([31.7917, -7.0926]); // Morocco center coordinates
 const route = useRoute();
 const carId = computed(() => route.params.carId ? parseInt(route.params.carId as string) : null);
 
@@ -129,7 +129,6 @@ watch(car, (newCar) => {
 
 // Map ready callback
 const onMapReady = () => {
-  // If we have a car, ensure we're centered on its position
   if (car.value && map.value && map.value.leafletObject) {
     map.value.leafletObject.setView(carPosition.value, zoom.value);
   }
@@ -156,13 +155,7 @@ const getCarTrailColor = (car) => {
 };
 
 
-// Get icon anchor based on icon data
-const getIconAnchor = (car) => {
-  if (car?.icon?.width && car?.icon?.height) {
-    return [car.icon.width / 2, car.icon.height];
-  }
-  return [12.5, 33];
-};
+
 
 const getCarIconUrl = (car) => {
   console.log(car.online);

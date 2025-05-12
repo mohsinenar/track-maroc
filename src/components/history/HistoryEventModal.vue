@@ -10,16 +10,7 @@
     </ion-header>
     <ion-content class="ion-padding">
       <div class="map-container">
-        <l-map :zoom="16" style="height: 100%; width: 100%;" :center="[51.505, -0.09]" :use-global-leaflet="false">
-          <l-tile-layer
-              url="https://mt0.google.com/vt/lyrs=y&hl=en&x={x}&y={y}&z={z}&s=Ga"
-              layer-type="base"
-              name="Imagerie satellite Google"
-              key="Google Satellite Imagery"
-          />
-          <component :is="statusComponent" :event="event" />
-        </l-map>
-        {{ event }}
+        <component :is="statusComponent" :event="event" />
       </div>
     </ion-content>
   </ion-modal>

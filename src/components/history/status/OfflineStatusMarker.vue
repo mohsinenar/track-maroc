@@ -1,30 +1,36 @@
 <template>
-  <div class="marker-status offline">
-    <ion-icon :icon="cloudOfflineOutline" color="medium" class="marker-icon"></ion-icon>
-  </div>
+  <l-map :zoom="16" ref="map" style="height: 100%; width: 100%;" :center="center" :use-global-leaflet="false" @ready="fitBounds">
+    <l-tile-layer
+        url="https://mt0.google.com/vt/lyrs=y&hl=en&x={x}&y={y}&z={z}&s=Ga"
+        layer-type="base"
+        name="Imagerie satellite Google"
+        key="Google Satellite Imagery"
+    />
+    <l-marker v-if="markerPosition" :lat-lng="markerPosition" />
+  </l-map>
 </template>
 
 <script setup lang="ts">
-import { IonIcon } from '@ionic/vue';
-import { cloudOfflineOutline } from 'ionicons/icons';
+import {LMap, LMarker, LPolyline, LTileLayer} from '@vue-leaflet/vue-leaflet';
+import { computed, ref } from 'vue';
 const props = defineProps({
   event: { type: Object, required: true }
 });
+const map = ref(null);
+const center = ref([31.7917, -7.0926]); // Morocco center coordinates
+const fitBounds = () => {
+    if (map.value && markerPosition.value) {
+        map.value.leafletObject.panTo(markerPosition.value, {duration: 1});
+    }
+};
+const markerPosition = computed(() => {
+  const item = props.event.items && props.event.items[0];
+  if (!item) return null;
+  // Ensure lat/lng are numbers
+  const lat = typeof item.lat === 'string' ? parseFloat(item.lat) : item.lat;
+  const lng = typeof item.lng === 'string' ? parseFloat(item.lng) : item.lng;
+  if (isNaN(lat) || isNaN(lng)) return null;
+  return [lat, lng];
+});
 </script>
 
-<style scoped>
-.marker-status.offline {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: #fff;
-  border: 2px solid #92949c;
-  border-radius: 50%;
-  width: 32px;
-  height: 32px;
-  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
-}
-.marker-icon {
-  font-size: 20px;
-}
-</style>

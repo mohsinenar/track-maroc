@@ -23,7 +23,7 @@
               :lat-lng="[car.lat, car.lng]"
               @click="openCarModal(car)">
             <l-icon
-                :icon-anchor="getIconAnchor(car)"
+                :icon-anchor="[13.5, 44]"
                 :icon-url="getCarIconUrl(car)"
             />
           </l-marker>
@@ -212,12 +212,7 @@ const getCarNameHtml = (car) => {
   `;
 };
 
-const getIconAnchor = (car) => {
-  if (car?.icon?.width && car?.icon?.height) {
-    return [car.icon.width / 2, car.icon.height];
-  }
-  return [12.5, 33]; // Default anchor if not specified in car data
-};
+
 
 // Get icon URL from car data
 const getCarIconUrl = (car) => {

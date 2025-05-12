@@ -67,9 +67,8 @@ const openWhatsApp = () => {
 const menuItems = [
   {title: 'Accueil', path: '/home', icon: homeOutline},
   {title: 'Carte (Map)', path: '/map', icon: mapOutline},
-  {title: 'Liste', path: '/list', icon: listOutline},
+  {title: 'Liste des véhicules', path: '/list', icon: listOutline},
   {title: 'Historique', path: '/history', icon: timeOutline},
-  {title: 'Rapports', path: '/rapports', icon: documentTextOutline}
 ];
 
 const isActive = (path: string) => {

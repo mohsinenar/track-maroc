@@ -11,29 +11,23 @@
       </ion-toolbar>
     </ion-header>
 
-    <ion-content v-if="car">
+    <ion-content>
       <!-- Car Status Section -->
       <ion-list>
         <ion-item>
           <ion-grid>
             <ion-row>
               <ion-col size="12">
-                <ion-chip :color="getStatusChipColor(car.online)" @click="goToCarMap">
-                  <ion-icon :icon="getStatusIcon(car.online)"></ion-icon>
-                  <ion-label>{{ getStatusLabel(car.online) }}</ion-label>
-                </ion-chip>
+                <ion-button expand="block"  :color="getStatusChipColor(car.online)"  @click="goToCarMap">
+                  <ion-icon slot="start"  :icon="getStatusIcon(car.online)"></ion-icon>
+                  {{ getStatusLabel(car.online) }}
+                </ion-button>
               </ion-col>
-              <ion-col size="6">
-                <ion-chip :color="getSpeedChipColor(car.speed)">
-                  <ion-icon :icon="speedometerOutline"></ion-icon>
-                  <ion-label>{{ car.speed }} km/h</ion-label>
-                </ion-chip>
-              </ion-col>
-              <ion-col size="6">
-                <ion-chip color="primary" @click="goToCarMap">
-                  <ion-icon :icon="mapOutline"></ion-icon>
-                  <ion-label>Voir sur la carte</ion-label>
-                </ion-chip>
+              <ion-col size="12">
+                <ion-button expand="block"  color="primary"  @click="goToCarMap">
+                  <ion-icon slot="start"  :icon="mapOutline"></ion-icon>
+                  Voir sur la carte
+                </ion-button>
               </ion-col>
             </ion-row>
           </ion-grid>
@@ -42,7 +36,11 @@
 
       <!-- Location Section -->
       <ion-item lines="full">
-        <ion-icon :icon="locationOutline" slot="start" color="primary"></ion-icon>
+        <ion-icon :icon="speedometerOutline" slot="start" :color="getSpeedChipColor(car.speed)"></ion-icon>
+        <ion-label>{{ car.speed }} km/h</ion-label>
+      </ion-item>
+      <ion-item lines="full">
+        <ion-icon :icon="locationOutline" slot="start" color="primary" ></ion-icon>
         <ion-label>
           <p>{{ car.address && car.address !== '-' ? car.address : '-' }}</p>
         </ion-label>

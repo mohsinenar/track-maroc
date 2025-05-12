@@ -5,7 +5,7 @@
         <ion-buttons slot="start">
           <ion-menu-button></ion-menu-button>
         </ion-buttons>
-        <ion-title>Map</ion-title>
+        <ion-title>Carte</ion-title>
       </ion-toolbar>
     </ion-header>
     <ion-content :fullscreen="true">
@@ -14,7 +14,7 @@
           <l-tile-layer
               url="https://mt0.google.com/vt/lyrs=y&hl=en&x={x}&y={y}&z={z}&s=Ga"
               layer-type="base"
-              name="Google Satellite Imagery"
+              name="Imagerie satellite Google"
               key="Google Satellite Imagery">
           </l-tile-layer>
 

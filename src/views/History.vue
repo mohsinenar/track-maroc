@@ -173,7 +173,7 @@
             <ion-label>Détails</ion-label>
           </ion-segment-button>
           <ion-segment-button value="map">
-            <ion-label>map</ion-label>
+            <ion-label>Carte</ion-label>
           </ion-segment-button>
         </ion-segment>
 

@@ -2,7 +2,7 @@
   <ion-modal :is-open="isOpen" @didDismiss="closeModal">
     <ion-header>
       <ion-toolbar>
-        <ion-title>{{ car?.name || car?.title || 'Car Details' }}</ion-title>
+        <ion-title>{{ car?.name || car?.title || 'Détails du véhicule' }}</ion-title>
         <ion-buttons slot="end">
           <ion-button @click="closeModal">
             <ion-icon :icon="closeOutline" slot="icon-only"></ion-icon>
@@ -32,7 +32,7 @@
               <ion-col size="6">
                 <ion-chip color="primary" @click="goToCarMap">
                   <ion-icon :icon="mapOutline"></ion-icon>
-                  <ion-label>Voir sur le map</ion-label>
+                  <ion-label>Voir sur la carte</ion-label>
                 </ion-chip>
               </ion-col>
             </ion-row>

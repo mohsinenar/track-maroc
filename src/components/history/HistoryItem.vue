@@ -14,6 +14,7 @@ import StoppedStatus from './status/StoppedStatus.vue';
 import MovingStatus from './status/MovingStatus.vue';
 import IdleStatus from './status/IdleStatus.vue';
 import NotificationStatus from './status/NotificationStatus.vue';
+import OfflineStatus from './status/OfflineStatus.vue';
 
 const props = defineProps({
   item: {
@@ -29,14 +30,14 @@ const statusComponent = computed(() => {
       return MovingStatus;
     case 2:
       return StoppedStatus;
-    case 3: // Moving
+    case 3:
       return IdleStatus;
-    case 4: // Idle
-      return IdleStatus;
-    case 5: // Offline
+    case 4: 
+      return OfflineStatus;
+    case 5: 
       return NotificationStatus;
     default:
-      return NotificationStatus; // Default fallback
+      return NotificationStatus; 
   }
 });
 </script>

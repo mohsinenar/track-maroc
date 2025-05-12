@@ -225,7 +225,7 @@
         </div>
 
         <div v-else-if="activeTab === 'details'">
-          <ion-list class="history-list" v-if="historyData.items && historyData.items.length > 0">
+          <ion-list  class="history-list" v-if="historyData.items && historyData.items.length > 0">
             <ion-item-group>
               <ion-item-divider sticky>
                 <ion-label>Évènements ({{ historyData.items.length }})</ion-label>
@@ -244,9 +244,6 @@
               <p>Aucune donnée d'historique trouvée pour la période sélectionnée.</p>
             </ion-card-content>
           </ion-card>
-        </div>
-        <div>
-          map
         </div>
       </div>
     </ion-content>

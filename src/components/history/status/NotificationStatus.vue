@@ -1,21 +1,23 @@
 <template>
-  <div class="status-component notification">
-    <ion-item>
-      <ion-icon :icon="notificationsOutline" slot="start" color="tertiary" class="status-icon"></ion-icon>
-      <ion-label>
-        <h3 class="status-title">Notification</h3>
-        <p class="status-subtitle">{{ event.message }}</p>
-        <p class="status-time">{{ formatTime(event.raw_time) }}</p>
-      </ion-label>
-      <ion-badge slot="end" color="tertiary" class="status-badge">Notification</ion-badge>
-    </ion-item>
-  </div>
+  <ion-card class="status-card">
+    <div class="card-header">
+      <div class="header-content">
+        <ion-icon :icon="notificationsOutline" color="tertiary" class="status-icon"></ion-icon>
+        <div class="header-text">
+          <h3 class="status-title">Notification</h3>
+          <p class="status-subtitle">{{ event.message }}</p>
+          <p class="status-time">{{ formatTime(event.raw_time) }}</p>
+        </div>
+      </div>
+      <ion-badge color="tertiary" class="status-badge">Notification</ion-badge>
+    </div>
+  </ion-card>
 </template>
 
 <script setup lang="ts">
-import {IonBadge, IonIcon, IonItem, IonLabel} from '@ionic/vue';
-import {notificationsOutline} from 'ionicons/icons';
-import {formatTime} from '../../../utils/dateUtils';
+import { IonBadge, IonIcon, IonCard } from '@ionic/vue';
+import { notificationsOutline } from 'ionicons/icons';
+import { formatTime } from '../../../utils/dateUtils';
 
 const props = defineProps({
   event: {
@@ -26,31 +28,50 @@ const props = defineProps({
 </script>
 
 <style scoped>
-.status-component ion-item {
-  --min-height: 36px;
+.status-card {
+  margin: 0;
+  border-radius: 8px;
+  padding: 0;
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+}
+
+.header-content {
+  display: flex;
+  align-items: center;
+}
+
+.header-text {
+  margin-left: 8px;
 }
 
 .status-icon {
-  font-size: 16px;
-  margin-inline-end: 8px;
+  font-size: 14px;
+  margin-right: 6px;
 }
 
 .status-title {
   font-size: 13px;
   font-weight: 500;
-  margin-bottom: 1px;
+  margin: 0;
+  margin-bottom: 2px;
 }
 
 .status-subtitle {
   font-size: 11px;
   color: var(--ion-color-dark);
-  margin-top: 0;
-  margin-bottom: 0;
+  margin: 0;
 }
 
 .status-time {
   font-size: 10px;
   color: var(--ion-color-medium);
+  margin: 0;
   margin-top: 2px;
 }
 

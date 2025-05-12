@@ -158,7 +158,6 @@ const getCarTrailColor = (car) => {
 
 
 const getCarIconUrl = (car) => {
-  console.log(car.online);
   return "assets/" + car.online + ".png";
 };
 

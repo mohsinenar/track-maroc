@@ -30,7 +30,6 @@ export const useCarStore = defineStore('carStore', {
                     params: {user_api_hash: token}
                 });
 
-                console.log('API Response:', response);
 
                 if (response && typeof response === 'object') {
                     // Check if response is already an array
@@ -43,15 +42,12 @@ export const useCarStore = defineStore('carStore', {
                     }
                     // Handle other potential response formats
                     else {
-                        console.error('Unexpected API response format:', response);
                         this.groups = [];
                     }
                 } else {
-                    console.error('Invalid API response:', response);
                     this.groups = [];
                 }
             } catch (err: any) {
-                console.error('Error fetching cars:', err);
                 this.error = err.message || 'Failed to load cars';
                 this.groups = [];
             } finally {

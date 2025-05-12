@@ -12,7 +12,6 @@ export function formatTime(dateString: string | null | undefined): string | null
         const date = new Date(dateString);
         return format(date, 'dd MMMM yyyy à HH:mm:ss', {locale: fr});
     } catch (error) {
-        console.error('Error formatting date:', error);
         return null;
     }
 }

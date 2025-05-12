@@ -369,7 +369,6 @@ const isFormValid = computed(() => {
   return selectedDeviceId.value && fromDate.value && fromTime.value && toDate.value && toTime.value;
 });
 const openEventModal = function (event) {
-  console.log('Event clicked:', event);
   selectedEvent.value = event;
   showEventModal.value = true;
 };

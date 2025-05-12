@@ -16,9 +16,9 @@
           <ion-icon :icon="mapOutline"/>
           <ion-label>Carte</ion-label>
         </ion-tab-button>
-        <ion-tab-button tab="support" @click="openWhatsApp">
-          <ion-icon :icon="logoWhatsapp"/>
-          <ion-label>Support</ion-label>
+        <ion-tab-button tab="history" href="/history">
+          <ion-icon :icon="timeOutline"/>
+          <ion-label>Historique</ion-label>
         </ion-tab-button>
       </ion-tab-bar>
     </ion-tabs>
@@ -32,7 +32,7 @@ import SideMenu from '@/components/SideMenu.vue';
 import {computed, onMounted, onUnmounted} from 'vue';
 import {useRoute} from 'vue-router';
 import {useCarStore} from '@/stores/carStore';
-import {homeOutline, listOutline, logoWhatsapp, mapOutline} from 'ionicons/icons';
+import {homeOutline, listOutline, timeOutline, mapOutline} from 'ionicons/icons';
 
 const route = useRoute();
 const showMenu = computed(() => route.path !== '/login');

@@ -27,7 +27,6 @@ export const authService = {
         throw new Error('No authentication token in response');
       }
     } catch (error: any) {
-      console.error('Login error:', error);
       throw new Error(error.message || 'Login failed');
     }
   },

@@ -69,18 +69,15 @@ const carStore = useCarStore();
 
 const cars = computed(() => {
   if (!carStore.groups) {
-    console.debug('Groups is undefined or null');
     return [];
   }
 
   if (!Array.isArray(carStore.groups)) {
-    console.error('Invalid groups data (not an array):', carStore.groups);
     return [];
   }
 
   const allCars = carStore.groups.flatMap(group => {
     if (!group.items || !Array.isArray(group.items)) {
-      console.warn('Group missing items array:', group);
       return [];
     }
     return group.items;
@@ -104,7 +101,6 @@ onMounted(async () => {
 // Map ready callback
 const onMapReady = async() => {
   if (cars.value && cars.value.length) {
-    console.debug('Map is ready, fitting to cars:', cars.value);
     await fitMapToCars();
   }
 };
@@ -121,7 +117,6 @@ const fitMapToCars = async () => {
     }
 
     if (bounds.length > 0) {
-      console.debug('Calculated bounds:', bounds);
       await map.value?.leafletObject?.fitBounds(bounds);
     } 
   }

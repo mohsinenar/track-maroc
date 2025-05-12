@@ -111,7 +111,6 @@ const carStore = useCarStore();
 const {groups, loading, error, fetchCars} = carStore;
 
 onMounted(() => {
-  console.log('List component: groups is', carStore.groups);
   if (!carStore.groups?.length) carStore.fetchCars();
 
   // Check if statusFilter is provided in the URL query

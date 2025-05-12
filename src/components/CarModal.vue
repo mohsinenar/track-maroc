@@ -13,7 +13,7 @@
 
     <ion-content v-if="car">
       <!-- Car Status Section -->
-      <ion-list >
+      <ion-list>
         <ion-item>
           <ion-grid>
             <ion-row>
@@ -32,7 +32,7 @@
               <ion-col size="6">
                 <ion-chip color="primary" @click="goToCarMap">
                   <ion-icon :icon="mapOutline"></ion-icon>
-                  <ion-label>Voir sur le map </ion-label>
+                  <ion-label>Voir sur le map</ion-label>
                 </ion-chip>
               </ion-col>
             </ion-row>
@@ -44,17 +44,19 @@
       <ion-item lines="full">
         <ion-icon :icon="locationOutline" slot="start" color="primary"></ion-icon>
         <ion-label>
-          <ion-note><Address></Address></ion-note>
+          <ion-note>
+            <Address></Address>
+          </ion-note>
           <p>{{ car.address && car.address !== '-' ? car.address : '-' }}</p>
         </ion-label>
       </ion-item>
       <ion-item lines="full" v-for="(sensor, index) in car.sensors" :key="index">
-              <ion-icon :icon="getSensorIcon(sensor)" slot="start" :color="getSensorColor(sensor)"></ion-icon>
-              <ion-label>
-                <ion-note>{{ sensor.name }}</ion-note>
-                <p>{{ sensor.value }}</p>
-              </ion-label>
-            </ion-item>
+        <ion-icon :icon="getSensorIcon(sensor)" slot="start" :color="getSensorColor(sensor)"></ion-icon>
+        <ion-label>
+          <ion-note>{{ sensor.name }}</ion-note>
+          <p>{{ sensor.value }}</p>
+        </ion-label>
+      </ion-item>
     </ion-content>
   </ion-modal>
 </template>
@@ -115,7 +117,7 @@ const closeModal = () => {
 
 const goToCarMap = () => {
   closeModal();
-  router.push({ name: 'CarMap', params: { carId: props.car.id } });
+  router.push({name: 'CarMap', params: {carId: props.car.id}});
 };
 const getStatusColor = (status: string) => {
   if (status === 'online') return '#2dd36f'; // green

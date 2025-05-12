@@ -10,7 +10,7 @@
       </div>
       <ion-badge color="success" class="status-badge">En marche</ion-badge>
     </div>
-    
+
     <div class="card-content">
       <div class="status-row" v-if="event.speed !== null && event.speed !== undefined">
         <div class="status-label">
@@ -19,7 +19,7 @@
         </div>
         <span class="status-value">{{ event.speed }} km/h</span>
       </div>
-      
+
       <div class="status-row" v-if="event.distance !== null && event.distance !== undefined">
         <div class="status-label">
           <ion-icon :icon="navigateOutline" color="tertiary" class="status-icon"></ion-icon>
@@ -27,7 +27,7 @@
         </div>
         <span class="status-value">{{ event.distance }} km</span>
       </div>
-      
+
       <div class="status-row" v-if="event.time">
         <div class="status-label">
           <ion-icon :icon="timeOutline" color="secondary" class="status-icon"></ion-icon>
@@ -40,9 +40,9 @@
 </template>
 
 <script setup lang="ts">
-import { IonBadge, IonIcon, IonCard } from '@ionic/vue';
-import { carSportOutline, navigateOutline, speedometerOutline, timeOutline } from 'ionicons/icons';
-import { formatTime } from '../../../utils/dateUtils';
+import {IonBadge, IonCard, IonIcon} from '@ionic/vue';
+import {carSportOutline, navigateOutline, speedometerOutline, timeOutline} from 'ionicons/icons';
+import {formatTime} from '../../../utils/dateUtils';
 
 const props = defineProps({
   event: {

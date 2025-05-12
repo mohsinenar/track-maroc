@@ -8,25 +8,25 @@
         <ion-title>Cars</ion-title>
       </ion-toolbar>
       <ion-toolbar>
-        <ion-searchbar  @input="onSearchInput" placeholder="Rechercher par nom de voiture..." :debounce="300" />
+        <ion-searchbar @input="onSearchInput" placeholder="Rechercher par nom de voiture..." :debounce="300"/>
       </ion-toolbar>
       <ion-toolbar>
         <ion-segment v-model="statusFilter" value="all" scrollable>
           <ion-segment-button value="all">
-        <ion-icon :icon="carOutline" style="color: #92949c;" />
-        <ion-label>Tous</ion-label>
+            <ion-icon :icon="carOutline" style="color: #92949c;"/>
+            <ion-label>Tous</ion-label>
           </ion-segment-button>
           <ion-segment-button value="online">
-        <ion-icon :icon="carSportOutline" style="color: #2dd36f;" />
-        <ion-label>En marche</ion-label>
+            <ion-icon :icon="carSportOutline" style="color: #2dd36f;"/>
+            <ion-label>En marche</ion-label>
           </ion-segment-button>
           <ion-segment-button value="ack">
-        <ion-icon :icon="pauseCircleOutline" style="color: #ffc409;" />
-        <ion-label>En parking</ion-label>
+            <ion-icon :icon="pauseCircleOutline" style="color: #ffc409;"/>
+            <ion-label>En parking</ion-label>
           </ion-segment-button>
           <ion-segment-button value="offline">
-        <ion-icon :icon="powerOutline" style="color: #eb445a;" />
-        <ion-label>Arrêté</ion-label>
+            <ion-icon :icon="powerOutline" style="color: #eb445a;"/>
+            <ion-label>Arrêté</ion-label>
           </ion-segment-button>
         </ion-segment>
       </ion-toolbar>
@@ -34,21 +34,24 @@
     <ion-content :fullscreen="true">
       <ion-list class="car-list sleek-list">
         <template v-for="(group, gIdx) in filteredGroups" :key="group.id || gIdx">
-          <ion-item v-for="(car, cIdx) in group.items" :key="car.id || cIdx" class="sleek-car-card" @click="openCarModal(car)">
+          <ion-item v-for="(car, cIdx) in group.items" :key="car.id || cIdx" class="sleek-car-card"
+                    @click="openCarModal(car)">
             <div class="car-status-bar" :style="{ background: getStatusColor(car.online) }"></div>
             <div class="car-card-content">
               <div class="car-card-header">
                 <span class="car-name">{{ car.name || car.title }}</span>
-                <ion-icon :icon="getStatusIcon(car.online)" class="car-status-icon" :style="{ color: getStatusColor(car.online) }" />
-                <span class="car-status-label" :style="{ color: getStatusColor(car.online) }">{{ getStatusLabel(car.online) }}</span>
+                <ion-icon :icon="getStatusIcon(car.online)" class="car-status-icon"
+                          :style="{ color: getStatusColor(car.online) }"/>
+                <span class="car-status-label"
+                      :style="{ color: getStatusColor(car.online) }">{{ getStatusLabel(car.online) }}</span>
               </div>
               <div class="car-card-details">
                 <div class="car-detail">
-                  <ion-icon :icon="speedometer" class="car-detail-icon" />
+                  <ion-icon :icon="speedometer" class="car-detail-icon"/>
                   <span :class="['car-speed', getSpeedClass(car.speed)]">{{ car.speed }} km/h</span>
                 </div>
                 <div class="car-detail">
-                  <ion-icon :icon="locationOutline" class="car-detail-icon" />
+                  <ion-icon :icon="locationOutline" class="car-detail-icon"/>
                   <span class="car-address">{{ car.address && car.address !== '-' ? car.address : '-' }}</span>
                 </div>
               </div>
@@ -61,15 +64,15 @@
           </ion-label>
         </ion-item>
       </ion-list>
-      
+
       <!-- Car Modal Component -->
-      <car-modal :is-open="isModalOpen" :car="selectedCar" @update:is-open="isModalOpen = $event" />
+      <car-modal :is-open="isModalOpen" :car="selectedCar" @update:is-open="isModalOpen = $event"/>
     </ion-content>
   </ion-page>
 </template>
 
 <script setup lang="ts">
-import {computed, onMounted, ref, watch} from 'vue';
+import {computed, onMounted, ref} from 'vue';
 import {useCarStore} from '@/stores/carStore';
 import {
   IonButtons,
@@ -84,7 +87,6 @@ import {
   IonSearchbar,
   IonSegment,
   IonSegmentButton,
-  IonSpinner,
   IonTitle,
   IonToolbar
 } from '@ionic/vue';
@@ -97,7 +99,7 @@ import {
   speedometer
 } from 'ionicons/icons';
 import CarModal from '@/components/CarModal.vue';
-import { useRoute } from 'vue-router';
+import {useRoute} from 'vue-router';
 
 const search = ref('');
 const statusFilter = ref('all');
@@ -106,17 +108,17 @@ const selectedCar = ref(null);
 const route = useRoute();
 
 const carStore = useCarStore();
-const { groups, loading, error, fetchCars } = carStore;
+const {groups, loading, error, fetchCars} = carStore;
 
 onMounted(() => {
   console.log('List component: groups is', carStore.groups);
   if (!carStore.groups?.length) carStore.fetchCars();
-  
+
   // Check if statusFilter is provided in the URL query
   if (route.query.statusFilter && typeof route.query.statusFilter === 'string') {
     const validFilters = ['all', 'online', 'offline', 'ack'];
     const filterFromQuery = route.query.statusFilter;
-    
+
     if (validFilters.includes(filterFromQuery)) {
       statusFilter.value = filterFromQuery;
     }
@@ -155,21 +157,21 @@ const filteredGroups = computed(() => {
     return [];
   }
 
-  let filtered = carStore.groups.map(group => ({ ...group }));
+  let filtered = carStore.groups.map(group => ({...group}));
   if (search.value.trim()) {
     const term = search.value.trim().toLowerCase();
     filtered = filtered
-      .map(group => ({
-        ...group,
-        items: (group.items || []).filter((car) => (car.name || '').toLowerCase().includes(term))
-      }));
+        .map(group => ({
+          ...group,
+          items: (group.items || []).filter((car) => (car.name || '').toLowerCase().includes(term))
+        }));
   }
   if (statusFilter.value !== 'all') {
     filtered = filtered
-      .map(group => ({
-        ...group,
-        items: (group.items || []).filter((car) => car.online === statusFilter.value)
-      }));
+        .map(group => ({
+          ...group,
+          items: (group.items || []).filter((car) => car.online === statusFilter.value)
+        }));
   }
   return filtered.filter(group => group.items && group.items.length > 0);
 });
@@ -184,85 +186,100 @@ const openCarModal = (car) => {
 .sleek-list {
   padding: 0 0.4rem;
 }
+
 .sleek-car-card {
   display: flex;
   background: var(--ion-item-background, #fff);
-  border-radius: 6px;  /* Reduced from 8px */
-  box-shadow: 0 1px 4px rgba(0,0,0,0.05);
-  margin-bottom: 6px;  /* Reduced from 10px */
+  border-radius: 6px; /* Reduced from 8px */
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
+  margin-bottom: 6px; /* Reduced from 10px */
   overflow: hidden;
   transition: box-shadow 0.2s;
   --min-height: 60px; /* Reduced from 70px */
 }
+
 .sleek-car-card:hover {
-  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
 }
+
 .car-status-bar {
-  width: 3px;  /* Reduced from 4px */
-  min-width: 3px;  /* Reduced from 4px */
+  width: 3px; /* Reduced from 4px */
+  min-width: 3px; /* Reduced from 4px */
   height: 100%;
   background: #2dd36f;
 }
+
 .car-card-content {
   background: transparent;
   flex: 1;
-  padding: 6px 10px;  /* Reduced from 8px 12px */
+  padding: 6px 10px; /* Reduced from 8px 12px */
   display: flex;
   flex-direction: column;
   justify-content: center;
 }
+
 .car-card-header {
   display: flex;
   align-items: center;
-  gap: 5px;  /* Reduced from 6px */
-  margin-bottom: 2px;  /* Reduced from 4px */
+  gap: 5px; /* Reduced from 6px */
+  margin-bottom: 2px; /* Reduced from 4px */
 }
+
 .car-status-icon {
-  font-size: 1.1em;  /* Reduced from 1.2em */
+  font-size: 1.1em; /* Reduced from 1.2em */
   vertical-align: middle;
 }
+
 .car-name {
-  font-size: 0.95em;  /* Reduced from 1em */
+  font-size: 0.95em; /* Reduced from 1em */
   font-weight: 600;
   flex: 1;
   color: var(--ion-text-color, #222);
 }
+
 .car-status-label {
-  font-size: 0.75em;  /* Reduced from 0.8em */
+  font-size: 0.75em; /* Reduced from 0.8em */
   font-weight: 500;
-  padding: 1px 6px;  /* Reduced horizontal padding from 8px */
-  border-radius: 4px;  /* Reduced from 6px */
-  background: rgba(0,0,0,0.04);
+  padding: 1px 6px; /* Reduced horizontal padding from 8px */
+  border-radius: 4px; /* Reduced from 6px */
+  background: rgba(0, 0, 0, 0.04);
 }
+
 .car-card-details {
   display: flex;
-  gap: 10px;  /* Reduced from 12px */
-  margin-top: 0;  /* Reduced from 1px */
+  gap: 10px; /* Reduced from 12px */
+  margin-top: 0; /* Reduced from 1px */
 }
+
 .car-detail {
   display: flex;
   align-items: center;
-  gap: 2px;  /* Reduced from 3px */
-  font-size: 0.8em;  /* Reduced from 0.85em */
+  gap: 2px; /* Reduced from 3px */
+  font-size: 0.8em; /* Reduced from 0.85em */
   color: #444;
 }
+
 .car-detail-icon {
-  font-size: 0.95em;  /* Reduced from 1em */
+  font-size: 0.95em; /* Reduced from 1em */
   color: var(--ion-color-medium, #666);
 }
+
 .car-speed.speed-high {
   color: #eb445a;
   font-weight: 600;
 }
+
 .car-speed.speed-moving {
   color: #2dd36f;
   font-weight: 600;
 }
+
 .car-speed.speed-stopped {
   color: #92949c;
 }
+
 .car-address {
-  max-width: 170px;  /* Reduced from 180px */
+  max-width: 170px; /* Reduced from 180px */
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;

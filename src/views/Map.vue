@@ -54,7 +54,6 @@ import {useCarStore} from '@/stores/carStore';
 import CarModal from '@/components/CarModal.vue';
 import "leaflet/dist/leaflet.css";
 
-// Import Vue Leaflet components
 import {LIcon, LMap, LMarker, LPolyline, LTileLayer} from '@vue-leaflet/vue-leaflet';
 
 const map = ref(null);
@@ -66,7 +65,6 @@ const selectedCar = ref(null);
 // Import car store
 
 const carStore = useCarStore();
-const {groups, loading, error, fetchCars} = carStore;
 
 
 const cars = computed(() => {

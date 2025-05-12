@@ -235,7 +235,7 @@
                   v-for="(item, index) in historyData.items"
                   :key="index"
                   :item="item"
-                  @click.native="selectedEvent = item; showEventModal = true"
+                  @click="openEventModal(item)"
               />
             </ion-item-group>
           </ion-list>
@@ -368,6 +368,11 @@ const selectedEvent = ref(null);
 const isFormValid = computed(() => {
   return selectedDeviceId.value && fromDate.value && fromTime.value && toDate.value && toTime.value;
 });
+const openEventModal = function (event) {
+  console.log('Event clicked:', event);
+  selectedEvent.value = event;
+  showEventModal.value = true;
+};
 
 onMounted(async () => {
   if (!carStore.groups?.length) {

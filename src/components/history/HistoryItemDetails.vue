@@ -16,7 +16,7 @@
             <p>{{ formatDateTime(event.raw_time || event.time) }}</p>
           </ion-label>
         </ion-item>
-        
+
         <!-- Dynamic Status Component Loading -->
         <component :is="getStatusComponent(event.status)" :event="event" v-if="event.status"></component>
 
@@ -29,7 +29,7 @@
             </ion-label>
             <ion-badge slot="end" :color="getStatusColor(event.status)">{{ getStatusLabel(event.status) }}</ion-badge>
           </ion-item>
-          
+
           <ion-item v-if="event.status == 5">
             <ion-icon :icon="notificationsOutline" slot="start" color="tertiary"></ion-icon>
             <ion-label>
@@ -45,7 +45,7 @@
               <p>{{ event.distance }} km</p>
             </ion-label>
           </ion-item>
-          
+
           <ion-item v-if="getSensorValue(event, 'speed')">
             <ion-icon :icon="speedometerOutline" slot="start" color="success"></ion-icon>
             <ion-label>
@@ -53,7 +53,7 @@
               <p>{{ getSensorValue(event, 'speed') }} km/h</p>
             </ion-label>
           </ion-item>
-          
+
           <ion-item v-if="getSensorValue(event, 'altitude')">
             <ion-icon :icon="analyticsOutline" slot="start" color="tertiary"></ion-icon>
             <ion-label>
@@ -75,7 +75,7 @@
             </ion-label>
           </ion-item>
         </ion-item-group>
-        
+
         <ion-item-group v-if="event.sensors_values && event.sensors_values.length">
           <ion-item-divider>
             <ion-label>Capteurs</ion-label>
@@ -147,11 +147,11 @@ const closeModal = () => {
 
 function formatDateTime(timestamp) {
   if (!timestamp) return 'N/A';
-  
+
   if (typeof timestamp === 'string' && /^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$/.test(timestamp)) {
     return timestamp;
   }
-  
+
   try {
     const date = new Date(typeof timestamp === 'string' ? parseInt(timestamp) * 1000 : timestamp * 1000);
     return format(date, 'dd/MM/yyyy HH:mm:ss');
@@ -168,7 +168,7 @@ function getStatusLabel(status) {
     '4': 'Hors ligne',
     '5': 'Notification'
   };
-  
+
   return statusMap[status] || status;
 }
 
@@ -180,7 +180,7 @@ function getStatusColor(status) {
     '4': 'medium',
     '5': 'tertiary'
   };
-  
+
   return colorMap[status] || 'primary';
 }
 
@@ -188,16 +188,16 @@ function getSensorValue(event, sensorId) {
   if (!event || !event.sensors_data || !Array.isArray(event.sensors_data)) {
     return null;
   }
-  
+
   const sensor = event.sensors_data.find(s => s.id === sensorId);
   return sensor ? sensor.value : null;
 }
 
 function getInfoIcon(info) {
   if (!info) return analyticsOutline;
-  
+
   const infoLower = info.toLowerCase();
-  
+
   if (infoLower.includes('battery')) {
     return batteryFullOutline;
   } else if (infoLower.includes('ip')) {
@@ -207,15 +207,15 @@ function getInfoIcon(info) {
   } else if (infoLower.includes('fuel') || infoLower.includes('carb')) {
     return waterOutline;
   }
-  
+
   return analyticsOutline;
 }
 
 function getSensorIcon(sensor) {
   if (!sensor || !sensor.name) return analyticsOutline;
-  
+
   const name = sensor.name.toLowerCase();
-  
+
   if (name.includes('temp') || name.includes('température')) {
     return thermometerOutline;
   } else if (name.includes('batt')) {
@@ -225,7 +225,7 @@ function getSensorIcon(sensor) {
   } else if (name.includes('speed') || name.includes('vitesse')) {
     return speedometerOutline;
   }
-  
+
   return analyticsOutline;
 }
 
@@ -238,7 +238,7 @@ function getStatusComponent(status) {
     '4': OfflineStatus,
     '5': NotificationStatus
   };
-  
+
   return statusMap[status] || null;
 }
 

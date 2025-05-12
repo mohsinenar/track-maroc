@@ -15,11 +15,11 @@
         <ion-item>
           <ion-icon :icon="getCarTypeIcon(cars.find(car => car.id === selectedDeviceId))" slot="start"></ion-icon>
           <ion-select
-            :value="selectedDeviceId"
-            aria-label="Sélectionner un véhicule"
-            placeholder="Sélectionnez un véhicule"
-            interface="alert"
-            @ionChange="onDeviceChange"
+              :value="selectedDeviceId"
+              aria-label="Sélectionner un véhicule"
+              placeholder="Sélectionnez un véhicule"
+              interface="alert"
+              @ionChange="onDeviceChange"
           >
             <ion-select-option v-for="car in cars" :key="car.id" :value="car.id">
               {{ car.name }}
@@ -31,13 +31,13 @@
       <div class="time-period-section">
         <h4>Période</h4>
         <div class="time-period-options">
-          <ion-chip 
-            v-for="period in periods" 
-            :key="period.value" 
-            :color="selectedPeriod === period.value ? 'primary' : ''" 
-            @click="selectPeriod(period.value)"
-            outline
-            :class="{ 'selected-chip': selectedPeriod === period.value }"
+          <ion-chip
+              v-for="period in periods"
+              :key="period.value"
+              :color="selectedPeriod === period.value ? 'primary' : ''"
+              @click="selectPeriod(period.value)"
+              outline
+              :class="{ 'selected-chip': selectedPeriod === period.value }"
           >
             <ion-icon :icon="period.icon"></ion-icon>
             <ion-label>{{ period.label }}</ion-label>
@@ -79,7 +79,8 @@
           </ion-grid>
         </ion-card-content>
       </ion-card>
-      <ion-button class="search-button" expand="block" @click="fetchHistory" :disabled="!isFormValid || loading" color="primary">
+      <ion-button class="search-button" expand="block" @click="fetchHistory" :disabled="!isFormValid || loading"
+                  color="primary">
         <ion-icon :icon="searchOutline" slot="start"></ion-icon>
         Rechercher
       </ion-button>
@@ -95,22 +96,22 @@
         </ion-header>
         <ion-content class="ion-padding">
           <h5>Date de début</h5>
-          <ion-datetime 
-            presentation="date" 
-            v-model="fromDate" 
-            locale="fr-FR" 
-            :first-day-of-week="1"
-            size="cover"
-            :max="toDate"
+          <ion-datetime
+              presentation="date"
+              v-model="fromDate"
+              locale="fr-FR"
+              :first-day-of-week="1"
+              size="cover"
+              :max="toDate"
           ></ion-datetime>
           <h5>Date de fin</h5>
-          <ion-datetime 
-            presentation="date" 
-            v-model="toDate" 
-            locale="fr-FR" 
-            :first-day-of-week="1"
-            size="cover"
-            :min="fromDate"
+          <ion-datetime
+              presentation="date"
+              v-model="toDate"
+              locale="fr-FR"
+              :first-day-of-week="1"
+              size="cover"
+              :min="fromDate"
           ></ion-datetime>
           <ion-button expand="block" @click="showDateRangePicker = false" class="mt-2">
             Confirmer
@@ -129,11 +130,11 @@
         </ion-header>
         <ion-content class="ion-padding">
           <ion-datetime
-            presentation="time"
-            v-model="fromTime"
-            locale="fr-FR"
-            size="cover"
-            @ionChange="showFromTimePicker = false"
+              presentation="time"
+              v-model="fromTime"
+              locale="fr-FR"
+              size="cover"
+              @ionChange="showFromTimePicker = false"
           ></ion-datetime>
         </ion-content>
       </ion-modal>
@@ -149,11 +150,11 @@
         </ion-header>
         <ion-content class="ion-padding">
           <ion-datetime
-            presentation="time"
-            v-model="toTime"
-            locale="fr-FR"
-            size="cover"
-            @ionChange="showToTimePicker = false"
+              presentation="time"
+              v-model="toTime"
+              locale="fr-FR"
+              size="cover"
+              @ionChange="showToTimePicker = false"
           ></ion-datetime>
         </ion-content>
       </ion-modal>
@@ -185,7 +186,7 @@
                   <div class="summary-value">{{ historyData.top_speed || '0' }} <span>km/h</span></div>
                   <div class="summary-label">Vitesse max</div>
                 </div>
-                
+
                 <div class="summary-tile">
                   <ion-icon :icon="navigateOutline" color="tertiary"></ion-icon>
                   <div class="summary-value">{{ historyData.distance_sum || '0' }} <span>km</span></div>
@@ -199,7 +200,7 @@
                   <div class="summary-value">{{ historyData.move_duration || '0:00' }}</div>
                   <div class="summary-label">En mouvement</div>
                 </div>
-                
+
                 <div class="summary-tile">
                   <ion-icon :icon="pauseOutline" color="warning"></ion-icon>
                   <div class="summary-value">{{ historyData.stop_duration || '0:00' }}</div>
@@ -210,10 +211,10 @@
               <div class="summary-row">
                 <div class="summary-tile">
                   <ion-icon :icon="waterOutline" color="danger"></ion-icon>
-                  <div class="summary-value">{{ computeFuel(historyData)|| '0' }} <span>L</span></div>
+                  <div class="summary-value">{{ computeFuel(historyData) || '0' }} <span>L</span></div>
                   <div class="summary-label">Carburant</div>
                 </div>
-                
+
                 <div class="summary-tile">
                   <ion-icon :icon="buildOutline" color="dark"></ion-icon>
                   <div class="summary-value">{{ historyData.engine_hours || '0:00' }}</div>
@@ -225,16 +226,16 @@
         </div>
 
         <div v-else-if="activeTab === 'details'">
-          <ion-list  class="history-list" v-if="historyData.items && historyData.items.length > 0">
+          <ion-list class="history-list" v-if="historyData.items && historyData.items.length > 0">
             <ion-item-group>
               <ion-item-divider sticky>
                 <ion-label>Évènements ({{ historyData.items.length }})</ion-label>
               </ion-item-divider>
-            <HistoryItem 
-                v-for="(item, index) in historyData.items" 
-                :key="index" 
-                :item="item" 
-            />
+              <HistoryItem
+                  v-for="(item, index) in historyData.items"
+                  :key="index"
+                  :item="item"
+              />
             </ion-item-group>
           </ion-list>
 
@@ -274,13 +275,12 @@ import {
   IonNote,
   IonPage,
   IonRow,
-  IonSelect,
-  IonSelectOption,
   IonSegment,
   IonSegmentButton,
+  IonSelect,
+  IonSelectOption,
   IonSpinner,
   IonTitle,
-
   IonToolbar
 } from '@ionic/vue';
 import {
@@ -302,10 +302,10 @@ import {
   todayOutline,
   waterOutline
 } from 'ionicons/icons';
-import {useCarStore}from '@/stores/carStore';
-import {apiClient}from '@/services/apiClient';
-import {authService}from '@/services/authService';
-import {format}from 'date-fns';
+import {useCarStore} from '@/stores/carStore';
+import {apiClient} from '@/services/apiClient';
+import {authService} from '@/services/authService';
+import {format} from 'date-fns';
 import HistoryItem from '@/components/history/HistoryItem.vue';
 
 const carStore = useCarStore();
@@ -313,7 +313,7 @@ const cars = computed(() => {
   if (!carStore.groups || !Array.isArray(carStore.groups)) {
     return [];
   }
-  
+
   return carStore.groups.flatMap(group => {
     if (!group.items || !Array.isArray(group.items)) {
       return [];
@@ -324,8 +324,8 @@ const cars = computed(() => {
 const computeFuel = function (historyData) {
   const first_array = historyData.items[0].items[0].other_arr;
   const last_array = historyData.items[historyData.items.length - 1].items[0].other_arr;
-  
-  const getFuel = function(arr: string[]): number {
+
+  const getFuel = function (arr: string[]): number {
     for (const item of arr) {
       if (item.split(":")[0] === 'io107') {
         return Number(item.split(":")[1]);
@@ -337,11 +337,11 @@ const computeFuel = function (historyData) {
   return Math.round(fuelDifference * 0.1);
 };
 const periods = [
-  { label: "Aujourd'hui", value: 'today', icon: todayOutline },
-  { label: "Hier", value: 'yesterday', icon: calendarOutline },
-  { label: "7 jours", value: 'last7days', icon: calendarClearOutline },
-  { label: "30 jours", value: 'last30days', icon: hourglassOutline },
-  { label: "Personnalisé", value: 'custom', icon: timeSharp }
+  {label: "Aujourd'hui", value: 'today', icon: todayOutline},
+  {label: "Hier", value: 'yesterday', icon: calendarOutline},
+  {label: "7 jours", value: 'last7days', icon: calendarClearOutline},
+  {label: "30 jours", value: 'last30days', icon: hourglassOutline},
+  {label: "Personnalisé", value: 'custom', icon: timeSharp}
 ];
 
 const selectedDeviceId = ref(null);
@@ -370,11 +370,11 @@ onMounted(async () => {
   if (!carStore.groups?.length) {
     await carStore.fetchCars();
   }
-  
+
   if (cars.value.length > 0) {
     selectedDeviceId.value = cars.value[0].id;
   }
-  
+
   applyPeriodDates('today');
 });
 
@@ -385,30 +385,27 @@ function selectPeriod(periodValue) {
 
 function applyPeriodDates(period) {
   const today = new Date();
-  
+
   if (period === 'today') {
     fromDate.value = format(today, 'yyyy-MM-dd');
     toDate.value = format(today, 'yyyy-MM-dd');
     fromTime.value = '00:00';
     toTime.value = '23:59';
-  } 
-  else if (period === 'yesterday') {
+  } else if (period === 'yesterday') {
     const yesterday = new Date();
     yesterday.setDate(today.getDate() - 1);
     fromDate.value = format(yesterday, 'yyyy-MM-dd');
     toDate.value = format(yesterday, 'yyyy-MM-dd');
     fromTime.value = '00:00';
     toTime.value = '23:59';
-  } 
-  else if (period === 'last7days') {
+  } else if (period === 'last7days') {
     const last7days = new Date();
     last7days.setDate(today.getDate() - 6);
     fromDate.value = format(last7days, 'yyyy-MM-dd');
     toDate.value = format(today, 'yyyy-MM-dd');
     fromTime.value = '00:00';
     toTime.value = '23:59';
-  } 
-  else if (period === 'last30days') {
+  } else if (period === 'last30days') {
     const last30days = new Date();
     last30days.setDate(today.getDate() - 29);
     fromDate.value = format(last30days, 'yyyy-MM-dd');
@@ -420,11 +417,11 @@ function applyPeriodDates(period) {
 
 async function fetchHistory() {
   if (!isFormValid.value) return;
-  
+
   loading.value = true;
   error.value = '';
   historyData.value = null;
-  
+
   try {
     const token = await authService.getToken();
     if (!token) {
@@ -432,7 +429,7 @@ async function fetchHistory() {
       loading.value = false;
       return;
     }
-    
+
     const params = {
       device_id: selectedDeviceId.value,
       from_date: fromDate.value,
@@ -443,8 +440,8 @@ async function fetchHistory() {
       lang: 'fr',
       user_api_hash: token
     };
-    
-    const response = await apiClient.get('/get_history', { params });
+
+    const response = await apiClient.get('/get_history', {params});
     historyData.value = response;
   } catch (err) {
     error.value = err.message || 'Failed to load history data';
@@ -455,9 +452,9 @@ async function fetchHistory() {
 
 function getCarTypeIcon(car) {
   if (!car || !car.name) return carSportOutline;
-  
+
   const name = car.name.toLowerCase();
-  
+
   if (name.includes('camion') || name.includes('truck')) {
     return carSportOutline;
   } else if (name.includes('moto') || name.includes('bike')) {
@@ -469,7 +466,7 @@ function getCarTypeIcon(car) {
   } else if (name.includes('van') || name.includes('fourgon')) {
     return carOutline;
   }
-  
+
   return carSportOutline;
 }
 
@@ -479,7 +476,7 @@ function formatDateDisplay(dateString) {
       const [year, month, day] = dateString.split('-').map(Number);
       return `${day.toString().padStart(2, '0')}/${month.toString().padStart(2, '0')}/${year}`;
     }
-    
+
     const date = new Date(dateString);
     return format(date, 'dd/MM/yyyy');
   } catch (e) {
@@ -492,12 +489,12 @@ function formatTimeDisplay(timeString) {
     if (/^\d{2}:\d{2}$/.test(timeString)) {
       return timeString;
     }
-    
+
     if (timeString.includes('T')) {
       const [, time] = timeString.split('T');
       return time.substring(0, 5);
     }
-    
+
     const date = new Date(`1970-01-01T${timeString}`);
     return format(date, 'HH:mm');
   } catch (e) {
@@ -677,6 +674,7 @@ ion-chip.selected-chip {
 .status-indicator.status-4 {
   background-color: var(--ion-color-medium);
 }
+
 .status-indicator.status-5 {
   background-color: var(--ion-color-tertiary);
 }

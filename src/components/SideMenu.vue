@@ -9,7 +9,7 @@
     <ion-content>
       <ion-list>
         <ion-item v-for="item in menuItems" :key="item.path" :router-link="item.path" router-direction="root"
-          :class="{ 'selected': isActive(item.path) }" @click="closeMenu">
+                  :class="{ 'selected': isActive(item.path) }" @click="closeMenu">
           <ion-icon :icon="item.icon" slot="start"></ion-icon>
           <ion-label>{{ item.title }}</ion-label>
         </ion-item>
@@ -31,7 +31,7 @@
 </template>
 
 <script lang="ts" setup>
-import { useRoute, useRouter } from 'vue-router';
+import {useRoute, useRouter} from 'vue-router';
 import {
   IonButton,
   IonContent,
@@ -46,8 +46,16 @@ import {
   IonToolbar,
   menuController
 } from '@ionic/vue';
-import { documentTextOutline, homeOutline, listOutline, logOutOutline, logoWhatsapp, mapOutline, timeOutline } from 'ionicons/icons';
-import { authService } from '@/services/authService';
+import {
+  documentTextOutline,
+  homeOutline,
+  listOutline,
+  logOutOutline,
+  logoWhatsapp,
+  mapOutline,
+  timeOutline
+} from 'ionicons/icons';
+import {authService} from '@/services/authService';
 
 const route = useRoute();
 const router = useRouter();
@@ -57,11 +65,11 @@ const openWhatsApp = () => {
   window.open(url, '_blank');
 };
 const menuItems = [
-  { title: 'Home', path: '/home', icon: homeOutline },
-  { title: 'Map', path: '/map', icon: mapOutline },
-  { title: 'List', path: '/list', icon: listOutline },
-  { title: 'Historique', path: '/history', icon: timeOutline },
-  { title: 'Rapports', path: '/rapports', icon: documentTextOutline }
+  {title: 'Home', path: '/home', icon: homeOutline},
+  {title: 'Map', path: '/map', icon: mapOutline},
+  {title: 'List', path: '/list', icon: listOutline},
+  {title: 'Historique', path: '/history', icon: timeOutline},
+  {title: 'Rapports', path: '/rapports', icon: documentTextOutline}
 ];
 
 const isActive = (path: string) => {

@@ -6,7 +6,6 @@
 
 <script setup lang="ts">
 import {IonIcon, IonItem, IonItemGroup} from '@ionic/vue';
-import {format} from 'date-fns';
 import {computed} from 'vue';
 
 // Import status components
@@ -26,18 +25,18 @@ const props = defineProps({
 
 const statusComponent = computed(() => {
   switch (props.item.status) {
-    case 1: 
+    case 1:
       return MovingStatus;
     case 2:
       return StoppedStatus;
     case 3:
       return IdleStatus;
-    case 4: 
+    case 4:
       return OfflineStatus;
-    case 5: 
+    case 5:
       return NotificationStatus;
     default:
-      return NotificationStatus; 
+      return NotificationStatus;
   }
 });
 </script>

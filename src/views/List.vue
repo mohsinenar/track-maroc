@@ -264,19 +264,7 @@ const openCarModal = (car) => {
   color: var(--ion-color-medium, #666);
 }
 
-.car-speed.speed-high {
-  color: #eb445a;
-  font-weight: 600;
-}
 
-.car-speed.speed-moving {
-  color: #2dd36f;
-  font-weight: 600;
-}
-
-.car-speed.speed-stopped {
-  color: #92949c;
-}
 
 .car-address {
   max-width: 170px; /* Reduced from 180px */

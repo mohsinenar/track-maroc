@@ -5,7 +5,7 @@
         <ion-title>Login</ion-title>
       </ion-toolbar>
     </ion-header>
-    
+
     <ion-content :fullscreen="true">
       <div class="login-container">
         <h2>Welcome</h2>
@@ -16,18 +16,18 @@
                 <ion-label position="floating">Email</ion-label>
                 <ion-input v-model="email" type="email" required></ion-input>
               </ion-item>
-              
+
               <ion-item>
                 <ion-label position="floating">Password</ion-label>
                 <ion-input v-model="password" type="password" required></ion-input>
               </ion-item>
-              
+
               <ion-button type="submit" expand="block" class="ion-margin-top">
                 <ion-spinner v-if="isLoading" name="crescent"></ion-spinner>
                 <span v-else>Login</span>
               </ion-button>
             </form>
-            
+
             <ion-text color="danger" v-if="error">
               <p class="ion-text-center">{{ error }}</p>
             </ion-text>
@@ -62,14 +62,14 @@ import {authService} from '@/services/authService';
 export default defineComponent({
   name: 'LoginPage',
   components: {
-    IonPage, 
-    IonHeader, 
-    IonToolbar, 
-    IonTitle, 
-    IonContent, 
-    IonButton, 
-    IonItem, 
-    IonLabel, 
+    IonPage,
+    IonHeader,
+    IonToolbar,
+    IonTitle,
+    IonContent,
+    IonButton,
+    IonItem,
+    IonLabel,
     IonInput,
     IonCard,
     IonCardContent,
@@ -96,13 +96,13 @@ export default defineComponent({
     const handleLogin = async () => {
       error.value = '';
       isLoading.value = true;
-      
+
       try {
         await authService.login({
           email: email.value,
           password: password.value
         });
-        
+
         ionRouter.push('/home');
       } catch (err: any) {
         error.value = err.message || 'Login failed. Please check your credentials.';

@@ -10,7 +10,7 @@
       </div>
       <ion-badge color="danger" class="status-badge">Arrêté</ion-badge>
     </div>
-    
+
     <div class="card-content" v-if="event.time">
       <div class="status-row">
         <div class="status-label">
@@ -24,9 +24,9 @@
 </template>
 
 <script setup lang="ts">
-import { IonBadge, IonIcon, IonCard } from '@ionic/vue';
-import { stopOutline, timeOutline } from 'ionicons/icons';
-import { formatTime } from '../../../utils/dateUtils';
+import {IonBadge, IonCard, IonIcon} from '@ionic/vue';
+import {stopOutline, timeOutline} from 'ionicons/icons';
+import {formatTime} from '../../../utils/dateUtils';
 
 const props = defineProps({
   event: {

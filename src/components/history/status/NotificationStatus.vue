@@ -17,7 +17,7 @@
 <script setup lang="ts">
 import {IonBadge, IonCard, IonIcon} from '@ionic/vue';
 import {notificationsOutline} from 'ionicons/icons';
-import {formatTime} from '../../../utils/dateUtils';
+import {formatTime} from '@/utils/dateUtils';
 
 const props = defineProps({
   event: {

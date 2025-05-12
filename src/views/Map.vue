@@ -12,39 +12,39 @@
       <div class="map-container">
         <l-map ref="map" v-model:zoom="zoom" :center="center" :use-global-leaflet="false" @ready="onMapReady">
           <l-tile-layer
-            url="https://mt0.google.com/vt/lyrs=y&hl=en&x={x}&y={y}&z={z}&s=Ga"
-            layer-type="base"
-            name="Google Satellite Imagery"
-            key="Google Satellite Imagery">
+              url="https://mt0.google.com/vt/lyrs=y&hl=en&x={x}&y={y}&z={z}&s=Ga"
+              layer-type="base"
+              name="Google Satellite Imagery"
+              key="Google Satellite Imagery">
           </l-tile-layer>
-          
+
           <!-- Car markers with rotation based on course -->
-          <l-marker 
-            v-for="car in cars"
-            :key="car.id"
-            :lat-lng="[car.lat, car.lng]"
-            @click="openCarModal(car)">
+          <l-marker
+              v-for="car in cars"
+              :key="car.id"
+              :lat-lng="[car.lat, car.lng]"
+              @click="openCarModal(car)">
             <l-icon
-              :icon-anchor="getIconAnchor(car)"
-              :icon-url="getCarIconUrl(car)"
+                :icon-anchor="getIconAnchor(car)"
+                :icon-url="getCarIconUrl(car)"
             />
           </l-marker>
-          
+
           <!-- Car trails -->
-          <l-polyline 
-            v-for="car in cars" 
-            :key="`trail-${car.id}`" 
-            :lat-lngs="getCarTrail(car)"
-            :color="getCarTrailColor(car)"
-            :weight="3"
-            :opacity="0.7"
-            @click="openCarModal(car)">
+          <l-polyline
+              v-for="car in cars"
+              :key="`trail-${car.id}`"
+              :lat-lngs="getCarTrail(car)"
+              :color="getCarTrailColor(car)"
+              :weight="3"
+              :opacity="0.7"
+              @click="openCarModal(car)">
           </l-polyline>
         </l-map>
       </div>
 
       <!-- Car Modal Component -->
-      <car-modal :is-open="isModalOpen" :car="selectedCar" @update:is-open="isModalOpen = $event" />
+      <car-modal :is-open="isModalOpen" :car="selectedCar" @update:is-open="isModalOpen = $event"/>
     </ion-content>
   </ion-page>
 </template>
@@ -57,7 +57,7 @@ import CarModal from '@/components/CarModal.vue';
 import "leaflet/dist/leaflet.css";
 
 // Import Vue Leaflet components
-import {LIcon, LMap, LMarker, LPolyline, LTileLayer, LTooltip} from '@vue-leaflet/vue-leaflet';
+import {LIcon, LMap, LMarker, LPolyline, LTileLayer} from '@vue-leaflet/vue-leaflet';
 
 const map = ref(null);
 const zoom = ref(6);
@@ -68,7 +68,7 @@ const selectedCar = ref(null);
 // Import car store
 
 const carStore = useCarStore();
-const { groups, loading, error, fetchCars } = carStore;
+const {groups, loading, error, fetchCars} = carStore;
 
 
 const cars = computed(() => {
@@ -76,12 +76,12 @@ const cars = computed(() => {
     console.debug('Groups is undefined or null');
     return [];
   }
-  
+
   if (!Array.isArray(carStore.groups)) {
     console.error('Invalid groups data (not an array):', carStore.groups);
     return [];
   }
-  
+
   const allCars = carStore.groups.flatMap(group => {
     if (!group.items || !Array.isArray(group.items)) {
       console.warn('Group missing items array:', group);
@@ -89,7 +89,7 @@ const cars = computed(() => {
     }
     return group.items;
   });
-  
+
   return allCars;
 });
 
@@ -97,7 +97,7 @@ onMounted(async () => {
   if (!carStore.groups?.length) {
     await carStore.fetchCars();
   }
-  
+
   // Force re-evaluation of cars computed property
   setTimeout(() => {
     if (cars.value.length > 0) {
@@ -117,13 +117,13 @@ const onMapReady = () => {
 const fitMapToCars = () => {
   if (map.value && cars.value && cars.value.length) {
     const bounds = [];
-    
+
     for (const car of cars.value) {
       if (car.lat && car.lng) {
         bounds.push([car.lat, car.lng]);
       }
     }
-    
+
     if (bounds.length > 0) {
       map.value.leafletObject.fitBounds(bounds);
     }
@@ -133,7 +133,7 @@ const fitMapToCars = () => {
 // Get color for car square based on car status
 const getCarColor = (car) => {
   if (!car || !car.online) return 'gray'; // Default color
-  
+
   // Choose color based on car status
   if (car.online === 'online') {
     return '#2dd36f'; // Green
@@ -142,7 +142,7 @@ const getCarColor = (car) => {
   } else if (car.online === 'ack') {
     return '#ffc409'; // Yellow
   }
-  
+
   return '#3880ff'; // Blue
 };
 
@@ -157,13 +157,13 @@ const getCarTrail = (car) => {
   if (!car || !car.tail || !Array.isArray(car.tail) || car.tail.length === 0) {
     return [];
   }
-  
+
   // Convert the tail coordinates from strings to numbers and create lat-lng pairs
   return car.tail.map(point => {
     // Handle both string and number formats for coordinates
     const lat = typeof point.lat === 'string' ? parseFloat(point.lat) : point.lat;
     const lng = typeof point.lng === 'string' ? parseFloat(point.lng) : point.lng;
-    
+
     return [lat, lng];
   });
 };
@@ -171,7 +171,7 @@ const getCarTrail = (car) => {
 // Get color for car trail based on car status
 const getCarTrailColor = (car) => {
   if (!car || !car.online) return 'gray'; // Default color
-  
+
   // Choose color based on car status
   if (car.online === 'online') {
     return 'green';
@@ -180,7 +180,7 @@ const getCarTrailColor = (car) => {
   } else if (car.online === 'ack') {
     return 'yellow';
   }
-  
+
   return 'blue';
 };
 
@@ -189,10 +189,10 @@ const getSquareBounds = (car) => {
   if (!car || !car.lat || !car.lng) {
     return [[0, 0], [0, 0]]; // Default bounds if no car position
   }
-  
+
   // Size of the square in degrees (adjust based on zoom level for appropriate size)
   const offset = 0.0002; // roughly 20 meters at equator
-  
+
   // Create a square around the car position
   return [
     [parseFloat(car.lat) - offset, parseFloat(car.lng) - offset],
@@ -203,11 +203,11 @@ const getSquareBounds = (car) => {
 // Get HTML for car name with styling
 const getCarNameHtml = (car) => {
   if (!car || !car.name) return '';
-  
-  const statusColor = car.online === 'online' ? '#2dd36f' : 
-                     car.online === 'offline' ? '#eb445a' : 
-                     car.online === 'ack' ? '#ffc409' : '#92949c';
-  
+
+  const statusColor = car.online === 'online' ? '#2dd36f' :
+      car.online === 'offline' ? '#eb445a' :
+          car.online === 'ack' ? '#ffc409' : '#92949c';
+
   return `
     <div class="car-label" style="color: ${statusColor}">
       ${car.name}
@@ -224,7 +224,7 @@ const getIconAnchor = (car) => {
 
 // Get icon URL from car data
 const getCarIconUrl = (car) => {
-  return  "assets/" + car.online + ".png";
+  return "assets/" + car.online + ".png";
 };
 
 </script>
@@ -266,7 +266,7 @@ const getCarIconUrl = (car) => {
   padding: 3px 5px;
   border-radius: 4px;
   background-color: rgba(255, 255, 255, 0.7);
-  box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
   transform: translateY(-30px);
   pointer-events: none;
 }

@@ -10,58 +10,58 @@
     </ion-header>
     <ion-content :fullscreen="true">
       <div class="map-container">
-        <l-map 
-          ref="map" 
-          v-model:zoom="zoom" 
-          :center="carPosition" 
-          :use-global-leaflet="false" 
-          @ready="onMapReady">
+        <l-map
+            ref="map"
+            v-model:zoom="zoom"
+            :center="carPosition"
+            :use-global-leaflet="false"
+            @ready="onMapReady">
           <l-tile-layer
-            url="https://mt0.google.com/vt/lyrs=y&hl=en&x={x}&y={y}&z={z}&s=Ga"
-            layer-type="base"
-            name="Google Satellite Imagery"
-            key="Google Satellite Imagery">
+              url="https://mt0.google.com/vt/lyrs=y&hl=en&x={x}&y={y}&z={z}&s=Ga"
+              layer-type="base"
+              name="Google Satellite Imagery"
+              key="Google Satellite Imagery">
           </l-tile-layer>
-          
+
           <!-- Single car marker with rotation -->
-          <l-marker 
-            v-if="car"
-            :lat-lng="carPosition"
-            @click="openCarModal(car)">
+          <l-marker
+              v-if="car"
+              :lat-lng="carPosition"
+              @click="openCarModal(car)">
             <l-icon
-              :icon-anchor="getIconAnchor(car)"
-              :icon-url="getCarIconUrl(car)"
-              :style="getRotationStyle(car)"
+                :icon-anchor="getIconAnchor(car)"
+                :icon-url="getCarIconUrl(car)"
+                :style="getRotationStyle(car)"
             />
           </l-marker>
-          
+
           <!-- Car trail -->
-          <l-polyline 
-            v-if="car && carTrail.length > 0"
-            :lat-lngs="carTrail"
-            :color="getCarTrailColor(car)"
-            :weight="3"
-            :opacity="0.7">
+          <l-polyline
+              v-if="car && carTrail.length > 0"
+              :lat-lngs="carTrail"
+              :color="getCarTrailColor(car)"
+              :weight="3"
+              :opacity="0.7">
           </l-polyline>
         </l-map>
       </div>
 
       <!-- Car Modal Component -->
-      <car-modal :is-open="isModalOpen" :car="car" @update:is-open="isModalOpen = $event" />
+      <car-modal :is-open="isModalOpen" :car="car" @update:is-open="isModalOpen = $event"/>
     </ion-content>
   </ion-page>
 </template>
 
 <script setup lang="ts">
-import { computed, onMounted, ref, watch } from 'vue';
-import { useRoute } from 'vue-router';
-import { IonBackButton, IonButtons, IonContent, IonHeader, IonPage, IonTitle, IonToolbar } from '@ionic/vue';
-import { useCarStore } from '@/stores/carStore';
+import {computed, onMounted, ref, watch} from 'vue';
+import {useRoute} from 'vue-router';
+import {IonBackButton, IonButtons, IonContent, IonHeader, IonPage, IonTitle, IonToolbar} from '@ionic/vue';
+import {useCarStore} from '@/stores/carStore';
 import CarModal from '@/components/CarModal.vue';
 import "leaflet/dist/leaflet.css";
 
 // Import Vue Leaflet components
-import { LIcon, LMap, LMarker, LPolyline, LTileLayer, LTooltip } from '@vue-leaflet/vue-leaflet';
+import {LIcon, LMap, LMarker, LPolyline, LTileLayer} from '@vue-leaflet/vue-leaflet';
 
 const route = useRoute();
 const carId = computed(() => route.params.carId ? parseInt(route.params.carId as string) : null);
@@ -72,19 +72,19 @@ const isModalOpen = ref(false);
 
 // Import car store
 const carStore = useCarStore();
-const { groups, loading, error, fetchCars } = carStore;
+const {groups, loading, error, fetchCars} = carStore;
 
 // Find the specific car by ID
 const car = computed(() => {
   if (!carStore.groups || !carId.value) return null;
-  
+
   for (const group of carStore.groups) {
     if (!group.items || !Array.isArray(group.items)) continue;
-    
+
     const foundCar = group.items.find(item => item.id === carId.value);
     if (foundCar) return foundCar;
   }
-  
+
   return null;
 });
 
@@ -93,7 +93,7 @@ const carPosition = computed(() => {
   if (!car.value || !car.value.lat || !car.value.lng) {
     return [31.7917, -7.0926]; // Default to Morocco center if no car found
   }
-  
+
   return [parseFloat(car.value.lat), parseFloat(car.value.lng)];
 });
 
@@ -105,7 +105,7 @@ const carTrail = computed(() => {
   if (!car.value || !car.value.tail || !Array.isArray(car.value.tail) || car.value.tail.length === 0) {
     return [];
   }
-  
+
   return car.value.tail.map(point => {
     const lat = typeof point.lat === 'string' ? parseFloat(point.lat) : point.lat;
     const lng = typeof point.lng === 'string' ? parseFloat(point.lng) : point.lng;
@@ -125,7 +125,7 @@ watch(car, (newCar) => {
     const newPosition = [parseFloat(newCar.lat), parseFloat(newCar.lng)];
     map.value.leafletObject.setView(newPosition, zoom.value);
   }
-}, { deep: true });
+}, {deep: true});
 
 // Map ready callback
 const onMapReady = () => {
@@ -143,7 +143,7 @@ const openCarModal = (selectedCar) => {
 // Get color for car trail based on car status
 const getCarTrailColor = (car) => {
   if (!car || !car.online) return 'gray';
-  
+
   if (car.online === 'online') {
     return 'green';
   } else if (car.online === 'offline') {
@@ -151,7 +151,7 @@ const getCarTrailColor = (car) => {
   } else if (car.online === 'ack') {
     return 'yellow';
   }
-  
+
   return 'blue';
 };
 
@@ -166,7 +166,7 @@ const getIconAnchor = (car) => {
 
 const getCarIconUrl = (car) => {
   console.log(car.online);
-  return  "assets/" + car.online + ".png";
+  return "assets/" + car.online + ".png";
 };
 
 // Get rotation style based on car course
@@ -174,7 +174,7 @@ const getRotationStyle = (car) => {
   if (!car || car.course === undefined || car.course === null) {
     return {};
   }
-  
+
   return {
     transform: `rotate(${car.course}deg)`,
     transformOrigin: 'center'

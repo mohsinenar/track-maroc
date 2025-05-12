@@ -5,19 +5,19 @@
       <ion-router-outlet id="main-content"></ion-router-outlet>
       <ion-tab-bar slot="bottom">
         <ion-tab-button tab="home" href="/home">
-          <ion-icon :icon="homeOutline" />
+          <ion-icon :icon="homeOutline"/>
           <ion-label>Home</ion-label>
         </ion-tab-button>
         <ion-tab-button tab="list" href="/list">
-          <ion-icon :icon="listOutline" />
+          <ion-icon :icon="listOutline"/>
           <ion-label>List</ion-label>
         </ion-tab-button>
         <ion-tab-button tab="map" href="/map">
-          <ion-icon :icon="mapOutline" />
+          <ion-icon :icon="mapOutline"/>
           <ion-label>Map</ion-label>
         </ion-tab-button>
         <ion-tab-button tab="support" @click="openWhatsApp">
-          <ion-icon :icon="logoWhatsapp" />
+          <ion-icon :icon="logoWhatsapp"/>
           <ion-label>support</ion-label>
         </ion-tab-button>
       </ion-tab-bar>

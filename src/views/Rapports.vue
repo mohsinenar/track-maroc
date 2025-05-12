@@ -21,7 +21,7 @@
 
           <ion-card-content>
             <p>{{ rapport.content }}</p>
-            <ion-button fill="clear" size="small">View Details</ion-button>
+            <ion-button fill="clear" size="small">Voir les détails</ion-button>
           </ion-card-content>
         </ion-card>
       </div>
@@ -65,22 +65,22 @@ export default defineComponent({
     IonButton
   },
   setup() {
-    // Mock data - in a real app, this would come from an API
+    // Données fictives - dans une vraie application, cela viendrait d'une API
     const rapports = ref([
       {
-        title: 'Monthly Report',
-        date: 'April 10, 2025',
-        content: 'Summary of monthly activities and progress tracking.'
+        title: 'Rapport mensuel',
+        date: '10 Avril 2025',
+        content: 'Résumé des activités mensuelles et suivi des progrès.'
       },
       {
-        title: 'Weekly Status',
-        date: 'April 15, 2025',
-        content: 'Weekly status update and location tracking summary.'
+        title: 'Statut hebdomadaire',
+        date: '15 Avril 2025',
+        content: 'Mise à jour hebdomadaire du statut et résumé du suivi de localisation.'
       },
       {
-        title: 'Performance Analysis',
-        date: 'April 20, 2025',
-        content: 'Analysis of tracking data and performance metrics.'
+        title: 'Analyse de performance',
+        date: '20 Avril 2025',
+        content: 'Analyse des données de suivi et des indicateurs de performance.'
       }
     ]);
 

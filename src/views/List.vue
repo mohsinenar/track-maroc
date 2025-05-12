@@ -5,10 +5,10 @@
         <ion-buttons slot="start">
           <ion-menu-button></ion-menu-button>
         </ion-buttons>
-        <ion-title>Cars</ion-title>
+        <ion-title>Véhicules</ion-title>
       </ion-toolbar>
       <ion-toolbar>
-        <ion-searchbar @input="onSearchInput" placeholder="Rechercher par nom de voiture..." :debounce="300"/>
+        <ion-searchbar @input="onSearchInput" placeholder="Rechercher par nom de véhicule..." :debounce="300"/>
       </ion-toolbar>
       <ion-toolbar>
         <ion-segment v-model="statusFilter" value="all" scrollable>
@@ -22,8 +22,7 @@
           </ion-segment-button>
           <ion-segment-button value="ack">
             <ion-icon :icon="pauseCircleOutline" style="color: #ffc409;"/>
-            <ion-label>En parking</ion-label>
-          </ion-segment-button>
+            <ion-label>En parking</ion-segment-button>
           <ion-segment-button value="offline">
             <ion-icon :icon="powerOutline" style="color: #eb445a;"/>
             <ion-label>Arrêté</ion-label>
@@ -60,7 +59,7 @@
         </template>
         <ion-item v-if="carStore.groups?.length === 0">
           <ion-label class="ion-text-center">
-            <p>No cars found</p>
+            <p>Aucun véhicule trouvé</p>
           </ion-label>
         </ion-item>
       </ion-list>

@@ -23,7 +23,7 @@
       <ion-toolbar>
         <ion-button expand="block" color="danger" @click="logout">
           <ion-icon :icon="logOutOutline" slot="start"></ion-icon>
-          Logout
+          Déconnexion
         </ion-button>
       </ion-toolbar>
     </ion-footer>
@@ -65,9 +65,9 @@ const openWhatsApp = () => {
   window.open(url, '_blank');
 };
 const menuItems = [
-  {title: 'Home', path: '/home', icon: homeOutline},
-  {title: 'Map', path: '/map', icon: mapOutline},
-  {title: 'List', path: '/list', icon: listOutline},
+  {title: 'Accueil', path: '/home', icon: homeOutline},
+  {title: 'Carte (Map)', path: '/map', icon: mapOutline},
+  {title: 'Liste', path: '/list', icon: listOutline},
   {title: 'Historique', path: '/history', icon: timeOutline},
   {title: 'Rapports', path: '/rapports', icon: documentTextOutline}
 ];

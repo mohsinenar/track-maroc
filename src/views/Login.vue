@@ -2,29 +2,29 @@
   <ion-page>
     <ion-header>
       <ion-toolbar>
-        <ion-title>Login</ion-title>
+        <ion-title>Connexion</ion-title>
       </ion-toolbar>
     </ion-header>
 
     <ion-content :fullscreen="true">
       <div class="login-container">
-        <h2>Welcome</h2>
+        <h2>Bienvenue</h2>
         <ion-card>
           <ion-card-content>
             <form @submit.prevent="handleLogin">
               <ion-item>
-                <ion-label position="floating">Email</ion-label>
+                <ion-label position="floating">E-mail</ion-label>
                 <ion-input v-model="email" type="email" required></ion-input>
               </ion-item>
 
               <ion-item>
-                <ion-label position="floating">Password</ion-label>
+                <ion-label position="floating">Mot de passe</ion-label>
                 <ion-input v-model="password" type="password" required></ion-input>
               </ion-item>
 
               <ion-button type="submit" expand="block" class="ion-margin-top">
                 <ion-spinner v-if="isLoading" name="crescent"></ion-spinner>
-                <span v-else>Login</span>
+                <span v-else>Se connecter</span>
               </ion-button>
             </form>
 

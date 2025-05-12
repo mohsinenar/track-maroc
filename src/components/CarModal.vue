@@ -63,23 +63,20 @@
 import {
   IonButton,
   IonButtons,
+  IonChip,
+  IonCol,
   IonContent,
+  IonGrid,
   IonHeader,
   IonIcon,
   IonItem,
   IonLabel,
-  IonModal,
-  IonTitle,
-  IonToolbar,
-  IonAccordion,
-  IonAccordionGroup,
-  IonChip,
-  IonGrid,
-  IonRow,
-  IonCol,
   IonList,
-  IonListHeader,
-  IonNote
+  IonModal,
+  IonNote,
+  IonRow,
+  IonTitle,
+  IonToolbar
 } from '@ionic/vue';
 import {
   analyticsOutline,

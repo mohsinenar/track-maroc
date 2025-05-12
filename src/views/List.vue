@@ -22,7 +22,8 @@
           </ion-segment-button>
           <ion-segment-button value="ack">
             <ion-icon :icon="pauseCircleOutline" style="color: #ffc409;"/>
-            <ion-label>En parking</ion-segment-button>
+            <ion-label>En parking</ion-label>
+          </ion-segment-button>
           <ion-segment-button value="offline">
             <ion-icon :icon="powerOutline" style="color: #eb445a;"/>
             <ion-label>Arrêté</ion-label>

@@ -1,5 +1,5 @@
 <template>
-  <ion-modal :is-open="isOpen" @didDismiss="closeModal">
+  <ion-modal :is-open="isOpen" @didDismiss="closeModal" >
     <ion-header>
       <ion-toolbar>
         <ion-title>{{ car?.name || car?.title || 'Détails du véhicule' }}</ion-title>

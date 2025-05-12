@@ -10,7 +10,7 @@
     </ion-header>
     <ion-content :fullscreen="true">
       <div class="map-container">
-        <l-map ref="map" v-model:zoom="zoom" :center="center" :use-global-leaflet="false" @ready="onMapReady">
+        <l-map ref="map" v-model:zoom="zoom" :center="center" :use-global-leaflet="false" @ready="onMapReady" >
           <l-tile-layer
               url="https://mt0.google.com/vt/lyrs=y&hl=en&x={x}&y={y}&z={z}&s=Ga"
               layer-type="base"
@@ -104,15 +104,15 @@ onMounted(async () => {
 });
 
 // Map ready callback
-const onMapReady = () => {
-  // Fit bounds to car markers if there are cars
+const onMapReady = async() => {
   if (cars.value && cars.value.length) {
-    fitMapToCars();
+    console.debug('Map is ready, fitting to cars:', cars.value);
+    await fitMapToCars();
   }
 };
 
 // Fit map to all car markers
-const fitMapToCars = () => {
+const fitMapToCars = async () => {
   if (map.value && cars.value && cars.value.length) {
     const bounds = [];
 
@@ -123,8 +123,9 @@ const fitMapToCars = () => {
     }
 
     if (bounds.length > 0) {
-      map.value.leafletObject.fitBounds(bounds);
-    }
+      console.debug('Calculated bounds:', bounds);
+      await map.value?.leafletObject?.fitBounds(bounds);
+    } 
   }
 };
 

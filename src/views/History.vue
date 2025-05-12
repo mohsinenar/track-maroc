@@ -235,6 +235,7 @@
                   v-for="(item, index) in historyData.items"
                   :key="index"
                   :item="item"
+                  @click.native="selectedEvent = item; showEventModal = true"
               />
             </ion-item-group>
           </ion-list>
@@ -246,6 +247,7 @@
             </ion-card-content>
           </ion-card>
         </div>
+        <HistoryEventModal :isOpen="showEventModal" :event="selectedEvent" @close="showEventModal = false" />
       </div>
     </ion-content>
   </ion-page>
@@ -307,6 +309,7 @@ import {apiClient} from '@/services/apiClient';
 import {authService} from '@/services/authService';
 import {format} from 'date-fns';
 import HistoryItem from '@/components/history/HistoryItem.vue';
+import HistoryEventModal from '@/components/history/HistoryEventModal.vue';
 
 const carStore = useCarStore();
 const cars = computed(() => {

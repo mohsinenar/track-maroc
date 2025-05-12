@@ -17,8 +17,6 @@
               name="Imagerie satellite Google"
               key="Google Satellite Imagery">
           </l-tile-layer>
-
-          <!-- Car markers with rotation based on course -->
           <l-marker
               v-for="car in cars"
               :key="car.id"

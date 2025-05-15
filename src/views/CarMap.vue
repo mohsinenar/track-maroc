@@ -34,8 +34,6 @@
                 :style="getRotationStyle(car)"
             />
           </l-marker>
-
-          <!-- Car trail -->
           <l-polyline
               v-if="car && carTrail.length > 0"
               :lat-lngs="carTrail"
@@ -49,25 +47,29 @@
       <!-- Car Modal Component -->
       <car-modal :is-open="isModalOpen" :car="car" @update:is-open="isModalOpen = $event"/>
     </ion-content>
+    <div v-if="car" class="digital-odometer">
+      <span class="odo-value">{{ car.speed ?? '---' }}</span>
+      <span class="odo-unit">km/h</span>
+    </div>
   </ion-page>
 </template>
 
 <script setup lang="ts">
 import {computed, onMounted, ref, watch} from 'vue';
-import {useRoute} from 'vue-router';
-import {IonBackButton, IonButtons, IonContent, IonHeader, IonPage, IonTitle, IonToolbar} from '@ionic/vue';
-import {useCarStore} from '@/stores/carStore';
+import {useRoute}from 'vue-router';
+import {IonBackButton, IonButtons, IonContent, IonHeader, IonPage, IonTitle, IonToolbar}from '@ionic/vue';
+import {useCarStore}from '@/stores/carStore';
 import CarModal from '@/components/CarModal.vue';
 import "leaflet/dist/leaflet.css";
 
 // Import Vue Leaflet components
-import {LIcon, LMap, LMarker, LPolyline, LTileLayer} from '@vue-leaflet/vue-leaflet';
+import {LIcon, LMap, LMarker, LPolyline, LTileLayer}from '@vue-leaflet/vue-leaflet';
 const center = ref([31.7917, -7.0926]); // Morocco center coordinates
 const route = useRoute();
 const carId = computed(() => route.params.carId ? parseInt(route.params.carId as string) : null);
 
 const map = ref(null);
-const zoom = ref(15); // Higher zoom level for single car view
+const zoom = ref(25); 
 const isModalOpen = ref(false);
 
 // Import car store
@@ -200,4 +202,54 @@ const getRotationStyle = (car) => {
 :deep(.leaflet-tooltip-top:before) {
   border-top-color: rgba(0, 0, 0, 0.7);
 }
+
+.car-speed-card-overlay {
+  position: absolute;
+  top: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1000;
+  min-width: 220px;
+  max-width: 90vw;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.15);
+  pointer-events: none;
+}
+
+.digital-odometer {
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1000;
+  background: #18181890;
+  color: #39ff14;
+  font-family: 'Orbitron', 'Courier New', Courier, monospace;
+  padding: 12px;
+  border-radius: 5px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.25);
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  letter-spacing: 2px;
+  font-size: 2.2em;
+  border: 2px solid #222;
+  pointer-events: none;
+}
+.odo-label {
+  font-size: 1em;
+  color: #aaa;
+  margin-right: 10px;
+  letter-spacing: 1px;
+}
+.odo-value {
+  font-size: 1.2em;
+  font-weight: bold;
+  letter-spacing: 4px;
+}
+.odo-unit {
+  font-size: 1em;
+  color: #aaa;
+  margin-left: 8px;
+}
+
 </style>

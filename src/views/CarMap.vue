@@ -221,7 +221,7 @@ const getRotationStyle = (car) => {
   left: 50%;
   transform: translateX(-50%);
   z-index: 1000;
-  background: #18181890;
+  background: #181818f1;
   color: #39ff14;
   font-family: 'Orbitron', 'Courier New', Courier, monospace;
   padding: 12px;
@@ -231,7 +231,7 @@ const getRotationStyle = (car) => {
   align-items: baseline;
   gap: 10px;
   letter-spacing: 2px;
-  font-size: 2.2em;
+  font-size: 1.5em;
   border: 2px solid #222;
   pointer-events: none;
 }
@@ -247,7 +247,7 @@ const getRotationStyle = (car) => {
   letter-spacing: 4px;
 }
 .odo-unit {
-  font-size: 1em;
+  font-size: 0.6em;
   color: #aaa;
   margin-left: 8px;
 }

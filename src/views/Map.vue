@@ -23,7 +23,6 @@
               :lat-lng="[car.lat, car.lng]"
               @click="openCarModal(car)">
             <l-icon
-                :icon-anchor="[13.5, 44]"
                 :icon-url="getCarIconUrl(car)"
             />
           </l-marker>
@@ -54,7 +53,7 @@ import {useCarStore} from '@/stores/carStore';
 import CarModal from '@/components/CarModal.vue';
 import "leaflet/dist/leaflet.css";
 
-import {LIcon, LMap, LMarker, LPolyline, LTileLayer} from '@vue-leaflet/vue-leaflet';
+import {LIcon, LMap, LMarker, LPolyline, LTileLayer, LTooltip} from '@vue-leaflet/vue-leaflet';
 
 const map = ref(null);
 const zoom = ref(6);

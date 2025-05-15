@@ -6,12 +6,14 @@
         name="Imagerie satellite Google"
         key="Google Satellite Imagery"
     />
-    <l-marker v-if="markerPosition" :lat-lng="markerPosition" />
+    <l-marker v-if="markerPosition" :lat-lng="markerPosition" >
+      <l-icon icon-url="assets/offline.png" :icon-anchor="[13.5, 44]" />
+    </l-marker>
   </l-map>
 </template>
 
 <script setup lang="ts">
-import {LMap, LMarker, LPolyline, LTileLayer} from '@vue-leaflet/vue-leaflet';
+import {LMap, LMarker, LIcon, LTileLayer} from '@vue-leaflet/vue-leaflet';
 import { computed, ref } from 'vue';
 const props = defineProps({
   event: { type: Object, required: true }

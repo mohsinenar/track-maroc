@@ -50,9 +50,17 @@
                   <ion-icon :icon="speedometer" class="car-detail-icon"/>
                   <span :class="['car-speed', getSpeedClass(car.speed)]">{{ car.speed }} km/h</span>
                 </div>
-                <div class="car-detail">
+                <div class="car-detail" v-if="car.address && car.address !== '-' ">
                   <ion-icon :icon="locationOutline" class="car-detail-icon"/>
                   <span class="car-address">{{ car.address && car.address !== '-' ? car.address : '-' }}</span>
+                </div>
+                <div class="car-detail" v-if="car.stop_duration && car.stop_duration !== '0s' && car.speed == '0'">
+                  <ion-icon :icon="stopSharp" class="car-detail-icon"/>
+                  <span class="car-address">{{ car.stop_duration && car.stop_duration !== '0s' ? car.stop_duration : '-' }}</span>
+                </div>
+                <div class="car-detail" v-else>
+                  <ion-icon :icon="playSharp" class="car-detail-icon"/>
+                  <span class="car-address">{{ timeStampToDuration(car.moved_timestamp) }}</span>
                 </div>
               </div>
             </div>
@@ -95,8 +103,11 @@ import {
   carSportOutline,
   locationOutline,
   pauseCircleOutline,
+  playSharp,
   powerOutline,
-  speedometer
+  speedometer,
+  stopCircleOutline,
+  stopSharp
 } from 'ionicons/icons';
 import CarModal from '@/components/CarModal.vue';
 import {useRoute} from 'vue-router';
@@ -178,6 +189,14 @@ const filteredGroups = computed(() => {
 const openCarModal = (car) => {
   selectedCar.value = car;
   isModalOpen.value = true;
+};
+import { formatDistanceToNow } from 'date-fns';
+
+const timeStampToDuration = (timestamp: number) => {
+  // Handle both seconds and milliseconds
+  if (!timestamp) return '-';
+  const ts = timestamp < 1e12 ? timestamp * 1000 : timestamp;
+  return formatDistanceToNow(new Date(ts), { addSuffix: true });
 };
 </script>
 

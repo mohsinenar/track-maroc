@@ -80,6 +80,7 @@ import {
   carOutline,
   carSportOutline,
   closeOutline,
+  colorFill,
   flameOutline,
   locationOutline,
   mapOutline,
@@ -147,7 +148,7 @@ const getSensorIcon = (sensor: any) => {
   const name = sensor.name?.toLowerCase();
 
   if (type === 'acc' || name.includes('contacte')) return toggleOutline;
-  if (name.includes('carburant')) return waterOutline;
+  if (name.includes('carburant')) return colorFill;
   if (name.includes('kilometrage') || name.includes('distance')) return navigateOutline;
   if (name.includes('temperature') || name.includes('temp')) return thermometerOutline;
   if (name.includes('rpm') || name.includes('moteur')) return speedometerOutline;

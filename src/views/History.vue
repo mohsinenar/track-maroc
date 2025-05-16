@@ -182,9 +182,9 @@
             <ion-card-content>
               <div class="summary-row">
                 <div class="summary-tile">
-                  <ion-icon :icon="speedometerOutline" color="primary"></ion-icon>
-                  <div class="summary-value">{{ historyData.top_speed || '0' }} <span>km/h</span></div>
-                  <div class="summary-label">Vitesse max</div>
+                  <ion-icon :icon="waterOutline" color="danger"></ion-icon>
+                  <div class="summary-value">{{ computeFuel(historyData) || '0' }} <span>L</span></div>
+                  <div class="summary-label">Consommation Carburant</div>
                 </div>
 
                 <div class="summary-tile">
@@ -210,11 +210,10 @@
 
               <div class="summary-row">
                 <div class="summary-tile">
-                  <ion-icon :icon="waterOutline" color="danger"></ion-icon>
-                  <div class="summary-value">{{ computeFuel(historyData) || '0' }} <span>L</span></div>
-                  <div class="summary-label">Carburant</div>
+                  <ion-icon :icon="speedometerOutline" color="primary"></ion-icon>
+                  <div class="summary-value">{{ historyData.top_speed || '0' }} <span>km/h</span></div>
+                  <div class="summary-label">Vitesse max</div>
                 </div>
-
                 <div class="summary-tile">
                   <ion-icon :icon="buildOutline" color="dark"></ion-icon>
                   <div class="summary-value">{{ historyData.engine_hours || '0:00' }}</div>
@@ -310,35 +309,22 @@ import {authService} from '@/services/authService';
 import {format} from 'date-fns';
 import HistoryItem from '@/components/history/HistoryItem.vue';
 import HistoryEventModal from '@/components/history/HistoryEventModal.vue';
+import { computeFuel, fetchHistoryUtil } from '@/utils/historyUtils';
+import { CarGroup } from '@/stores/carStore';
+import type { Ref } from 'vue';
 
 const carStore = useCarStore();
 const cars = computed(() => {
   if (!carStore.groups || !Array.isArray(carStore.groups)) {
     return [];
   }
-
-  return carStore.groups.flatMap(group => {
+  return (carStore.groups as CarGroup[]).flatMap(group => {
     if (!group.items || !Array.isArray(group.items)) {
       return [];
     }
     return group.items;
   });
 });
-const computeFuel = function (historyData) {
-  const first_array = historyData.items[0].items[0].other_arr;
-  const last_array = historyData.items[historyData.items.length - 1].items[0].other_arr;
-
-  const getFuel = function (arr: string[]): number {
-    for (const item of arr) {
-      if (item.split(":")[0] === 'io107') {
-        return Number(item.split(":")[1]);
-      }
-    }
-    return 0;
-  };
-  const fuelDifference = getFuel(last_array) - getFuel(first_array);
-  return Math.round(fuelDifference * 0.1);
-};
 const periods = [
   {label: "Aujourd'hui", value: 'today', icon: todayOutline},
   {label: "Hier", value: 'yesterday', icon: calendarOutline},
@@ -356,7 +342,7 @@ const selectedPeriod = ref('today');
 const activeTab = ref('summary');
 
 const loading = ref(false);
-const historyData = ref(null);
+const historyData = ref<any>(null);
 const error = ref('');
 
 const showDateRangePicker = ref(false);
@@ -368,7 +354,7 @@ const selectedEvent = ref(null);
 const isFormValid = computed(() => {
   return selectedDeviceId.value && fromDate.value && fromTime.value && toDate.value && toTime.value;
 });
-const openEventModal = function (event) {
+const openEventModal = function (event: any) {
   selectedEvent.value = event;
   showEventModal.value = true;
 };
@@ -385,12 +371,12 @@ onMounted(async () => {
   applyPeriodDates('today');
 });
 
-function selectPeriod(periodValue) {
+function selectPeriod(periodValue: string) {
   selectedPeriod.value = periodValue;
   applyPeriodDates(periodValue);
 }
 
-function applyPeriodDates(period) {
+function applyPeriodDates(period: string) {
   const today = new Date();
 
   if (period === 'today') {
@@ -422,42 +408,23 @@ function applyPeriodDates(period) {
   }
 }
 
-async function fetchHistory() {
-  if (!isFormValid.value) return;
-
+const fetchHistory = async () => {
+  if (!selectedDeviceId.value) return;
   loading.value = true;
   error.value = '';
   historyData.value = null;
-
   try {
-    const token = await authService.getToken();
-    if (!token) {
-      error.value = 'Authentication required';
-      loading.value = false;
-      return;
-    }
-
-    const params = {
-      device_id: selectedDeviceId.value,
-      from_date: fromDate.value,
-      from_time: fromTime.value,
-      to_date: toDate.value,
-      to_time: toTime.value,
-      snap_to_road: false,
-      lang: 'fr',
-      user_api_hash: token
-    };
-
-    const response = await apiClient.get('/get_history', {params});
-    historyData.value = response;
-  } catch (err) {
+    const car = cars.value.find((c: any) => c.id === selectedDeviceId.value);
+    const data = await fetchHistoryUtil(car, fromDate.value);
+    historyData.value = data;
+  } catch (err: any) {
     error.value = err.message || 'Failed to load history data';
   } finally {
     loading.value = false;
   }
 }
 
-function getCarTypeIcon(car) {
+function getCarTypeIcon(car: any) {
   if (!car || !car.name) return carSportOutline;
 
   const name = car.name.toLowerCase();
@@ -477,7 +444,7 @@ function getCarTypeIcon(car) {
   return carSportOutline;
 }
 
-function formatDateDisplay(dateString) {
+function formatDateDisplay(dateString: string) {
   try {
     if (/^\d{4}-\d{2}-\d{2}$/.test(dateString)) {
       const [year, month, day] = dateString.split('-').map(Number);
@@ -491,7 +458,7 @@ function formatDateDisplay(dateString) {
   }
 }
 
-function formatTimeDisplay(timeString) {
+function formatTimeDisplay(timeString: string) {
   try {
     if (/^\d{2}:\d{2}$/.test(timeString)) {
       return timeString;
@@ -509,7 +476,7 @@ function formatTimeDisplay(timeString) {
   }
 }
 
-function onDeviceChange(event) {
+function onDeviceChange(event: any) {
   selectedDeviceId.value = event.detail.value;
 }
 </script>

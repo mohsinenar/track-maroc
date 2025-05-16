@@ -1,5 +1,5 @@
 <template>
-  <ion-modal :is-open="isOpen" @didDismiss="closeModal" >
+  <ion-modal :is-open="isOpen" @didDismiss="closeModal">
     <ion-header>
       <ion-toolbar>
         <ion-title>{{ car?.name || car?.title || 'Détails du véhicule' }}</ion-title>
@@ -12,46 +12,70 @@
     </ion-header>
 
     <ion-content>
-      <!-- Car Status Section -->
       <ion-list>
         <ion-item>
           <ion-grid>
             <ion-row>
               <ion-col size="12">
-                <ion-button expand="block"  :color="getStatusChipColor(car.online)"  @click="goToCarMap">
-                  <ion-icon slot="start"  :icon="getStatusIcon(car.online)"></ion-icon>
+                <ion-button expand="block" :color="getStatusChipColor(car.online)" @click="goToCarMap">
+                  <ion-icon slot="start" :icon="getStatusIcon(car.online)"></ion-icon>
                   {{ getStatusLabel(car.online) }}
                 </ion-button>
               </ion-col>
               <ion-col size="12">
-                <ion-button expand="block"  color="primary"  @click="goToCarMap">
-                  <ion-icon slot="start"  :icon="mapOutline"></ion-icon>
-                  Voir sur la carte
+                <ion-button expand="block" color="primary" @click="goToCarMap">
+                  <ion-icon slot="start" :icon="mapOutline"></ion-icon>
+                  Localiser sur la carte
                 </ion-button>
               </ion-col>
             </ion-row>
           </ion-grid>
         </ion-item>
+        <ion-item-divider v-if="historyData">
+          <ion-label> Statistiques pour aujourd'hui :</ion-label>
+        </ion-item-divider>
+        <ion-item v-if="!historyData" lines="full">
+          <ion-progress-bar type="indeterminate"></ion-progress-bar>
+        </ion-item>
+        <ion-item v-if="historyData" lines="full">
+          <ion-icon :icon="navigateOutline" slot="start" color="success"></ion-icon>
+          <ion-label>
+            <ion-note>Distance parcourue :</ion-note>
+            <p><strong>{{ historyData.distance_sum }}</strong></p>
+          </ion-label>
+        </ion-item>
+        <ion-item v-if="historyData" lines="full">
+          <ion-icon :icon="waterOutline" slot="start" color="success"></ion-icon>
+          <ion-label>
+            <ion-note>Consommation :</ion-note>
+            <p><strong>{{ computeFuel(historyData) }} L</strong></p>
+          </ion-label>
+        </ion-item>
+        <ion-item-divider>
+          <ion-label> Informations: </ion-label>
+        </ion-item-divider>
+        <ion-item lines="full">
+          <ion-icon :icon="speedometerOutline" slot="start" :color="getSpeedChipColor(car.speed)"></ion-icon>
+          <ion-label>
+            <ion-note>Vitesse:</ion-note>
+            <p>{{ car.speed }} km/h</p>
+          </ion-label>
+        </ion-item>
+        <ion-item lines="full">
+          <ion-icon :icon="locationOutline" slot="start" color="primary"></ion-icon>
+          <ion-label>
+            <ion-note>Address:</ion-note>
+            <p>{{ car.address && car.address !== '-' ? car.address : '-' }}</p>
+          </ion-label>
+        </ion-item>
+        <ion-item lines="full" v-for="(sensor, index) in car.sensors" :key="index">
+          <ion-icon :icon="getSensorIcon(sensor)" slot="start" :color="getSensorColor(sensor)"></ion-icon>
+          <ion-label>
+            <ion-note>{{ sensor.name }}</ion-note>
+            <p>{{ sensor.value }}</p>
+          </ion-label>
+        </ion-item>
       </ion-list>
-
-      <!-- Location Section -->
-      <ion-item lines="full">
-        <ion-icon :icon="speedometerOutline" slot="start" :color="getSpeedChipColor(car.speed)"></ion-icon>
-        <ion-label>{{ car.speed }} km/h</ion-label>
-      </ion-item>
-      <ion-item lines="full">
-        <ion-icon :icon="locationOutline" slot="start" color="primary" ></ion-icon>
-        <ion-label>
-          <p>{{ car.address && car.address !== '-' ? car.address : '-' }}</p>
-        </ion-label>
-      </ion-item>
-      <ion-item lines="full" v-for="(sensor, index) in car.sensors" :key="index">
-        <ion-icon :icon="getSensorIcon(sensor)" slot="start" :color="getSensorColor(sensor)"></ion-icon>
-        <ion-label>
-          <ion-note>{{ sensor.name }}</ion-note>
-          <p>{{ sensor.value }}</p>
-        </ion-label>
-      </ion-item>
     </ion-content>
   </ion-modal>
 </template>
@@ -60,7 +84,8 @@
 import {
   IonButton,
   IonButtons,
-  IonChip,
+  IonItemDivider,
+  IonProgressBar,
   IonCol,
   IonContent,
   IonGrid,
@@ -92,7 +117,10 @@ import {
   toggleOutline,
   waterOutline
 } from 'ionicons/icons';
-import {useRouter} from 'vue-router';
+import { useRouter } from 'vue-router';
+import { fetchHistoryUtil, computeFuel } from '@/utils/historyUtils';
+import { format } from 'date-fns';
+import { watch, ref } from 'vue';
 
 const props = defineProps({
   isOpen: {
@@ -113,14 +141,9 @@ const closeModal = () => {
 
 const goToCarMap = () => {
   closeModal();
-  router.push({name: 'CarMap', params: {carId: props.car.id}});
+  router.push({ name: 'CarMap', params: { carId: props.car.id } });
 };
-const getStatusColor = (status: string) => {
-  if (status === 'online') return '#2dd36f'; // green
-  if (status === 'offline') return '#eb445a'; // red
-  if (status === 'ack') return '#ffc409'; // yellow
-  return '#92949c'; // gray
-};
+
 
 const getStatusLabel = (status: string) => {
   if (status === 'online') return 'En marche';
@@ -136,11 +159,6 @@ const getStatusIcon = (status: string) => {
   return carOutline;
 };
 
-const getSpeedClass = (speed: number) => {
-  if (speed > 80) return 'speed-high';
-  if (speed > 0) return 'speed-moving';
-  return 'speed-stopped';
-};
 
 // New functions for sensor display
 const getSensorIcon = (sensor: any) => {
@@ -157,15 +175,6 @@ const getSensorIcon = (sensor: any) => {
   return analyticsOutline; // default icon
 };
 
-const getSensorCardClass = (sensor: any) => {
-  const type = sensor.type?.toLowerCase();
-
-  if (type === 'acc') {
-    return sensor.value === 'On' ? 'active-sensor' : 'inactive-sensor';
-  }
-
-  return '';
-};
 
 const getStatusChipColor = (status: string) => {
   if (status === 'online') return 'success';
@@ -193,6 +202,30 @@ const getSensorColor = (sensor: any) => {
 
   return 'medium'; // default color
 };
+
+const historyData = ref<any>(null);
+const loading = ref(false);
+const error = ref('');
+
+watch(
+  () => props.isOpen,
+  async (isOpen) => {
+    if (isOpen && props.car && props.car.id) {
+      const today = format(new Date(), 'yyyy-MM-dd');
+      loading.value = true;
+      error.value = '';
+      historyData.value = null;
+      try {
+        const data = await fetchHistoryUtil(props.car, today);
+        historyData.value = data;
+      } catch (e: any) {
+        error.value = e.message || 'Failed to fetch history';
+      } finally {
+        loading.value = false;
+      }
+    }
+  }
+);
 </script>
 
 <style scoped>

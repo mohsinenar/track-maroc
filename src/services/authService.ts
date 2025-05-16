@@ -31,6 +31,7 @@ export const authService = {
     }
   },
 
+  
   async saveToken(token: string): Promise<void> {
     await Preferences.set({
       key: AUTH_TOKEN_KEY,

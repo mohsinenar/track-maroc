@@ -51,16 +51,12 @@
                   <span :class="['car-speed', getSpeedClass(car.speed)]">{{ car.speed }} km/h</span>
                 </div>
                 <div class="car-detail" v-if="car.address && car.address !== '-' ">
-                  <ion-icon :icon="locationOutline" class="car-detail-icon"/>
+                  <ion-icon :icon="locationOutline" class="car-detail-icon" />
                   <span class="car-address">{{ car.address && car.address !== '-' ? car.address : '-' }}</span>
                 </div>
                 <div class="car-detail" v-if="car.stop_duration && car.stop_duration !== '0s' && car.speed == '0'">
-                  <ion-icon :icon="stopSharp" class="car-detail-icon"/>
+                  <ion-icon :icon="stopSharp" color="danger" class="car-detail-icon"/>
                   <span class="car-address">{{ car.stop_duration && car.stop_duration !== '0s' ? car.stop_duration : '-' }}</span>
-                </div>
-                <div class="car-detail" v-else>
-                  <ion-icon :icon="playSharp" class="car-detail-icon"/>
-                  <span class="car-address">{{ timeStampToDuration(car.moved_timestamp) }}</span>
                 </div>
               </div>
             </div>

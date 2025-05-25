@@ -33,6 +33,9 @@
                 :icon-url="getCarIconUrl(car)"
                 :style="getRotationStyle(car)"
             />
+            <l-tooltip :options="{permanent:true,direction:'top'}">
+                {{ car.time }}
+              </l-tooltip>
           </l-marker>
           <l-polyline
               v-if="car && carTrail.length > 0"
@@ -63,7 +66,7 @@ import CarModal from '@/components/CarModal.vue';
 import "leaflet/dist/leaflet.css";
 
 // Import Vue Leaflet components
-import {LIcon, LMap, LMarker, LPolyline, LTileLayer}from '@vue-leaflet/vue-leaflet';
+import {LIcon, LMap, LMarker, LPolyline, LTileLayer, LTooltip} from '@vue-leaflet/vue-leaflet';
 const center = ref([31.7917, -7.0926]); // Morocco center coordinates
 const route = useRoute();
 const carId = computed(() => route.params.carId ? parseInt(route.params.carId as string) : null);

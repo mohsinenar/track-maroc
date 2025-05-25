@@ -22,6 +22,9 @@
               :key="car.id"
               :lat-lng="[car.lat, car.lng]"
               @click="openCarModal(car)">
+              <l-tooltip :options="{permanent:true,direction:'top'}">
+                {{ car.time }}
+              </l-tooltip>
             <l-icon
                 :icon-url="getCarIconUrl(car)"
             />
@@ -52,6 +55,7 @@ import {IonButtons, IonContent, IonHeader, IonMenuButton, IonPage, IonTitle, Ion
 import {useCarStore} from '@/stores/carStore';
 import CarModal from '@/components/CarModal.vue';
 import "leaflet/dist/leaflet.css";
+import { format } from 'date-fns';
 
 import {LIcon, LMap, LMarker, LPolyline, LTileLayer, LTooltip} from '@vue-leaflet/vue-leaflet';
 

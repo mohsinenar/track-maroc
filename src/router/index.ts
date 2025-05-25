@@ -55,7 +55,14 @@ const routes: Array<RouteRecordRaw> = [
     name: 'History',
     component: History,
     meta: { requiresAuth: true }
-  }
+  },
+  {
+    path: '/events',
+    name: 'Events',
+    component: () => import('../views/Events.vue'),
+    meta: { requiresAuth: true }
+  },
+  
 ];
 
 const router = createRouter({

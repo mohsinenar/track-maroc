@@ -1,5 +1,5 @@
 <template>
-  <l-map :zoom="10" ref="map" style="height: 100%; width: 100%;" :center="center" :use-global-leaflet="false" @ready="fitBounds">
+  <l-map :zoom="12" ref="map" style="height: 100%; width: 100%;" :center="center" :use-global-leaflet="false" @ready="fitBounds">
     <l-tile-layer
         url="https://mt0.google.com/vt/lyrs=y&hl=en&x={x}&y={y}&z={z}&s=Ga"
         layer-type="base"

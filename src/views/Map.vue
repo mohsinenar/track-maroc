@@ -20,10 +20,12 @@
           <l-marker
               v-for="car in cars"
               :key="car.id"
-              :lat-lng="[car.lat, car.lng]"
-              @click="openCarModal(car)">
-              <l-tooltip :options="{permanent:true,direction:'top'}">
-                {{ car.time }}
+              :lat-lng="[car.lat, car.lng]">
+              <l-tooltip :options="{permanent:false,direction:'top'}">
+              
+                {{ car.name }}
+                <br>
+                {{ car.time }} 
               </l-tooltip>
             <l-icon
                 :icon-url="getCarIconUrl(car)"
@@ -38,7 +40,7 @@
               :color="getCarTrailColor(car)"
               :weight="3"
               :opacity="0.7"
-              @click="openCarModal(car)">
+              >
           </l-polyline>
         </l-map>
       </div>
@@ -51,13 +53,22 @@
 
 <script setup lang="ts">
 import {computed, onMounted, ref} from 'vue';
-import {IonButtons, IonContent, IonHeader, IonMenuButton, IonPage, IonTitle, IonToolbar} from '@ionic/vue';
+import {IonButtons,
+   IonContent,
+   IonHeader,
+    IonMenuButton,
+     IonPage,
+      IonTitle,
+       IonToolbar,
+        IonIcon,
+      } from '@ionic/vue';
 import {useCarStore} from '@/stores/carStore';
 import CarModal from '@/components/CarModal.vue';
 import "leaflet/dist/leaflet.css";
 import { format } from 'date-fns';
 
 import {LIcon, LMap, LMarker, LPolyline, LTileLayer, LTooltip} from '@vue-leaflet/vue-leaflet';
+import { informationCircle } from 'ionicons/icons';
 
 const map = ref(null);
 const zoom = ref(6);

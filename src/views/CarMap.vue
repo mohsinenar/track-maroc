@@ -33,9 +33,12 @@
                 :icon-url="getCarIconUrl(car)"
                 :style="getRotationStyle(car)"
             />
-            <l-tooltip :options="{permanent:true,direction:'top'}">
-                {{ car.time }}
-              </l-tooltip>
+            <l-tooltip :options="{permanent:false,direction:'top'}">
+              
+              {{ car.name }}
+              <br>
+              {{ car.time }} 
+            </l-tooltip>
           </l-marker>
           <l-polyline
               v-if="car && carTrail.length > 0"
@@ -44,6 +47,11 @@
               :weight="3"
               :opacity="0.7">
           </l-polyline>
+          <ion-fab  horizontal="end" vertical="top" slot="fixed">
+        <ion-fab-button @click="openCarModal(car)">
+          <ion-icon :icon="informationCircle"></ion-icon>
+        </ion-fab-button>
+      </ion-fab>
         </l-map>
       </div>
 
@@ -59,7 +67,7 @@
 <script setup lang="ts">
 import {computed, onMounted, ref, watch} from 'vue';
 import {useRoute}from 'vue-router';
-import {IonBackButton, IonButtons, IonContent, IonHeader, IonPage, IonTitle, IonToolbar}from '@ionic/vue';
+import {IonBackButton, IonButtons, IonContent, IonFab, IonFabButton, IonHeader, IonPage, IonTitle, IonToolbar}from '@ionic/vue';
 import {useCarStore}from '@/stores/carStore';
 import CarModal from '@/components/CarModal.vue';
 import Speedometer from '@/components/Speedometer.vue';
@@ -67,6 +75,7 @@ import "leaflet/dist/leaflet.css";
 
 // Import Vue Leaflet components
 import {LIcon, LMap, LMarker, LPolyline, LTileLayer, LTooltip} from '@vue-leaflet/vue-leaflet';
+import { informationCircle } from 'ionicons/icons';
 const center = ref([31.7917, -7.0926]); // Morocco center coordinates
 const route = useRoute();
 const carId = computed(() => route.params.carId ? parseInt(route.params.carId as string) : null);

@@ -2,7 +2,7 @@
   <ion-modal :is-open="isOpen" @didDismiss="$emit('close')">
     <ion-header>
       <ion-toolbar>
-        <ion-title>Détail de l'évènement</ion-title>
+        <ion-title>Détail de L' historique</ion-title>
         <ion-buttons slot="end">
           <ion-button @click="$emit('close')">Fermer</ion-button>
         </ion-buttons>

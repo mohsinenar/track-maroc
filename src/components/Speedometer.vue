@@ -1,7 +1,7 @@
 <template>
   <div class="speedometer-container">
-    <canvas ref="gaugeCanvas" width="200" height="200"></canvas>
-    <span id="preview-textfield"></span>km/h
+    <canvas ref="gaugeCanvas" width="150" height="150"></canvas>
+    <span id="preview-textfield"></span>
   </div>
 </template>
 
@@ -24,7 +24,7 @@ const opts = {
   pointer: {
     length: 0.41, // 41/100
     strokeWidth: 0.035, // 35/1000
-    color: "#FFFFFF" // Pointer color
+    color: "#000" // Pointer color
   },
   renderTicks: {
     divisions: 5,
@@ -39,7 +39,7 @@ const opts = {
   staticLabels: {
     font: "10px sans-serif",
     labels: [0, 20, 40, 60, 80, 100, 120],
-    color: "#FFFFFF",
+    color: "#000",
     fractionDigits: 0
   },
   fontSize: 28,
@@ -81,10 +81,27 @@ watch(
 </script>
 
 <style scoped>
+
 .speedometer-container {
+  font-family: 'Orbitron', 'Courier New', Courier, monospace;
   display: flex;
+  background-color: rgb(255, 255, 255);
+  /* red box shadow */
+  box-shadow: 0 0 10px 5px rgba(255, 0, 0, 0.5);
+  border-radius: 50%;
+  padding: 10px;
   flex-direction: column;
   align-items: center;
   justify-content: center;
+}
+#preview-textfield {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: 'Orbitron', 'Courier New', Courier, monospace;
+    font-size: 15px; 
+    font-weight: bolder;
+    color: green
 }
 </style>

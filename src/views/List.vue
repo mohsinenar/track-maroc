@@ -47,6 +47,10 @@
               </div>
               <div class="car-card-details">
                 <div class="car-detail">
+                  <ion-icon :icon="timeOutline" class="car-detail-icon"/>
+                  <span >{{ car.time }}</span>
+                </div>
+                <div class="car-detail">
                   <ion-icon :icon="speedometer" class="car-detail-icon"/>
                   <span :class="['car-speed', getSpeedClass(car.speed)]">{{ car.speed }} km/h</span>
                 </div>
@@ -103,7 +107,8 @@ import {
   powerOutline,
   speedometer,
   stopCircleOutline,
-  stopSharp
+  stopSharp,
+  timeOutline
 } from 'ionicons/icons';
 import CarModal from '@/components/CarModal.vue';
 import {useRoute} from 'vue-router';
@@ -261,15 +266,16 @@ const timeStampToDuration = (timestamp: number) => {
 
 .car-card-details {
   display: flex;
-  gap: 10px; /* Reduced from 12px */
-  margin-top: 0; /* Reduced from 1px */
+  flex-direction: column;
+  gap: 2px;
+  margin-top: 0;
 }
 
 .car-detail {
   display: flex;
   align-items: center;
-  gap: 2px; /* Reduced from 3px */
-  font-size: 0.8em; /* Reduced from 0.85em */
+  gap: 2px;
+  font-size: 0.8em;
   color: #444;
 }
 

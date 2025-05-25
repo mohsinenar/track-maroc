@@ -224,16 +224,11 @@ const getRotationStyle = (car) => {
   left: 50%;
   transform: translateX(-50%);
   z-index: 1000;
-  background: #181818f1;
-  color: #39ff14;
-  font-family: 'Orbitron', 'Courier New', Courier, monospace;
-  border-radius: 5px;
-  box-shadow: 0 2px 12px rgba(0,0,0,0.25);
+  border-radius: 50%;
   display: flex;
   align-items: baseline;
   letter-spacing: 2px;
   font-size: 1.5em;
-  border: 2px solid #222;
   pointer-events: none;
 }
 .odo-label {

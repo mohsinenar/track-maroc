@@ -51,8 +51,7 @@
       <car-modal :is-open="isModalOpen" :car="car" @update:is-open="isModalOpen = $event"/>
     </ion-content>
     <div v-if="car" class="digital-odometer">
-      <span class="odo-value">{{ car.speed ?? '---' }}</span>
-      <span class="odo-unit">km/h</span>
+      <Speedometer :speed="car.speed || 0" :max="120" />
     </div>
   </ion-page>
 </template>
@@ -63,6 +62,7 @@ import {useRoute}from 'vue-router';
 import {IonBackButton, IonButtons, IonContent, IonHeader, IonPage, IonTitle, IonToolbar}from '@ionic/vue';
 import {useCarStore}from '@/stores/carStore';
 import CarModal from '@/components/CarModal.vue';
+import Speedometer from '@/components/Speedometer.vue';
 import "leaflet/dist/leaflet.css";
 
 // Import Vue Leaflet components
@@ -227,12 +227,10 @@ const getRotationStyle = (car) => {
   background: #181818f1;
   color: #39ff14;
   font-family: 'Orbitron', 'Courier New', Courier, monospace;
-  padding: 12px;
   border-radius: 5px;
   box-shadow: 0 2px 12px rgba(0,0,0,0.25);
   display: flex;
   align-items: baseline;
-  gap: 10px;
   letter-spacing: 2px;
   font-size: 1.5em;
   border: 2px solid #222;

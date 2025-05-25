@@ -20,6 +20,10 @@
           <ion-icon :icon="timeOutline"/>
           <ion-label>Historique</ion-label>
         </ion-tab-button>
+        <ion-tab-button tab="rapports" href="/rapports">
+          <ion-icon :icon="timeOutline"/>
+          <ion-label>Rapports</ion-label>
+        </ion-tab-button>
       </ion-tab-bar>
     </ion-tabs>
     <ion-router-outlet v-else id="main-content"></ion-router-outlet>

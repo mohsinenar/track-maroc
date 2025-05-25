@@ -172,9 +172,6 @@
           <ion-segment-button value="details">
             <ion-label>Détails</ion-label>
           </ion-segment-button>
-          <ion-segment-button value="map">
-            <ion-label>Carte</ion-label>
-          </ion-segment-button>
         </ion-segment>
 
         <div v-if="activeTab === 'summary'">
@@ -529,7 +526,7 @@ function onDeviceChange(event: any) {
 .time-period-options {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 1px;
 }
 
 .date-range-card {

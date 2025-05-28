@@ -18,7 +18,6 @@
 
 <script setup lang="ts">
 import {IonButton, IonButtons, IonContent, IonHeader, IonModal, IonTitle, IonToolbar} from '@ionic/vue';
-import {LMap, LTileLayer} from '@vue-leaflet/vue-leaflet';
 import "leaflet/dist/leaflet.css";
 import StoppedStatus from './status/StoppedStatusMarker.vue';
 import MovingStatus from './status/MovingStatusMarker.vue';

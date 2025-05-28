@@ -172,8 +172,19 @@
           <ion-segment-button value="details">
             <ion-label>Détails</ion-label>
           </ion-segment-button>
+          <ion-segment-button value="map">
+            <ion-label>Map</ion-label>
+          </ion-segment-button>
         </ion-segment>
+        <div v-if="activeTab === 'map'">
+          
+          <HistoryPlayer
+              :points="historyData.items"
+              :zoom="16"
+              :speed="1"
+          />
 
+        </div>
         <div v-if="activeTab === 'summary'">
           <ion-card class="summary-card">
             <ion-card-content>
@@ -251,6 +262,7 @@
 
 <script setup lang="ts">
 import {computed, onMounted, ref} from 'vue';
+import HistoryPlayer from '@/components/HistoryPlayer.vue';
 import {
   IonButton,
   IonButtons,

@@ -1,6 +1,5 @@
 <template>
   <div class="history-player-map-container">
-    {{ points }}
     <l-map
       ref="mapRef"
       :zoom="zoom"
@@ -14,12 +13,18 @@
         name="Imagerie satellite Google"
         key="Google Satellite Imagery"
       />
+      <template v-for="event in events" :key="event.show || event.lat + event.lng">
+        <HistoryStatusMarker
+          :event="event"
+        />
+
+      </template>
     </l-map>
     <div class="player-controls">
       <button @click="play" :disabled="playing">▶️</button>
       <button @click="pause" :disabled="!playing">⏸️</button>
       <button @click="reset">⏮️</button>
-      <span class="player-progress">{{ currentIndex + 1 }}/{{ points.length }}</span>
+      <span class="player-progress">{{ currentIndex + 1 }}/{{ events.length }}</span>
       <label style="margin-left: 10px;">
         Speed:
         <select v-model="speed">
@@ -35,14 +40,16 @@
 <script setup lang="ts">
 import { ref, watch, computed, onUnmounted } from 'vue';
 import { LMap, LTileLayer, LMarker, LIcon, LPolyline } from '@vue-leaflet/vue-leaflet';
+
+import HistoryStatusMarker from '@/components/history/HistoryStatusMarker.vue';
+
 const mapCenter = ref([31.7917, -7.0926]); // Morocco center coordinates
 
-// Props: expects an array of points with lat/lng (and optionally timestamp)
+// Props: expects an array of events with lat/lng (and optionally timestamp)
 const props = defineProps({
-  points: {
+  events: {
     type: Array,
     required: true,
-    // Each point: { lat: number|string, lng: number|string, ... }
   }
 });
 
@@ -53,11 +60,8 @@ const playing = ref(false);
 const currentIndex = ref(0);
 const intervalId = ref<number | null>(null);
 
-
-
-
 function play() {
-  console.log('play', props.points);
+  console.log('play', props.events);
 }
 
 function pause() {
@@ -69,7 +73,7 @@ function reset() {
   currentIndex.value = 0;
 }
 
-watch(() => props.points, () => {
+watch(() => props.events, () => {
   reset();
 }, { deep: true });
 

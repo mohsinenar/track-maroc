@@ -179,7 +179,7 @@
         <div v-if="activeTab === 'map'">
           
           <HistoryPlayer
-              :points="historyData.items"
+              :events="historyData.items"
               :zoom="16"
               :speed="1"
           />

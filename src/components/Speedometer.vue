@@ -1,7 +1,7 @@
 <template>
   <div class="speedometer-container">
-    <canvas ref="gaugeCanvas" width="150" height="150"></canvas>
-    <span id="preview-textfield"></span>
+    <canvas ref="gaugeCanvas" width="140" height="140"></canvas>
+    <span id="preview-textfield"></span> 
   </div>
 </template>
 
@@ -11,14 +11,14 @@ import { Gauge } from 'gaugeJS';
 
 const props = defineProps({
   speed: { type: Number, default: 0 },
-  max: { type: Number, default: 120 }
+  max: { type: Number, default: 220 }
 });
 
 const gaugeCanvas = ref<HTMLCanvasElement | null>(null);
 let gauge: any = null;
 
 const opts = {
-  angle: -0.36, // -36/100
+  angle: -0.30, // -36/100
   lineWidth: 0.12, // 12/100
   radiusScale: 1, // 100/100
   pointer: {
@@ -38,16 +38,14 @@ const opts = {
   },
   staticLabels: {
     font: "10px sans-serif",
-    labels: [0, 20, 40, 60, 80, 100, 120],
+    labels: [0, 20,  60, 80, 100, 120, 140, 160,  200, 220],
     color: "#000",
     fractionDigits: 0
   },
   fontSize: 28,
   animationSpeed: 61,
   staticZones: [
-    { strokeStyle: "#30ff30", min: 0, max: 70 },   // green
-    { strokeStyle: "#ffff30", min: 70, max: 100 }, // yellow
-    { strokeStyle: "#ff3030", min: 100, max: 120 } // red
+    { strokeStyle: "#FEE6B8", min: 0, max: 220 },   // green
   ]
 };
 
@@ -101,7 +99,13 @@ watch(
     transform: translateX(-50%);
     font-family: 'Orbitron', 'Courier New', Courier, monospace;
     font-size: 15px; 
-    font-weight: bolder;
+    font-weight: 900;
     color: green
+}
+#preview-textfield::after {
+    content: 'km/h';
+    font-size: 10px;
+    font-weight: normal;
+    color: black;
 }
 </style>

@@ -59,7 +59,7 @@
       <car-modal :is-open="isModalOpen" :car="car" @update:is-open="isModalOpen = $event"/>
     </ion-content>
     <div v-if="car" class="digital-odometer">
-      <Speedometer :speed="car.speed || 0" :max="120" />
+      <Speedometer :speed="car.speed || 0" :max="220" />
     </div>
   </ion-page>
 </template>

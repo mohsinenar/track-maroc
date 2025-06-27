@@ -4,7 +4,7 @@
       ref="mapRef"
       :zoom="zoom"
       :center="mapCenter"
-      style="height: 350px; width: 100%;"
+      style="height: 100%; width: 100%;"
       :use-global-leaflet="false"
     >
       <l-tile-layer
@@ -172,15 +172,31 @@ watch(() => props.events, () => {
 
 <style scoped>
 .history-player-map-container {
-  width: 100%;
-  max-width: 600px;
-  margin: 0 auto;
+  width: 100vw;
+  height: 100vh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  position: fixed;
+  top: 0;
+  left: 0;
+  background: #fff;
+  z-index: 1000;
 }
 .player-controls {
+  position: absolute;
+  bottom: 32px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(255,255,255,0.9);
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  padding: 8px 16px;
+  z-index: 1100;
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-top: 10px;
   gap: 8px;
 }
 .player-progress {
@@ -188,11 +204,19 @@ watch(() => props.events, () => {
   font-size: 14px;
 }
 .progress-bar-container {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90vw;
+  max-width: 600px;
+  z-index: 1100;
+  background: rgba(255,255,255,0.85);
+  border-radius: 8px;
+  padding: 2px 8px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  width: 100%;
-  margin-top: 8px;
 }
 .progress-count {
   font-size: 14px;

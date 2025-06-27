@@ -164,14 +164,28 @@
         <p>Chargement de l'historique...</p>
       </div>
 
-      <div v-if="historyData && !loading" class="results-container">
+      <!-- Fullscreen modal for HistoryPlayer -->
+      <ion-modal :is-open="showPlayerModal" @didDismiss="showPlayerModal = false">
+        <ion-header>
+          <ion-toolbar>
+            <ion-title>Lecture de l'historique</ion-title>
+            <ion-buttons slot="end">
+              <ion-button @click="showPlayerModal = false">Fermer</ion-button>
+            </ion-buttons>
+          </ion-toolbar>
+        </ion-header>
+        <ion-content>
           <HistoryPlayer
-              :events="historyData.items"
-              :zoom="16"
-              :speed="1"
+            v-if="historyData && historyData.items && historyData.items.length"
+            :events="historyData.items"
+            :zoom="16"
+            :speed="1"
           />
-        <HistoryEventModal :isOpen="showEventModal" :event="selectedEvent" @close="showEventModal = false" />
-      </div>
+        </ion-content>
+      </ion-modal>
+
+      <!-- Keep the event modal outside so it can still be used -->
+      <HistoryEventModal :isOpen="showEventModal" :event="selectedEvent" @close="showEventModal = false" />
     </ion-content>
   </ion-page>
 </template>
@@ -274,6 +288,7 @@ const showFromTimePicker = ref(false);
 const showToTimePicker = ref(false);
 const showEventModal = ref(false);
 const selectedEvent = ref(null);
+const showPlayerModal = ref(false);
 
 const isFormValid = computed(() => {
   return selectedDeviceId.value && fromDate.value && fromTime.value && toDate.value && toTime.value;
@@ -341,6 +356,9 @@ const fetchHistory = async () => {
     const car = cars.value.find((c: any) => c.id === selectedDeviceId.value);
     const data = await fetchHistoryUtil(car, fromDate.value);
     historyData.value = data;
+    if (data && data.items && data.items.length) {
+      showPlayerModal.value = true;
+    }
   } catch (err: any) {
     error.value = err.message || 'Failed to load history data';
   } finally {

@@ -165,95 +165,11 @@
       </div>
 
       <div v-if="historyData && !loading" class="results-container">
-        <ion-segment v-model="activeTab">
-          <ion-segment-button value="summary">
-            <ion-label>Résumé</ion-label>
-          </ion-segment-button>
-          <ion-segment-button value="details">
-            <ion-label>Détails</ion-label>
-          </ion-segment-button>
-          <ion-segment-button value="map">
-            <ion-label>Map</ion-label>
-          </ion-segment-button>
-        </ion-segment>
-        <div v-if="activeTab === 'map'">
-          
           <HistoryPlayer
               :events="historyData.items"
               :zoom="16"
               :speed="1"
           />
-
-        </div>
-        <div v-if="activeTab === 'summary'">
-          <ion-card class="summary-card">
-            <ion-card-content>
-              <div class="summary-row">
-                <div class="summary-tile">
-                  <ion-icon :icon="waterOutline" color="danger"></ion-icon>
-                  <div class="summary-value">{{ computeFuel(historyData) || '0' }} <span>L</span></div>
-                  <div class="summary-label">Consommation Carburant</div>
-                </div>
-
-                <div class="summary-tile">
-                  <ion-icon :icon="navigateOutline" color="tertiary"></ion-icon>
-                  <div class="summary-value">{{ historyData.distance_sum || '0' }} <span>km</span></div>
-                  <div class="summary-label">Distance</div>
-                </div>
-              </div>
-
-              <div class="summary-row">
-                <div class="summary-tile">
-                  <ion-icon :icon="timeOutline" color="success"></ion-icon>
-                  <div class="summary-value">{{ historyData.move_duration || '0:00' }}</div>
-                  <div class="summary-label">En mouvement</div>
-                </div>
-
-                <div class="summary-tile">
-                  <ion-icon :icon="pauseOutline" color="warning"></ion-icon>
-                  <div class="summary-value">{{ historyData.stop_duration || '0:00' }}</div>
-                  <div class="summary-label">À l'arrêt</div>
-                </div>
-              </div>
-
-              <div class="summary-row">
-                <div class="summary-tile">
-                  <ion-icon :icon="speedometerOutline" color="primary"></ion-icon>
-                  <div class="summary-value">{{ historyData.top_speed || '0' }} <span>km/h</span></div>
-                  <div class="summary-label">Vitesse max</div>
-                </div>
-                <div class="summary-tile">
-                  <ion-icon :icon="buildOutline" color="dark"></ion-icon>
-                  <div class="summary-value">{{ historyData.engine_hours || '0:00' }}</div>
-                  <div class="summary-label">Heures moteur</div>
-                </div>
-              </div>
-            </ion-card-content>
-          </ion-card>
-        </div>
-
-        <div v-else-if="activeTab === 'details'">
-          <ion-list class="history-list" v-if="historyData.items && historyData.items.length > 0">
-            <ion-item-group>
-              <ion-item-divider sticky>
-                <ion-label>Évènements ({{ historyData.items.length }})</ion-label>
-              </ion-item-divider>
-              <HistoryItem
-                  v-for="(item, index) in historyData.items"
-                  :key="index"
-                  :item="item"
-                  @click="openEventModal(item)"
-              />
-            </ion-item-group>
-          </ion-list>
-
-          <ion-card v-else class="no-data-card">
-            <ion-card-content class="ion-text-center">
-              <ion-icon :icon="alertCircleOutline" color="medium" size="large"></ion-icon>
-              <p>Aucune donnée d'historique trouvée pour la période sélectionnée.</p>
-            </ion-card-content>
-          </ion-card>
-        </div>
         <HistoryEventModal :isOpen="showEventModal" :event="selectedEvent" @close="showEventModal = false" />
       </div>
     </ion-content>
@@ -319,7 +235,6 @@ import {format} from 'date-fns';
 import HistoryItem from '@/components/history/HistoryItem.vue';
 import HistoryEventModal from '@/components/history/HistoryEventModal.vue';
 import { computeFuel, fetchHistoryUtil } from '@/utils/historyUtils';
-import { CarGroup } from '@/stores/carStore';
 import type { Ref } from 'vue';
 
 const carStore = useCarStore();
@@ -327,7 +242,7 @@ const cars = computed(() => {
   if (!carStore.groups || !Array.isArray(carStore.groups)) {
     return [];
   }
-  return (carStore.groups as CarGroup[]).flatMap(group => {
+  return carStore.groups.flatMap(group => {
     if (!group.items || !Array.isArray(group.items)) {
       return [];
     }

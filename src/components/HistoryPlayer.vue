@@ -25,6 +25,7 @@
       </l-marker>
       <!-- Animated moving marker (red circle) -->
       <l-circle-marker
+        ref="currentMarker"
         v-if="currentLatLng"
         :lat-lng="currentLatLng"
         :radius="12"
@@ -48,10 +49,6 @@
         <IonSegmentButton :value="2">2x</IonSegmentButton>
         <IonSegmentButton :value="4">4x</IonSegmentButton>
       </IonSegment>
-    </div>
-    <div class="progress-bar-container">
-      <IonProgressBar :value="progressValue" color="success" class="custom-progress" />
-      <span class="progress-count">{{ currentIndex + 1 }}/{{ polyline.length }}</span>
     </div>
   </div>
 </template>
@@ -100,11 +97,11 @@ const polyline = computed(() => {
 const startPoint = computed(() => polyline.value.length ? polyline.value[0] : null);
 const endPoint = computed(() => polyline.value.length ? polyline.value[polyline.value.length - 1] : null);
 const currentLatLng = computed(() => polyline.value[currentIndex.value] || null);
-const progressValue = computed(() =>
-  polyline.value.length > 1 ? currentIndex.value / (polyline.value.length - 1) : 0
-);
+const currentMarker = ref<any>(null);
+
 
 function play() {
+  console.log('currentMarker:', currentMarker.value);
   if (playing.value) return;
   playing.value = true;
   intervalId.value = setInterval(() => {
@@ -186,10 +183,10 @@ watch(() => props.events, () => {
 }
 .player-controls {
   position: absolute;
-  bottom: 32px;
+  bottom: 0;
   left: 50%;
   transform: translateX(-50%);
-  background: rgba(255,255,255,0.9);
+  background: rgba(6, 0, 0, 0.9);
   border-radius: 12px;
   box-shadow: 0 2px 8px rgba(0,0,0,0.08);
   padding: 8px 16px;

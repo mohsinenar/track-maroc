@@ -1,38 +1,13 @@
 <template>
   <div class="history-player-map-container">
-    <l-map
-      ref="mapRef"
-      :zoom="zoom"
-      :center="mapCenter"
-      style="height: 100%; width: 100%;"
-      :use-global-leaflet="false"
-    >
-      <l-tile-layer
-        url="https://mt0.google.com/vt/lyrs=y&hl=en&x={x}&y={y}&z={z}&s=Ga"
-        layer-type="base"
-        name="Imagerie satellite Google"
-        key="Google Satellite Imagery"
-      />
+    <l-map ref="mapRef" :zoom="zoom" :center="mapCenter" style="height: 100%; width: 100%;" :use-global-leaflet="false">
+      <l-tile-layer url="https://mt0.google.com/vt/lyrs=y&hl=en&x={x}&y={y}&z={z}&s=Ga" layer-type="base"
+        name="Imagerie satellite Google" key="Google Satellite Imagery" />
       <!-- Polyline for the full path -->
-      <l-polyline v-if="polyline.length > 1" :lat-lngs="polyline" color="#2dd36f" :weight="4" />
-      <!-- Start marker -->
-      <l-marker v-if="startPoint" :lat-lng="startPoint">
-        <l-icon icon-url="assets/start.png" :icon-anchor="[13.5, 44]" />
-      </l-marker>
-      <!-- Stop marker -->
-      <l-marker v-if="endPoint" :lat-lng="endPoint">
-        <l-icon icon-url="assets/stop.png" :icon-anchor="[13.5, 44]" />
-      </l-marker>
-      <!-- Animated moving marker (red circle) -->
-      <l-circle-marker
-        ref="currentMarker"
-        v-if="currentLatLng"
-        :lat-lng="currentLatLng"
-        :radius="12"
-        color="red"
-        fill-color="red"
-        :fill-opacity="0.7"
-      />
+      <l-polyline v-if="polyline.length > 1" :lat-lngs="polyline" color="#2dd36f" :weight="1" />
+     
+      <l-circle-marker ref="currentMarker" v-if="animatedLatLng" :lat-lng="animatedLatLng" :radius="5" color="blue"
+        fill-color="red" :fill-opacity="0.7" />
     </l-map>
     <div class="player-controls">
       <IonButton @click="play" :disabled="playing" size="small" fill="clear" title="Play">
@@ -44,11 +19,6 @@
       <IonButton @click="reset" size="small" fill="clear" title="Reset">
         <IonIcon :icon="refreshOutline" />
       </IonButton>
-      <IonSegment v-model="speed" class="speed-segment" mode="ios">
-        <IonSegmentButton :value="1">1x</IonSegmentButton>
-        <IonSegmentButton :value="2">2x</IonSegmentButton>
-        <IonSegmentButton :value="4">4x</IonSegmentButton>
-      </IonSegment>
     </div>
   </div>
 </template>
@@ -68,7 +38,7 @@ const props = defineProps({
 });
 const zoom = ref(16);
 const mapRef = ref<any>(null);
-const speed = ref(1); // 1x, 2x, 4x
+const speed = ref(2); // 1x, 2x, 4x
 const playing = ref(false);
 const currentIndex = ref(0);
 const intervalId = ref<number | null>(null);
@@ -98,38 +68,72 @@ const startPoint = computed(() => polyline.value.length ? polyline.value[0] : nu
 const endPoint = computed(() => polyline.value.length ? polyline.value[polyline.value.length - 1] : null);
 const currentLatLng = computed(() => polyline.value[currentIndex.value] || null);
 const currentMarker = ref<any>(null);
+const animatedLatLng = ref<[number, number] | null>(null);
+let animationFrameId: number | null = null;
 
+function lerp(a: number, b: number, t: number) {
+  return a + (b - a) * t;
+}
+
+function animateToNextPoint() {
+  if (currentIndex.value >= polyline.value.length - 1) {
+    pause();
+    return;
+  }
+  const start = polyline.value[currentIndex.value];
+  const end = polyline.value[currentIndex.value + 1];
+  const duration = 1000 / speed.value; // ms
+  const startTime = performance.now();
+
+  function step(now: number) {
+    const elapsed = now - startTime;
+    const t = Math.min(elapsed / duration, 1);
+    animatedLatLng.value = [
+      lerp(start[0], end[0], t),
+      lerp(start[1], end[1], t)
+    ];
+    if (t < 1) {
+      animationFrameId = requestAnimationFrame(step);
+    } else {
+      currentIndex.value++;
+      if (currentIndex.value < polyline.value.length - 1 && playing.value) {
+        animateToNextPoint();
+      } else {
+        animatedLatLng.value = polyline.value[currentIndex.value];
+        pause();
+      }
+    }
+  }
+  animationFrameId = requestAnimationFrame(step);
+}
 
 function play() {
-  console.log('currentMarker:', currentMarker.value);
   if (playing.value) return;
   playing.value = true;
-  intervalId.value = setInterval(() => {
-    if (currentIndex.value < polyline.value.length - 1) {
-      currentIndex.value++;
-    } else {
-      pause();
-    }
-  }, 1000 / speed.value);
+  if (currentIndex.value >= polyline.value.length - 1) {
+    currentIndex.value = 0;
+  }
+  animateToNextPoint();
 }
 
 function pause() {
   playing.value = false;
-  if (intervalId.value) {
-    clearInterval(intervalId.value);
-    intervalId.value = null;
+  if (animationFrameId) {
+    cancelAnimationFrame(animationFrameId);
+    animationFrameId = null;
   }
 }
 
 function reset() {
   pause();
   currentIndex.value = 0;
+  animatedLatLng.value = polyline.value[0] || null;
 }
 
 function fitAllEventsBounds() {
   if (mapRef.value && mapRef.value.leafletObject && polyline.value.length) {
     if (polyline.value.length === 1) {
-      mapRef.value.leafletObject.setView(polyline.value[0], zoom.value, { animate: true, duration: 1 });
+      mapRef.value.leafletObject.setView(polyline.value[0], zoom.value, { animate: true, duration: 3 });
     } else {
       mapRef.value.leafletObject.flyToBounds(polyline.value, { duration: 1 });
     }
@@ -137,6 +141,7 @@ function fitAllEventsBounds() {
 }
 
 onMounted(() => {
+  animatedLatLng.value = polyline.value[0] || null;
   setTimeout(fitAllEventsBounds, 300);
 });
 
@@ -149,7 +154,7 @@ watch([playing, currentIndex], ([isPlaying]) => {
   const latlng = currentLatLng.value;
   if (latlng && mapRef.value && mapRef.value.leafletObject) {
     previousZoom = mapRef.value.leafletObject.getZoom();
-    mapRef.value.leafletObject.flyTo(latlng, playZoom, { duration: 0.7 });
+    mapRef.value.leafletObject.flyTo(latlng, playZoom, { duration: 2 });
   }
 });
 
@@ -181,6 +186,7 @@ watch(() => props.events, () => {
   background: #fff;
   z-index: 1000;
 }
+
 .player-controls {
   position: absolute;
   bottom: 0;
@@ -188,7 +194,7 @@ watch(() => props.events, () => {
   transform: translateX(-50%);
   background: rgba(6, 0, 0, 0.9);
   border-radius: 12px;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
   padding: 8px 16px;
   z-index: 1100;
   display: flex;
@@ -196,10 +202,12 @@ watch(() => props.events, () => {
   justify-content: center;
   gap: 8px;
 }
+
 .player-progress {
   margin: 0 10px;
   font-size: 14px;
 }
+
 .progress-bar-container {
   position: absolute;
   bottom: 12px;
@@ -208,34 +216,39 @@ watch(() => props.events, () => {
   width: 90vw;
   max-width: 600px;
   z-index: 1100;
-  background: rgba(255,255,255,0.85);
+  background: rgba(255, 255, 255, 0.85);
   border-radius: 8px;
   padding: 2px 8px;
   display: flex;
   align-items: center;
   justify-content: space-between;
 }
+
 .progress-count {
   font-size: 14px;
   color: #333;
 }
+
 .speed-control {
   display: flex;
   align-items: center;
 }
+
 .speed-label {
   font-size: 14px;
   color: #333;
   margin-right: 8px;
 }
+
 .speed-segment {
   --ion-color-selected: #3880ff;
-  --ion-color-selected-rgb: 56,128,255;
+  --ion-color-selected-rgb: 56, 128, 255;
   --ion-color-selected-contrast: #fff;
   --ion-color-default: #f4f5f8;
-  --ion-color-default-rgb: 244,245,248;
+  --ion-color-default-rgb: 244, 245, 248;
   --ion-color-default-contrast: #000;
 }
+
 .custom-progress {
   height: 8px;
   border-radius: 4px;

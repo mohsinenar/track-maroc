@@ -26,17 +26,12 @@
 
           <!-- Single car marker with rotation -->
           <l-marker
-              :lat-lng="carPosition"
-              @click="openCarModal(car)">
+              :lat-lng="carPosition">
             <l-icon
-                :icon-anchor="[13.5, 44]"
                 :icon-url="getCarIconUrl(car)"
                 :style="getRotationStyle(car)"
             />
             <l-tooltip :options="{permanent:false,direction:'top'}">
-              
-              {{ car.name }}
-              <br>
               {{ car.time }} 
             </l-tooltip>
           </l-marker>
@@ -202,8 +197,8 @@ const getRotationStyle = (car) => {
 
 /* Style marker tooltip */
 :deep(.leaflet-tooltip) {
-  background-color: rgba(0, 0, 0, 0.7);
-  color: white;
+  background-color: #fff !important;
+  color: #e53935 !important;
   border: none;
   border-radius: 4px;
   padding: 6px 10px;
@@ -212,7 +207,7 @@ const getRotationStyle = (car) => {
 }
 
 :deep(.leaflet-tooltip-top:before) {
-  border-top-color: rgba(0, 0, 0, 0.7);
+  border-top-color: #fff !important;
 }
 
 .car-speed-card-overlay {

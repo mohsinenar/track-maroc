@@ -10,78 +10,70 @@
     </ion-header>
     <ion-content :fullscreen="true">
       <div class="map-container">
-        <l-map
-          v-if="car"
-            ref="map"
-            v-model:zoom="zoom"
-            :center="center"
-            :use-global-leaflet="false"
-            @ready="onMapReady">
-          <l-tile-layer
-              url="https://mt0.google.com/vt/lyrs=y&hl=en&x={x}&y={y}&z={z}&s=Ga"
-              layer-type="base"
-              name="Imagerie satellite Google"
-              key="Google Satellite Imagery">
+        <l-map v-if="car" ref="map" v-model:zoom="zoom" :center="center" :use-global-leaflet="false"
+          @ready="onMapReady">
+          <l-tile-layer url="https://mt0.google.com/vt/lyrs=y&hl=en&x={x}&y={y}&z={z}&s=Ga" layer-type="base"
+            name="Imagerie satellite Google" key="Google Satellite Imagery">
           </l-tile-layer>
 
           <!-- Single car marker with rotation -->
-          <l-marker
-              :lat-lng="carPosition">
-            <l-icon
-                :icon-url="getCarIconUrl(car)"
-                :style="getRotationStyle(car)"
-            />
-            <l-tooltip :options="{permanent:false,direction:'top'}">
-              {{ car.time }} 
+          <l-marker :lat-lng="carPosition">
+            <l-icon :icon-url="getCarIconUrl(car)" :style="getRotationStyle(car)" />
+            <l-tooltip :options="{ permanent: false, direction: 'top' }">
+              {{ car.time }}
             </l-tooltip>
           </l-marker>
-          <l-polyline
-              v-if="car && carTrail.length > 0"
-              :lat-lngs="carTrail"
-              :color="getCarTrailColor(car)"
-              :weight="3"
-              :opacity="0.7">
+          <l-polyline v-if="car && carTrail.length > 0" :lat-lngs="carTrail" :color="getCarTrailColor(car)" :weight="3"
+            :opacity="0.7">
           </l-polyline>
-          <ion-fab  horizontal="end" vertical="top" slot="fixed">
-        <ion-fab-button @click="openCarModal(car)">
-          <ion-icon :icon="informationCircle"></ion-icon>
-        </ion-fab-button>
-      </ion-fab>
+          <ion-fab slot="fixed" vertical="top" horizontal="end">
+            <ion-fab-button size="small">
+              <ion-icon :icon="chevronDownCircleSharp"></ion-icon>
+            </ion-fab-button>
+            <ion-fab-list side="bottom">
+              <ion-fab-button @click="openCarModal(car)" size="small">
+                <ion-icon size="small" :icon="informationCircle"></ion-icon>
+              </ion-fab-button>
+              <ion-fab-button  @click="shareToMaps" size="small">
+                <ion-icon size="small" :icon="navigateOutline"></ion-icon>
+              </ion-fab-button>
+            </ion-fab-list>
+          </ion-fab>
         </l-map>
       </div>
 
       <!-- Car Modal Component -->
-      <car-modal :is-open="isModalOpen" :car="car" @update:is-open="isModalOpen = $event"/>
+      <car-modal :is-open="isModalOpen" :car="car" @update:is-open="isModalOpen = $event" />
     </ion-content>
     <div v-if="car" class="digital-odometer">
-      <Speedometer :speed="car.speed || 0" :max="220" />
+      <Speedometer style="transform: scale(0.8);" :speed="car.speed || 0" :max="220" />
     </div>
   </ion-page>
 </template>
 
 <script setup lang="ts">
-import {computed, onMounted, ref, watch} from 'vue';
-import {useRoute}from 'vue-router';
-import {IonBackButton, IonButtons, IonContent, IonFab, IonFabButton, IonHeader, IonPage, IonTitle, IonToolbar}from '@ionic/vue';
-import {useCarStore}from '@/stores/carStore';
+import { computed, onMounted, ref, watch } from 'vue';
+import { useRoute } from 'vue-router';
+import { IonBackButton, IonButtons, IonContent, IonFab,IonIcon ,IonFabList ,IonFabButton, IonHeader, IonPage, IonTitle, IonToolbar } from '@ionic/vue';
+import { useCarStore } from '@/stores/carStore';
 import CarModal from '@/components/CarModal.vue';
 import Speedometer from '@/components/Speedometer.vue';
 import "leaflet/dist/leaflet.css";
 
 // Import Vue Leaflet components
-import {LIcon, LMap, LMarker, LPolyline, LTileLayer, LTooltip} from '@vue-leaflet/vue-leaflet';
-import { informationCircle } from 'ionicons/icons';
+import { LIcon, LMap, LMarker, LPolyline, LTileLayer, LTooltip } from '@vue-leaflet/vue-leaflet';
+import { chevronDownCircle, chevronDownCircleOutline, chevronDownCircleSharp, chevronForwardCircle, informationCircle, navigateOutline } from 'ionicons/icons';
 const center = ref([31.7917, -7.0926]); // Morocco center coordinates
 const route = useRoute();
 const carId = computed(() => route.params.carId ? parseInt(route.params.carId as string) : null);
 
 const map = ref(null);
-const zoom = ref(25); 
+const zoom = ref(25);
 const isModalOpen = ref(false);
 
 // Import car store
 const carStore = useCarStore();
-const {groups, loading, error, fetchCars} = carStore;
+const { groups, loading, error, fetchCars } = carStore;
 
 // Find the specific car by ID
 const car = computed(() => {
@@ -134,7 +126,7 @@ watch(car, (newCar) => {
     const newPosition = [parseFloat(newCar.lat), parseFloat(newCar.lng)];
     map.value.leafletObject.setView(newPosition, zoom.value);
   }
-}, {deep: true});
+}, { deep: true });
 
 // Map ready callback
 const onMapReady = () => {
@@ -146,6 +138,17 @@ const onMapReady = () => {
 // Open car modal
 const openCarModal = (selectedCar) => {
   isModalOpen.value = true;
+};
+
+// Share current car location to Google Maps or Waze
+const shareToMaps = () => {
+  if (!carPosition.value) return;
+  const [lat, lng] = carPosition.value;
+  // Prefer Google Maps, fallback to Waze
+  const googleMapsUrl = `https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}`;
+  const wazeUrl = `https://waze.com/ul?ll=${lat},${lng}&navigate=yes`;
+  // Try to open Google Maps, fallback to Waze
+  window.open(googleMapsUrl, '_blank') || window.open(wazeUrl, '_blank');
 };
 
 // Get color for car trail based on car status
@@ -218,7 +221,7 @@ const getRotationStyle = (car) => {
   z-index: 1000;
   min-width: 220px;
   max-width: 90vw;
-  box-shadow: 0 2px 12px rgba(0,0,0,0.15);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.15);
   pointer-events: none;
 }
 
@@ -235,21 +238,23 @@ const getRotationStyle = (car) => {
   font-size: 1.5em;
   pointer-events: none;
 }
+
 .odo-label {
   font-size: 1em;
   color: #aaa;
   margin-right: 10px;
   letter-spacing: 1px;
 }
+
 .odo-value {
   font-size: 1.2em;
   font-weight: bold;
   letter-spacing: 4px;
 }
+
 .odo-unit {
   font-size: 0.6em;
   color: #aaa;
   margin-left: 8px;
 }
-
 </style>

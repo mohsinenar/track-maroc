@@ -100,12 +100,12 @@ watch(
     font-family: 'Orbitron', 'Courier New', Courier, monospace;
     font-size: 15px; 
     font-weight: 900;
-    color: green
+    color: rgb(250, 4, 4);
 }
 #preview-textfield::after {
-    content: 'km/h';
-    font-size: 10px;
-    font-weight: normal;
-    color: black;
+    content: 'kph';
+    font-size: 15px;
+    font-weight: bold;
+    color: rgb(250, 4, 4);
 }
 </style>

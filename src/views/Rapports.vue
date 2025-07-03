@@ -172,6 +172,10 @@
           <ion-segment-button value="details">
             <ion-label>Détails</ion-label>
           </ion-segment-button>
+
+          <ion-segment-button value="map">
+            <ion-label>Map</ion-label>
+          </ion-segment-button>
         </ion-segment>
 
         <div v-if="activeTab === 'summary'">
@@ -243,6 +247,11 @@
             </ion-card-content>
           </ion-card>
         </div>
+        <div v-else-if="activeTab === 'map'" style="height: 60vh; width: 100%;" class="history-map">
+          <FullHistoryMap
+              :events="historyData.items"
+          />
+        </div>
         <HistoryEventModal :isOpen="showEventModal" :event="selectedEvent" @close="showEventModal = false" />
       </div>
     </ion-content>
@@ -309,6 +318,7 @@ import HistoryEventModal from '@/components/history/HistoryEventModal.vue';
 import { computeFuel, fetchHistoryUtil } from '@/utils/historyUtils';
 import { CarGroup } from '@/stores/carStore';
 import type { Ref } from 'vue';
+import FullHistoryMap from '@/components/FullHistoryMap.vue';
 
 const carStore = useCarStore();
 const cars = computed(() => {

@@ -252,7 +252,7 @@
               :events="historyData.items"
           />
         </div>
-        <HistoryEventModal :isOpen="showEventModal" :event="selectedEvent" @close="showEventModal = false" />
+        <HistoryEventModal :isOpen="showEventModal" :event="selectedEvent" @close="showEventModal = false"/>
       </div>
     </ion-content>
   </ion-page>
@@ -309,15 +309,11 @@ import {
   todayOutline,
   waterOutline
 } from 'ionicons/icons';
-import {useCarStore} from '@/stores/carStore';
-import {apiClient} from '@/services/apiClient';
-import {authService} from '@/services/authService';
+import {CarGroup, useCarStore} from '@/stores/carStore';
 import {format} from 'date-fns';
 import HistoryItem from '@/components/history/HistoryItem.vue';
 import HistoryEventModal from '@/components/history/HistoryEventModal.vue';
-import { computeFuel, fetchHistoryUtil } from '@/utils/historyUtils';
-import { CarGroup } from '@/stores/carStore';
-import type { Ref } from 'vue';
+import {computeFuel, fetchHistoryUtil} from '@/utils/historyUtils';
 import FullHistoryMap from '@/components/FullHistoryMap.vue';
 
 const carStore = useCarStore();

@@ -18,7 +18,11 @@
 
           <!-- Single car marker with rotation -->
           <l-marker :lat-lng="carPosition">
-            <l-icon :icon-url="getCarIconUrl(car)" :style="getRotationStyle(car)" />
+            <l-icon
+              :icon-anchor="[13.5, 38]"
+              :icon-size="[27, 38]"
+              :icon-url="getCarIconUrl(car)"
+            />
             <l-tooltip :options="{ permanent: false, direction: 'top' }">
               {{ car.time }}
             </l-tooltip>
@@ -151,19 +155,19 @@ const shareToMaps = () => {
   window.open(googleMapsUrl, '_blank') || window.open(wazeUrl, '_blank');
 };
 
-// Get color for car trail based on car status
 const getCarTrailColor = (car) => {
-  if (!car || !car.online) return 'gray';
+  if (!car || !car.online) return 'gray'; // Default color
 
+  // Choose color based on car status
   if (car.online === 'online') {
     return 'green';
   } else if (car.online === 'offline') {
     return 'red';
   } else if (car.online === 'ack') {
-    return 'yellow';
+    return "#1E88E5";
   }
 
-  return 'blue';
+  return '#1E88E5';
 };
 
 
@@ -173,17 +177,6 @@ const getCarIconUrl = (car) => {
   return "assets/" + car.online + ".png";
 };
 
-// Get rotation style based on car course
-const getRotationStyle = (car) => {
-  if (!car || car.course === undefined || car.course === null) {
-    return {};
-  }
-
-  return {
-    transform: `rotate(${car.course}deg)`,
-    transformOrigin: 'center'
-  };
-};
 </script>
 
 <style scoped>

@@ -22,13 +22,14 @@
               :key="car.id"
               :lat-lng="[car.lat, car.lng]">
               <l-tooltip :options="{permanent:false,direction:'top'}">
-              
                 {{ car.name }}
                 <br>
                 {{ car.time }} 
               </l-tooltip>
             <l-icon
-                :icon-url="getCarIconUrl(car)"
+              :icon-anchor="[13.5, 38]"
+              :icon-size="[27, 38]"
+              :icon-url="getCarIconUrl(car)"
             />
           </l-marker>
 
@@ -165,13 +166,15 @@ const getCarTrail = (car) => {
   }
 
   // Convert the tail coordinates from strings to numbers and create lat-lng pairs
-  return car.tail.map(point => {
+  const tail = car.tail.map(point => {
     // Handle both string and number formats for coordinates
     const lat = typeof point.lat === 'string' ? parseFloat(point.lat) : point.lat;
     const lng = typeof point.lng === 'string' ? parseFloat(point.lng) : point.lng;
 
     return [lat, lng];
   });
+  tail.push([parseFloat(car.lat), parseFloat(car.lng)]);
+  return tail;
 };
 
 // Get color for car trail based on car status
@@ -184,10 +187,10 @@ const getCarTrailColor = (car) => {
   } else if (car.online === 'offline') {
     return 'red';
   } else if (car.online === 'ack') {
-    return 'yellow';
+    return "#1E88E5";
   }
 
-  return 'blue';
+  return '#1E88E5';
 };
 
 // Calculate square bounds for car location (creates a square around the car position)

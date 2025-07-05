@@ -25,7 +25,7 @@
     <!-- Offline: offline marker -->
     <template v-else-if="status === 4 && markerPosition">
       <l-marker :lat-lng="markerPosition">
-        <l-icon icon-url="assets/stop.png" :icon-anchor="[13.5, 44]" :icon-size="[27, 38]" />
+        <l-icon icon-url="assets/offline.png" :icon-anchor="[13.5, 44]" :icon-size="[27, 38]" />
       </l-marker>
     </template>
     <!-- Notification: notification marker -->

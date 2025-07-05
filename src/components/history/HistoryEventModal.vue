@@ -10,12 +10,21 @@
     </ion-header>
     <ion-content class="ion-padding">
       <div class="map-container">
-        <l-map :zoom="mapZoom" ref="map" style="height: 100%; width: 100%;" :center="center" :use-global-leaflet="false" @ready="fitBounds">
-          <l-tile-layer
-            url="https://mt0.google.com/vt/lyrs=y&hl=en&x={x}&y={y}&z={z}&s=Ga"
+        <l-map 
+          :key="`map-${isOpen}-${event.show || 'default'}`"
+          :zoom="mapZoom" 
+          ref="map" 
+          style="height: 100%; width: 100%;" 
+          :center="center" 
+          :use-global-leaflet="false"
+          @ready="fitAllPoints"
+        >
+          <l-tile-layer 
+            ref="tileLayer"
+            url="https://mt0.google.com/vt/lyrs=y&hl=en&x={x}&y={y}&z={z}&s=Ga" 
             layer-type="base"
-            name="Imagerie satellite Google"
-            key="Google Satellite Imagery"
+            name="Imagerie satellite Google" 
+            :key="`tiles-${isOpen}-${event.show || 'default'}`" 
           />
           <HistoryStatusMarker v-if="event" :event="event" />
         </l-map>
@@ -27,8 +36,7 @@
 <script setup lang="ts">
 import { IonButton, IonButtons, IonContent, IonHeader, IonModal, IonTitle, IonToolbar } from '@ionic/vue';
 import { LMap, LTileLayer } from '@vue-leaflet/vue-leaflet';
-import "leaflet/dist/leaflet.css";
-import { ref, watch, onMounted } from 'vue';
+import { onMounted, ref, watch } from 'vue';
 import HistoryStatusMarker from './HistoryStatusMarker.vue';
 
 const props = defineProps({
@@ -37,39 +45,27 @@ const props = defineProps({
 });
 const emit = defineEmits(['close']);
 
-const map = ref(null);
+const map = ref<any>(null);
+const tileLayer = ref<any>(null);
 const center = ref([31.7917, -7.0926]); // Morocco center coordinates
-const mapZoom = ref(16);
+const mapZoom = ref(6);
 
-const fitBounds = () => {
-  if (!props.event) return;
-  const status = props.event.status;
-  const items = Array.isArray(props.event.items) ? props.event.items : [];
-  if (status === 1 && items.length) {
-    // Moving: fit to polyline
-    const bounds = items.map(item => [
-      typeof item.lat === 'string' ? parseFloat(item.lat) : item.lat,
-      typeof item.lng === 'string' ? parseFloat(item.lng) : item.lng
-    ]);
-    if (map.value && bounds.length) {
-      map.value.leafletObject.flyToBounds(bounds, { duration: 1 });
-    }
-  } else if (items[0]) {
-    // Other: center on first marker
-    const lat = typeof items[0].lat === 'string' ? parseFloat(items[0].lat) : items[0].lat;
-    const lng = typeof items[0].lng === 'string' ? parseFloat(items[0].lng) : items[0].lng;
-    if (!isNaN(lat) && !isNaN(lng) && map.value) {
-      map.value.leafletObject.panTo([lat, lng], { duration: 1 });
-    }
-  }
-};
+onMounted(() => {
+  setTimeout(() => {
+    fitAllPoints();
+  }, 100);
+});
+
+watch(() => props.event, (newEvent) => {
+    fitAllPoints();
+}, { immediate: false });
 
 const fitAllPoints = () => {
-  if (!props.event) return;
+  if (!props.event || !map.value?.leafletObject) return;
   const items = Array.isArray(props.event.items) ? props.event.items : [];
-  let bounds = [];
+  let bounds: number[][] = [];
   if (items.length) {
-    bounds = items.map(item => [
+    bounds = items.map((item: any) => [
       typeof item.lat === 'string' ? parseFloat(item.lat) : item.lat,
       typeof item.lng === 'string' ? parseFloat(item.lng) : item.lng
     ]);
@@ -79,26 +75,45 @@ const fitAllPoints = () => {
       typeof props.event.lng === 'string' ? parseFloat(props.event.lng) : props.event.lng
     ]];
   }
-  if (map.value && bounds.length) {
-    if (bounds.length === 1) {
-      map.value.leafletObject.setView(bounds[0], mapZoom.value, { animate: true, duration: 1 });
-    } else {
-      map.value.leafletObject.flyToBounds(bounds, { duration: 1 });
-    }
+  
+  // ensure all bounds are valid numbers
+  bounds = bounds.filter(point => Array.isArray(point) && point.length === 2 && 
+    !isNaN(point[0]) && !isNaN(point[1]));
+    
+  if (bounds.length === 0) {
+    console.warn("No valid points to fit bounds for event:", props.event);
+    return;
+  }
+  
+  if (bounds.length === 1) {
+    // Single point - set view to that point with a reasonable zoom
+    map.value.leafletObject.setView(bounds[0], 16);
+  } else {
+    // Multiple points - fit bounds
+    map.value.leafletObject.flyToBounds(bounds, { 
+      padding: [20, 20],
+      maxZoom: 16 
+    });
   }
 };
 
-watch(() => props.event, () => {
-  setTimeout(fitBounds, 300);
-});
 
-onMounted(() => {
-  setTimeout(fitAllPoints, 300);
-});
 </script>
 
 <style scoped>
 .map-container {
   height: 100%;
+  min-height: 400px;
+  width: 100%;
+  position: relative;
+}
+
+/* Ensure proper tile rendering */
+:deep(.leaflet-container) {
+  background: #f8f9fa;
+}
+
+:deep(.leaflet-tile) {
+  pointer-events: auto;
 }
 </style>

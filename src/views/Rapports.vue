@@ -9,7 +9,9 @@
       </ion-toolbar>
     </ion-header>
 
-    <ion-content :fullscreen="true" class="ion-padding">
+    <ion-content :fullscreen="true" class="ion-padding" ref="content">
+        <HistoryEventModal :isOpen="showEventModal" :event="selectedEvent" @close="showEventModal = false"/>
+
       <div class="vehicle-selection">
         <h4>Sélectionner un véhicule</h4>
         <ion-item>
@@ -163,7 +165,9 @@
         <ion-spinner name="circles"></ion-spinner>
         <p>Chargement de l'historique...</p>
       </div>
-
+      <div id="history-results">
+  
+      </div>
       <div v-if="historyData && !loading" class="results-container">
         <ion-segment v-model="activeTab">
           <ion-segment-button value="summary">
@@ -247,12 +251,11 @@
             </ion-card-content>
           </ion-card>
         </div>
-        <div v-else-if="activeTab === 'map'" style="height: 60vh; width: 100%;" class="history-map">
+        <div v-else-if="activeTab === 'map'" style="height: 70vh; width: 100%;" class="history-map">
           <FullHistoryMap
               :events="historyData.items"
           />
         </div>
-        <HistoryEventModal :isOpen="showEventModal" :event="selectedEvent" @close="showEventModal = false"/>
       </div>
     </ion-content>
   </ion-page>
@@ -315,7 +318,7 @@ import HistoryItem from '@/components/history/HistoryItem.vue';
 import HistoryEventModal from '@/components/history/HistoryEventModal.vue';
 import {computeFuel, fetchHistoryUtil} from '@/utils/historyUtils';
 import FullHistoryMap from '@/components/FullHistoryMap.vue';
-
+const content = ref(null);
 const carStore = useCarStore();
 const cars = computed(() => {
   if (!carStore.groups || !Array.isArray(carStore.groups)) {
@@ -420,6 +423,12 @@ const fetchHistory = async () => {
     const car = cars.value.find((c: any) => c.id === selectedDeviceId.value);
     const data = await fetchHistoryUtil(car, fromDate.value);
     historyData.value = data;
+    
+    let scrollTo = document.getElementById('history-results');
+    if (scrollTo !== null && content.value && content.value.$el) {
+      content.value.$el.scrollToPoint(1000, scrollTo.offsetTop, 3000);
+    }
+
   } catch (err: any) {
     error.value = err.message || 'Failed to load history data';
   } finally {

@@ -12,11 +12,11 @@
 </template>
 
 <script setup lang="ts">
-import {ref} from 'vue';
+import {onMounted, ref} from 'vue';
 import {LMap, LTileLayer} from '@vue-leaflet/vue-leaflet';
 import HistoryStatusMarker from './history/HistoryStatusMarker.vue';
 
-const mapZoom = ref(16);
+const mapZoom = ref(6);
 const center = ref([31.7917, -7.0926]); // Morocco center coordinates
 const map = ref(null);
 const props = defineProps({
@@ -30,27 +30,43 @@ const props = defineProps({
   }
 });
 
-const fitBounds = () => {
-  const event = props.events[0];
-  if (!event) return;
-  const status = event.status;
+
+const getEventBounds = (event) => {
   const items = Array.isArray(event.items) ? event.items : [];
-  if (status === 1 && items.length) {
-    // Moving: fit to polyline
-    const bounds = items.map(item => [
+  let bounds: number[][] = [];
+  if (items.length) {
+    bounds = items.map((item: any) => [
       typeof item.lat === 'string' ? parseFloat(item.lat) : item.lat,
       typeof item.lng === 'string' ? parseFloat(item.lng) : item.lng
     ]);
-    if (map.value && bounds.length) {
-      map.value.leafletObject.flyToBounds(bounds, {duration: 1});
+  } else if (event.lat && event.lng) {
+    bounds = [[
+      typeof event.lat === 'string' ? parseFloat(event.lat) : event.lat,
+      typeof event.lng === 'string' ? parseFloat(event.lng) : event.lng
+    ]];
+  }
+  bounds = bounds.filter(point => Array.isArray(point) && point.length === 2 && 
+    !isNaN(point[0]) && !isNaN(point[1]));
+  return bounds;
+};
+
+onMounted(() => {
+  setTimeout(() => {
+    fitBounds();
+  }, 100);
+});
+
+const fitBounds = () => {
+  const allBounds = props.events.reduce((acc, event) => {
+    const bounds = getEventBounds(event);
+    if (bounds.length) {
+      acc.push(...bounds);
     }
-  } else if (items[0]) {
-    // Other: center on first marker
-    const lat = typeof items[0].lat === 'string' ? parseFloat(items[0].lat) : items[0].lat;
-    const lng = typeof items[0].lng === 'string' ? parseFloat(items[0].lng) : items[0].lng;
-    if (!isNaN(lat) && !isNaN(lng) && map.value) {
-      map.value.leafletObject.panTo([lat, lng], {duration: 1});
-    }
+    return acc;
+  }, []);
+
+  if (allBounds.length) {
+    map.value.leafletObject.flyToBounds(allBounds, {duration: 1});
   }
 };
 

@@ -2,9 +2,36 @@ import {defineStore} from 'pinia';
 import {authService} from '@/services/authService';
 import {apiClient} from '@/services/apiClient';
 
+export interface Event {
+    id: number;
+    user_id: number;
+    device_id: number;
+    geofence_id?: number;
+    position_id: number;
+    alert_id: number;
+    type: string;
+    message: string;
+    address?: string;
+    altitude: number;
+    course?: number;
+    latitude: number;
+    longitude: number;
+    power?: number;
+    speed: number;
+    time: string;
+    deleted: number;
+    created_at: string;
+    updated_at: string;
+    device_name: string;
+    name: string;
+    detail: string;
+    device?: any;
+    geofence?: any;
+}
+
 export const useEventStore = defineStore('eventStore', {
     state: () => ({
-        events: [],
+        events: [] as Event[],
         loading: false,
         error: ''
     }),
@@ -22,18 +49,8 @@ export const useEventStore = defineStore('eventStore', {
                 const response = await apiClient.get('/get_events', {
                     params: { user_api_hash: token }
                 });
-                if (response && typeof response === 'object') {
-                    if (Array.isArray(response)) {
-                        this.events = response;
-                    } else if (response.data && Array.isArray(response.data)) {
-                        this.events = response.data;
-                    } else {
-                        this.events = [];
-                    }
-                } else {
-                    this.events = [];
-                }
-            } catch (err) {
+                this.events = response.items.data || [];
+            } catch (err: any) {
                 this.error = err.message || 'Failed to load events';
                 this.events = [];
             } finally {

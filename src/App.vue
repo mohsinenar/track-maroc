@@ -16,9 +16,9 @@
           <ion-icon :icon="mapOutline"/>
           <ion-label>Carte</ion-label>
         </ion-tab-button>
-        <ion-tab-button tab="history" href="/history">
+        <ion-tab-button tab="history" href="/events">
           <ion-icon :icon="timeOutline"/>
-          <ion-label>Historique</ion-label>
+          <ion-label>Alertes</ion-label>
         </ion-tab-button>
         <ion-tab-button tab="rapports" href="/rapports">
           <ion-icon :icon="timeOutline"/>

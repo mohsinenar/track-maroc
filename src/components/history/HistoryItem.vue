@@ -46,7 +46,7 @@ const statusComponent = computed(() => {
   margin-bottom: 8px; /* Reduced from 16px */
   border-radius: 6px; /* Slightly smaller radius */
   overflow: hidden;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08); /* Smaller shadow */
+  border: 1px solid rgba(0, 0, 0, 0.4); /* Lighter border */
 }
 
 .header-item {

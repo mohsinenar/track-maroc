@@ -4,40 +4,40 @@
     <template v-if="status === 1 && polyline.length">
       <l-polyline :lat-lngs="polyline" color="#2dd36f" :weight="4" />
       <l-marker v-if="firstPoint" :lat-lng="firstPoint">
-        <l-icon icon-url="assets/online.png" :icon-anchor="[13.5, 38]" :icon-size="[27, 38]" />
+        <l-icon icon-url="assets/online.png" :icon-anchor="[13.5, 44]" :icon-size="[27, 44]" />
       </l-marker>
       <l-marker v-if="lastPoint" :lat-lng="lastPoint">
-        <l-icon icon-url="assets/offline.png" :icon-anchor="[13.5, 44]" :icon-size="[27, 38]" />
+        <l-icon icon-url="assets/offline.png" :icon-anchor="[13.5, 44]" :icon-size="[27, 44]" />
       </l-marker>
     </template>
     <!-- Stopped: stop marker -->
     <template v-else-if="status === 2 && markerPosition">
       <l-marker :lat-lng="markerPosition">
-        <l-icon icon-url="assets/offline.png" :icon-anchor="[13.5, 44]" :icon-size="[27, 38]" />
+        <l-icon icon-url="assets/offline.png" :icon-anchor="[13.5, 44]" :icon-size="[27, 44]" />
       </l-marker>
     </template>
     <!-- Idle: idle marker -->
     <template v-else-if="status === 3 && markerPosition">
       <l-marker :lat-lng="markerPosition">
-        <l-icon icon-url="assets/ack.png" :icon-anchor="[13.5, 44]" :icon-size="[27, 38]" />
+        <l-icon icon-url="assets/ack.png" :icon-anchor="[13.5, 44]" :icon-size="[27, 44]" />
       </l-marker>
     </template>
     <!-- Offline: offline marker -->
     <template v-else-if="status === 4 && markerPosition">
       <l-marker :lat-lng="markerPosition">
-        <l-icon icon-url="assets/offline.png" :icon-anchor="[13.5, 44]" :icon-size="[27, 38]" />
+        <l-icon icon-url="assets/offline.png" :icon-anchor="[13.5, 44]" :icon-size="[27, 44]" />
       </l-marker>
     </template>
     <!-- Notification: notification marker -->
     <template v-else-if="status === 5 && markerPosition">
       <l-marker :lat-lng="markerPosition">
-        <l-icon icon-url="assets/notification.png" :icon-anchor="[13.5, 44]" :icon-size="[27, 38]" />
+        <l-icon icon-url="assets/notification.png" :icon-anchor="[13.5, 44]" :icon-size="[27, 44]" />
       </l-marker>
     </template>
     <!-- Default: notification marker -->
     <template v-else-if="markerPosition">
       <l-marker :lat-lng="markerPosition">
-        <l-icon icon-url="assets/notification.png" :icon-anchor="[13.5, 44]" :icon-size="[27, 38]" />
+        <l-icon icon-url="assets/notification.png" :icon-anchor="[13.5, 44]" :icon-size="[27, 44]" />
       </l-marker>
     </template>
   </div>

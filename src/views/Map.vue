@@ -27,8 +27,8 @@
                 {{ car.time }} 
               </l-tooltip>
             <l-icon
-              :icon-anchor="[13.5, 38]"
-              :icon-size="[27, 38]"
+              :icon-anchor="[13.5, 44]"
+              :icon-size="[27, 44]"
               :icon-url="getCarIconUrl(car)"
             />
           </l-marker>

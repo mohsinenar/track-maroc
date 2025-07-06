@@ -19,8 +19,8 @@
           <!-- Single car marker with rotation -->
           <l-marker :lat-lng="carPosition">
             <l-icon
-              :icon-anchor="[13.5, 38]"
-              :icon-size="[27, 38]"
+              :icon-anchor="[13.5, 44]"
+              :icon-size="[27, 44]"
               :icon-url="getCarIconUrl(car)"
             />
             <l-tooltip :options="{ permanent: false, direction: 'top' }">

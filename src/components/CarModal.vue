@@ -2,7 +2,7 @@
   <ion-modal :is-open="isOpen" @didDismiss="closeModal">
     <ion-header>
       <ion-toolbar>
-        <ion-title>{{ car?.name || car?.title || 'Détails du véhicule' }}</ion-title>
+        <ion-title size="small">{{ car?.name || car?.title || 'Détails du véhicule' }}</ion-title>
         <ion-buttons slot="end">
           <ion-button @click="closeModal">
             <ion-icon :icon="closeOutline" slot="icon-only"></ion-icon>

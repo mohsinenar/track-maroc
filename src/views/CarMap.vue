@@ -5,7 +5,7 @@
         <ion-buttons slot="start">
           <ion-back-button default-href="/map"></ion-back-button>
         </ion-buttons>
-        <ion-title>{{ carName }}</ion-title>
+        <ion-title size="small">{{ carName }}</ion-title>
       </ion-toolbar>
     </ion-header>
     <ion-content :fullscreen="true">

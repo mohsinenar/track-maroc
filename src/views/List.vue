@@ -5,7 +5,7 @@
         <ion-buttons slot="start">
           <ion-menu-button></ion-menu-button>
         </ion-buttons>
-        <ion-title>Véhicules</ion-title>
+        <ion-title size="small">Véhicules</ion-title>
       </ion-toolbar>
       <ion-toolbar>
         <ion-searchbar @input="onSearchInput" placeholder="Rechercher par nom de véhicule..." :debounce="300"/>

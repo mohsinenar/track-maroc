@@ -5,7 +5,7 @@
         <ion-buttons slot="start">
           <ion-menu-button></ion-menu-button>
         </ion-buttons>
-        <ion-title>Historique</ion-title>
+        <ion-title size="small">Historique</ion-title>
       </ion-toolbar>
     </ion-header>
 
@@ -88,7 +88,7 @@
       <ion-modal :is-open="showDateRangePicker" @didDismiss="showDateRangePicker = false" class="date-range-modal">
         <ion-header>
           <ion-toolbar>
-            <ion-title>Sélectionner les dates</ion-title>
+            <ion-title size="small">Sélectionner les dates</ion-title>
             <ion-buttons slot="end">
               <ion-button @click="showDateRangePicker = false">Fermer</ion-button>
             </ion-buttons>
@@ -122,7 +122,7 @@
       <ion-modal :is-open="showFromTimePicker" @didDismiss="showFromTimePicker = false">
         <ion-header>
           <ion-toolbar>
-            <ion-title>Heure de début</ion-title>
+            <ion-title size="small">Heure de début</ion-title>
             <ion-buttons slot="end">
               <ion-button @click="showFromTimePicker = false">Fermer</ion-button>
             </ion-buttons>
@@ -142,7 +142,7 @@
       <ion-modal :is-open="showToTimePicker" @didDismiss="showToTimePicker = false">
         <ion-header>
           <ion-toolbar>
-            <ion-title>Heure de fin</ion-title>
+            <ion-title size="small">Heure de fin</ion-title>
             <ion-buttons slot="end">
               <ion-button @click="showToTimePicker = false">Fermer</ion-button>
             </ion-buttons>
@@ -168,7 +168,7 @@
       <ion-modal :is-open="showPlayerModal" @didDismiss="showPlayerModal = false">
         <ion-header>
           <ion-toolbar>
-            <ion-title>Lecture de l'historique</ion-title>
+            <ion-title size="small">Lecture de l'historique</ion-title>
             <ion-buttons slot="end">
               <ion-button @click="showPlayerModal = false">Fermer</ion-button>
             </ion-buttons>

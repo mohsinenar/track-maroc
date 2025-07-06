@@ -5,13 +5,12 @@
         <ion-buttons slot="start">
           <ion-menu-button></ion-menu-button>
         </ion-buttons>
-        <ion-title>Historique</ion-title>
+        <ion-title size="small">Historique</ion-title>
       </ion-toolbar>
     </ion-header>
-
-    <ion-content :fullscreen="true" class="ion-padding" ref="content">
         <HistoryEventModal :isOpen="showEventModal" :event="selectedEvent" @close="showEventModal = false"/>
 
+    <ion-content :fullscreen="true" class="ion-padding" ref="content">
       <div class="vehicle-selection">
         <h4>Sélectionner un véhicule</h4>
         <ion-item>
@@ -90,7 +89,7 @@
       <ion-modal :is-open="showDateRangePicker" @didDismiss="showDateRangePicker = false" class="date-range-modal">
         <ion-header>
           <ion-toolbar>
-            <ion-title>Sélectionner les dates</ion-title>
+            <ion-title size="small">Sélectionner les dates</ion-title>
             <ion-buttons slot="end">
               <ion-button @click="showDateRangePicker = false">Fermer</ion-button>
             </ion-buttons>
@@ -124,7 +123,7 @@
       <ion-modal :is-open="showFromTimePicker" @didDismiss="showFromTimePicker = false">
         <ion-header>
           <ion-toolbar>
-            <ion-title>Heure de début</ion-title>
+            <ion-title size="small">Heure de début</ion-title>
             <ion-buttons slot="end">
               <ion-button @click="showFromTimePicker = false">Fermer</ion-button>
             </ion-buttons>
@@ -144,7 +143,7 @@
       <ion-modal :is-open="showToTimePicker" @didDismiss="showToTimePicker = false">
         <ion-header>
           <ion-toolbar>
-            <ion-title>Heure de fin</ion-title>
+            <ion-title size="small">Heure de fin</ion-title>
             <ion-buttons slot="end">
               <ion-button @click="showToTimePicker = false">Fermer</ion-button>
             </ion-buttons>
@@ -173,7 +172,7 @@
       <ion-modal :is-open="showResultsModal" @didDismiss="showResultsModal = false" class="results-modal">
         <ion-header>
           <ion-toolbar>
-            <ion-title>Résultats de l'historique</ion-title>
+            <ion-title size="small">Résultats de l'historique</ion-title>
             <ion-buttons slot="end">
               <ion-button @click="showResultsModal = false">
                 <ion-icon :icon="closeOutline"></ion-icon>
@@ -181,7 +180,7 @@
             </ion-buttons>
           </ion-toolbar>
         </ion-header>
-        <ion-content class="ion-padding">
+        <ion-content >
           <div v-if="historyData && !loading" class="results-container">
             <ion-segment v-model="activeTab">
               <ion-segment-button value="summary">

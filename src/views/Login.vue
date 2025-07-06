@@ -2,7 +2,7 @@
   <ion-page>
     <ion-header>
       <ion-toolbar>
-        <ion-title>Connexion</ion-title>
+        <ion-title size="small">Connexion</ion-title>
       </ion-toolbar>
     </ion-header>
 

@@ -2,13 +2,13 @@
   <ion-modal :is-open="isOpen" @didDismiss="$emit('close')">
     <ion-header>
       <ion-toolbar>
-        <ion-title>Détail de L' historique</ion-title>
+        <ion-title size="small">Détail de L' historique</ion-title>
         <ion-buttons slot="end">
           <ion-button @click="$emit('close')">Fermer</ion-button>
         </ion-buttons>
       </ion-toolbar>
     </ion-header>
-    <ion-content class="ion-padding">
+    <ion-content>
       <div class="map-container">
         <l-map 
           :key="`map-${isOpen}-${event.show || 'default'}`"

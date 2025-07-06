@@ -3,7 +3,7 @@
     <ion-header>
       <ion-toolbar style="padding: 6px;">
         <ion-icon size="large" slot="start"   color="danger" :icon="map" ></ion-icon>
-        <ion-title>Géotracking Maroc</ion-title>
+        <ion-title size="small">Géotracking Maroc</ion-title>
       </ion-toolbar>
     </ion-header>
 

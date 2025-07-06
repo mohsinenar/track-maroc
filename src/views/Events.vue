@@ -5,7 +5,7 @@
         <ion-buttons slot="start">
           <ion-back-button default-href="/" />
         </ion-buttons>
-        <ion-title>Événements</ion-title>
+        <ion-title size="small">Événements</ion-title>
         <ion-buttons slot="end">
           <ion-button @click="refreshEvents" :disabled="loading">
             <ion-icon :icon="refreshOutline"></ion-icon>

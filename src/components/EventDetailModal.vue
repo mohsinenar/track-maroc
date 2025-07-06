@@ -2,7 +2,7 @@
   <ion-modal :is-open="isOpen" @did-dismiss="closeModal">
     <ion-header>
       <ion-toolbar>
-        <ion-title>Détails de l'événement</ion-title>
+        <ion-title size="small">Détails de l'événement</ion-title>
         <ion-buttons slot="end">
           <ion-button @click="closeModal">
             <ion-icon :icon="closeOutline"></ion-icon>

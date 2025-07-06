@@ -5,7 +5,7 @@
         <ion-buttons slot="start">
           <ion-menu-button></ion-menu-button>
         </ion-buttons>
-        <ion-title>Carte</ion-title>
+        <ion-title size="small">Carte</ion-title>
       </ion-toolbar>
     </ion-header>
     <ion-content :fullscreen="true">

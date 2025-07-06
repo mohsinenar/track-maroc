@@ -1,0 +1,40 @@
+{
+  "project_info": {
+    "project_number": "26391709226",
+    "firebase_url": "https://j-offre-gratuitement-3b3a5.firebaseio.com",
+    "project_id": "j-offre-gratuitement-3b3a5",
+    "storage_bucket": "j-offre-gratuitement-3b3a5.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:26391709226:android:689ec476ae2b28a419e553",
+        "android_client_info": {
+          "package_name": "com.trackmaroc.android"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "26391709226-5hph1eefngamuu050kknvle1ehasfrb6.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDgRsuxotHFcuZ-1d9DisfjOlxFJVKL0n8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "26391709226-5hph1eefngamuu050kknvle1ehasfrb6.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

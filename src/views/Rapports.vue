@@ -13,7 +13,8 @@
     <ion-content :fullscreen="true" class="ion-padding" ref="content">
       <div class="vehicle-selection">
         <h4>Sélectionner un véhicule</h4>
-        <ion-item>
+
+        <ion-item >
           <ion-icon :icon="getCarTypeIcon(cars.find(car => car.id === selectedDeviceId))" slot="start"></ion-icon>
           <ion-select
               :value="selectedDeviceId"
@@ -40,8 +41,8 @@
               outline
               :class="{ 'selected-chip': selectedPeriod === period.value }"
           >
-            <ion-icon :icon="period.icon"></ion-icon>
-            <ion-label>{{ period.label }}</ion-label>
+            <ion-icon size="small" :icon="period.icon"></ion-icon>
+            <ion-note>{{ period.label }}</ion-note>
           </ion-chip>
         </div>
       </div>
@@ -350,8 +351,8 @@ const cars = computed(() => {
 const periods = [
   {label: "Aujourd'hui", value: 'today', icon: todayOutline},
   {label: "Hier", value: 'yesterday', icon: calendarOutline},
-  {label: "7 jours", value: 'last7days', icon: calendarClearOutline},
-  {label: "30 jours", value: 'last30days', icon: hourglassOutline},
+  {label: "7J", value: 'last7days', icon: calendarClearOutline},
+  {label: "30J", value: 'last30days', icon: hourglassOutline},
   {label: "Personnalisé", value: 'custom', icon: timeSharp}
 ];
 

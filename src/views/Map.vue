@@ -11,12 +11,8 @@
     <ion-content :fullscreen="true">
       <div class="map-container">
         <l-map ref="map" v-model:zoom="zoom" :center="center" :use-global-leaflet="false" @ready="onMapReady" >
-          <l-tile-layer
-              url="https://mt0.google.com/vt/lyrs=y&hl=en&x={x}&y={y}&z={z}&s=Ga"
-              layer-type="base"
-              name="Imagerie satellite Google"
-              key="Google Satellite Imagery">
-          </l-tile-layer>
+          <map-layers />
+          
           <l-marker
               v-for="car in cars"
               :key="car.id"
@@ -61,15 +57,13 @@ import {IonButtons,
      IonPage,
       IonTitle,
        IonToolbar,
-        IonIcon,
       } from '@ionic/vue';
 import {useCarStore} from '@/stores/carStore';
 import CarModal from '@/components/CarModal.vue';
+import MapLayers from '@/components/MapLayers.vue';
 import "leaflet/dist/leaflet.css";
-import { format } from 'date-fns';
 
-import {LIcon, LMap, LMarker, LPolyline, LTileLayer, LTooltip} from '@vue-leaflet/vue-leaflet';
-import { informationCircle } from 'ionicons/icons';
+import {LIcon, LMap, LMarker, LPolyline, LTooltip} from '@vue-leaflet/vue-leaflet';
 
 const map = ref(null);
 const zoom = ref(6);

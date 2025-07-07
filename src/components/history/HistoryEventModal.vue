@@ -19,13 +19,7 @@
           :use-global-leaflet="false"
           @ready="fitAllPoints"
         >
-          <l-tile-layer 
-            ref="tileLayer"
-            url="https://mt0.google.com/vt/lyrs=y&hl=en&x={x}&y={y}&z={z}&s=Ga" 
-            layer-type="base"
-            name="Imagerie satellite Google" 
-            :key="`tiles-${isOpen}-${event.show || 'default'}`" 
-          />
+          <map-layers />
           <HistoryStatusMarker v-if="event" :event="event" />
         </l-map>
       </div>
@@ -35,8 +29,9 @@
 
 <script setup lang="ts">
 import { IonButton, IonButtons, IonContent, IonHeader, IonModal, IonTitle, IonToolbar } from '@ionic/vue';
-import { LMap, LTileLayer } from '@vue-leaflet/vue-leaflet';
+import { LMap } from '@vue-leaflet/vue-leaflet';
 import { onMounted, ref, watch } from 'vue';
+import MapLayers from '../MapLayers.vue';
 import HistoryStatusMarker from './HistoryStatusMarker.vue';
 
 const props = defineProps({

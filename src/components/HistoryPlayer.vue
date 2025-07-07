@@ -1,8 +1,7 @@
 <template>
   <div class="history-player-map-container">
     <l-map ref="mapRef" :zoom="zoom" :center="mapCenter" style="height: 100%; width: 100%;" :use-global-leaflet="false">
-      <l-tile-layer url="https://mt0.google.com/vt/lyrs=y&hl=en&x={x}&y={y}&z={z}&s=Ga" layer-type="base"
-        name="Imagerie satellite Google" key="Google Satellite Imagery" />
+      <map-layers />
       <!-- Polyline for the full path -->
       <l-polyline v-if="polyline.length > 1" :lat-lngs="polyline" color="#2dd36f" :weight="1" />
      
@@ -27,7 +26,8 @@
 import { ref, watch, computed, onUnmounted, onMounted } from 'vue';
 import { IonButton, IonProgressBar, IonIcon, IonSegment, IonSegmentButton } from '@ionic/vue';
 import { playOutline, pauseOutline, refreshOutline, speedometerOutline } from 'ionicons/icons';
-import { LMap, LTileLayer, LCircleMarker, LPolyline, LMarker, LIcon } from '@vue-leaflet/vue-leaflet';
+import { LMap, LCircleMarker, LPolyline, LMarker, LIcon } from '@vue-leaflet/vue-leaflet';
+import MapLayers from './MapLayers.vue';
 
 const mapCenter = ref([31.7917, -7.0926]); // Morocco center coordinates
 const props = defineProps({

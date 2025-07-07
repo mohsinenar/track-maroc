@@ -48,7 +48,7 @@ onMounted(() => {
   carStore.fetchCars();
   intervalId = setInterval(() => {
     carStore.fetchCars();
-  }, 15000);
+  }, 5000);
 });
 
 onUnmounted(() => {

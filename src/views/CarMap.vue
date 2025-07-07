@@ -12,13 +12,13 @@
       <div class="map-container">
         <l-map v-if="car" ref="map" v-model:zoom="zoom" :center="center" :use-global-leaflet="false"
           @ready="onMapReady">
-          <l-tile-layer url="https://mt0.google.com/vt/lyrs=y&hl=en&x={x}&y={y}&z={z}&s=Ga" layer-type="base"
-            name="Imagerie satellite Google" key="Google Satellite Imagery">
-          </l-tile-layer>
+          <map-layers />
 
           <!-- Single car marker with rotation -->
-          <l-marker :lat-lng="carPosition">
+          <l-marker ref="carMarker" :lat-lng="carPosition">
             <l-icon
+              :shadow-anchor="[13, 44]"
+              :shadow-size="[27, 44]"
               :icon-anchor="[13.5, 44]"
               :icon-size="[27, 44]"
               :icon-url="getCarIconUrl(car)"
@@ -56,24 +56,35 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onMounted, ref, watch } from 'vue';
+import { computed, onMounted, ref, watch, onUnmounted } from 'vue';
 import { useRoute } from 'vue-router';
 import { IonBackButton, IonButtons, IonContent, IonFab,IonIcon ,IonFabList ,IonFabButton, IonHeader, IonPage, IonTitle, IonToolbar } from '@ionic/vue';
 import { useCarStore } from '@/stores/carStore';
 import CarModal from '@/components/CarModal.vue';
+import MapLayers from '@/components/MapLayers.vue';
 import Speedometer from '@/components/Speedometer.vue';
 import "leaflet/dist/leaflet.css";
 
 // Import Vue Leaflet components
-import { LIcon, LMap, LMarker, LPolyline, LTileLayer, LTooltip } from '@vue-leaflet/vue-leaflet';
+import { LIcon, LMap, LMarker, LPolyline, LTooltip } from '@vue-leaflet/vue-leaflet';
 import { chevronDownCircle, chevronDownCircleOutline, chevronDownCircleSharp, chevronForwardCircle, informationCircle, navigateOutline } from 'ionicons/icons';
 const center = ref([31.7917, -7.0926]); // Morocco center coordinates
 const route = useRoute();
 const carId = computed(() => route.params.carId ? parseInt(route.params.carId as string) : null);
 
 const map = ref(null);
+const carMarker = ref(null);
 const zoom = ref(25);
 const isModalOpen = ref(false);
+const animationId = ref(null);
+const animationState = ref({
+  isRunning: false,
+  startTime: 0,
+  startTimestamp: 0,
+  duration: 6000,
+  startPos: null,
+  endPos: null
+});
 
 // Import car store
 const carStore = useCarStore();
@@ -124,12 +135,121 @@ onMounted(async () => {
   }
 });
 
-// Watch for changes in car data and recenter the map if needed
-watch(car, (newCar) => {
-  if (newCar && map.value && map.value.leafletObject) {
-    const newPosition = [parseFloat(newCar.lat), parseFloat(newCar.lng)];
-    map.value.leafletObject.setView(newPosition, zoom.value);
+// Improved interpolation function inspired by MovingMarker
+const interpolatePosition = (p1, p2, duration, elapsedTime) => {
+  let k = elapsedTime / duration;
+  k = Math.max(0, Math.min(1, k)); // Clamp between 0 and 1
+  
+  // Apply easing function for smoother animation
+  const easeInOutCubic = k < 0.5 
+    ? 4 * k * k * k 
+    : 1 - Math.pow(-2 * k + 2, 3) / 2;
+  
+  return [
+    p1[0] + easeInOutCubic * (p2[0] - p1[0]),
+    p1[1] + easeInOutCubic * (p2[1] - p1[1])
+  ];
+};
+
+// Enhanced animation function with better state management
+const animateMarker = (startPos, endPos, duration = 3000) => {
+  if (!carMarker.value?.leafletObject) return;
+  
+  // Stop any existing animation
+  if (animationState.value.isRunning) {
+    stopAnimation();
   }
+  
+  // Initialize animation state
+  animationState.value = {
+    isRunning: true,
+    startTime: Date.now(),
+    startTimestamp: 0,
+    duration,
+    startPos: [...startPos],
+    endPos: [...endPos]
+  };
+  
+  const animate = (timestamp) => {
+    if (!animationState.value.isRunning) return;
+    
+    // Set start timestamp on first frame
+    if (animationState.value.startTimestamp === 0) {
+      animationState.value.startTimestamp = timestamp;
+    }
+    
+    const elapsedTime = timestamp - animationState.value.startTimestamp;
+    
+    if (elapsedTime >= animationState.value.duration) {
+      // Animation complete
+      carMarker.value.leafletObject.setLatLng(animationState.value.endPos);
+      animationState.value.isRunning = false;
+      
+      // Update map view after animation completes
+      if (map.value && map.value.leafletObject) {
+        map.value.leafletObject.setView(animationState.value.endPos, zoom.value);
+      }
+      
+      return;
+    }
+    
+    // Calculate interpolated position
+    const currentPos = interpolatePosition(
+      animationState.value.startPos,
+      animationState.value.endPos,
+      animationState.value.duration,
+      elapsedTime
+    );
+    
+    carMarker.value.leafletObject.setLatLng(currentPos);
+    
+    // Continue animation
+    animationId.value = requestAnimationFrame(animate);
+  };
+  
+  animationId.value = requestAnimationFrame(animate);
+};
+
+// Stop animation function
+const stopAnimation = () => {
+  if (animationId.value) {
+    cancelAnimationFrame(animationId.value);
+    animationId.value = null;
+  }
+  animationState.value.isRunning = false;
+};
+
+// Function to move marker to new position (similar to MovingMarker's moveTo)
+const moveMarkerTo = (newPosition, duration = 3000) => {
+  if (!carMarker.value?.leafletObject) return;
+  
+  const currentPos = carMarker.value.leafletObject.getLatLng();
+  const startPos = [currentPos.lat, currentPos.lng];
+  
+  animateMarker(startPos, newPosition, duration);
+};
+
+// Watch for changes in car position and animate marker smoothly
+watch(carPosition, (newPosition, oldPosition) => {
+  if (carMarker.value && carMarker.value.leafletObject && newPosition && oldPosition) {
+    const [newLat, newLng] = newPosition;
+    const [oldLat, oldLng] = oldPosition;
+    
+    // Only animate if position actually changed and not currently animating to avoid conflicts
+    if ((newLat !== oldLat || newLng !== oldLng) && !animationState.value.isRunning) {
+      moveMarkerTo([newLat, newLng], 3000);
+    }
+  }
+}, { deep: true });
+
+// Clean up animation on component unmount
+onUnmounted(() => {
+  stopAnimation();
+});
+
+// Watch for changes in car data - removed setView call since it's now handled in animateMarker
+watch(car, (newCar) => {
+  // This watcher can be used for other car data changes if needed
 }, { deep: true });
 
 // Map ready callback
@@ -170,9 +290,6 @@ const getCarTrailColor = (car) => {
   return '#1E88E5';
 };
 
-
-
-
 const getCarIconUrl = (car) => {
   return "assets/" + car.online + ".png";
 };
@@ -197,7 +314,6 @@ const getCarIconUrl = (car) => {
   color: #e53935 !important;
   border: none;
   border-radius: 4px;
-  padding: 6px 10px;
   font-size: 12px;
   font-weight: bold;
 }

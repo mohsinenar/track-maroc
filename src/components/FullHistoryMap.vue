@@ -1,19 +1,15 @@
 <template>
   <l-map :zoom="mapZoom" ref="map" style="height: 100%; width: 100%;" :center="center" :use-global-leaflet="false"
          @ready="fitBounds">
-    <l-tile-layer
-        url="https://mt0.google.com/vt/lyrs=y&hl=en&x={x}&y={y}&z={z}&s=Ga"
-        layer-type="base"
-        name="Imagerie satellite Google"
-        key="Google Satellite Imagery"
-    />
+    <map-layers />
     <HistoryStatusMarker v-for="event in events" :event="event" :key="event.id"/>
   </l-map>
 </template>
 
 <script setup lang="ts">
 import {onMounted, ref} from 'vue';
-import {LMap, LTileLayer} from '@vue-leaflet/vue-leaflet';
+import {LMap} from '@vue-leaflet/vue-leaflet';
+import MapLayers from './MapLayers.vue';
 import HistoryStatusMarker from './history/HistoryStatusMarker.vue';
 
 const mapZoom = ref(6);

@@ -28,7 +28,16 @@
                   Localiser sur la carte
                 </ion-button>
               </ion-col>
+
+              <ion-col size="12">
+                <ion-button expand="block" color="primary" @click="goToCarMap">
+                  <ion-icon slot="start" :icon="mapOutline"></ion-icon>
+                  Localiser sur la carte
+                </ion-button>
+              </ion-col>
+
             </ion-row>
+            
           </ion-grid>
         </ion-item>
         <ion-item-divider v-if="historyData">

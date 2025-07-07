@@ -30,9 +30,9 @@
               </ion-col>
 
               <ion-col size="12">
-                <ion-button expand="block" color="primary" @click="goToCarMap">
-                  <ion-icon slot="start" :icon="mapOutline"></ion-icon>
-                  Localiser sur la carte
+                <ion-button expand="block" color="primary" @click="openCommandList">
+                  <ion-icon slot="start" :icon="sendOutline"></ion-icon>
+                  Envoyer commande
                 </ion-button>
               </ion-col>
 
@@ -87,6 +87,12 @@
       </ion-list>
     </ion-content>
   </ion-modal>
+  
+  <CommandListModal 
+    :is-open="isCommandModalOpen" 
+    :car="car"
+    @update:isOpen="isCommandModalOpen = $event" 
+  />
 </template>
 
 <script setup lang="ts">
@@ -121,6 +127,7 @@ import {
   navigateOutline,
   pauseCircleOutline,
   powerOutline,
+  sendOutline,
   speedometerOutline,
   thermometerOutline,
   toggleOutline,
@@ -130,6 +137,7 @@ import { useRouter } from 'vue-router';
 import { fetchHistoryUtil, computeFuel } from '@/utils/historyUtils';
 import { format } from 'date-fns';
 import { watch, ref } from 'vue';
+import CommandListModal from './CommandListModal.vue';
 
 const props = defineProps({
   isOpen: {
@@ -153,7 +161,9 @@ const goToCarMap = () => {
   router.push({ name: 'CarMap', params: { carId: props.car.id } });
 };
 
-
+const openCommandList = () => {
+  isCommandModalOpen.value = true;
+};
 const getStatusLabel = (status: string) => {
   if (status === 'online') return 'En marche';
   if (status === 'offline') return 'Arrêté';
@@ -215,6 +225,7 @@ const getSensorColor = (sensor: any) => {
 const historyData = ref<any>(null);
 const loading = ref(false);
 const error = ref('');
+const isCommandModalOpen = ref(false);
 
 watch(
   () => props.isOpen,

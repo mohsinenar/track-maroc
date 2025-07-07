@@ -39,7 +39,7 @@
             <div class="car-status-bar" :style="{ background: getStatusColor(car.online) }"></div>
             <div class="car-card-content">
               <div class="car-card-header">
-                <span class="car-name">{{ car.name || car.title }}</span>
+                <span class="car-name">{{ car.name  }}</span>
                 <ion-icon :icon="getStatusIcon(car.online)" class="car-status-icon"
                           :style="{ color: getStatusColor(car.online) }"/>
                 <span class="car-status-label"

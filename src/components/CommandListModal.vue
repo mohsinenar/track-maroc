@@ -76,6 +76,10 @@ const COMMAND_TO_TYPES = {
     "start": "resume123456",
     "stop": "Stop123456",
   },
+    "lk": {
+    "start": "555",
+    "stop": "666",
+  },
 };
 
 const deviceModel = computed(() => props.car?.device_data?.device_model);

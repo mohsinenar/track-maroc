@@ -10,7 +10,7 @@
     </ion-header>
     <ion-content :fullscreen="true">
       <div class="map-container">
-        <l-map v-if="car" ref="map" v-model:zoom="zoom" :center="center" :use-global-leaflet="false"
+        <l-map :options="mapConfig.options" v-if="car" ref="map" v-model:zoom="zoom" :center="center" :use-global-leaflet="false"
           @ready="onMapReady">
           <map-layers />
 
@@ -31,8 +31,8 @@
             :opacity="0.7">
           </l-polyline>
           <ion-fab slot="fixed" vertical="top" horizontal="end">
-            <ion-fab-button size="small">
-              <ion-icon :icon="chevronDownCircleSharp"></ion-icon>
+            <ion-fab-button size="small" fill="clear" >
+              <ion-icon  :icon="caretDown"></ion-icon>
             </ion-fab-button>
             <ion-fab-list side="bottom">
               <ion-fab-button @click="openCarModal(car)" size="small">
@@ -64,17 +64,16 @@ import CarModal from '@/components/CarModal.vue';
 import MapLayers from '@/components/MapLayers.vue';
 import Speedometer from '@/components/Speedometer.vue';
 import "leaflet/dist/leaflet.css";
-
-// Import Vue Leaflet components
+import mapConfig from '@/config/mapConfig.ts';
 import { LIcon, LMap, LMarker, LPolyline, LTooltip } from '@vue-leaflet/vue-leaflet';
-import { chevronDownCircle, chevronDownCircleOutline, chevronDownCircleSharp, chevronForwardCircle, informationCircle, navigateOutline } from 'ionicons/icons';
-const center = ref([31.7917, -7.0926]); // Morocco center coordinates
+import { caretDown, chevronDownCircle, chevronDownCircleOutline, chevronDownCircleSharp, chevronForwardCircle, informationCircle, navigateOutline } from 'ionicons/icons';
+const center = ref([mapConfig.center.lat, mapConfig.center.lng]); // Morocco center coordinates
 const route = useRoute();
 const carId = computed(() => route.params.carId ? parseInt(route.params.carId as string) : null);
 
 const map = ref(null);
 const carMarker = ref(null);
-const zoom = ref(25);
+const zoom = ref(mapConfig.zoom);
 const isModalOpen = ref(false);
 const animationId = ref(null);
 const animationState = ref({
@@ -107,7 +106,7 @@ const car = computed(() => {
 // Car position for map center
 const carPosition = computed(() => {
   if (!car.value || !car.value.lat || !car.value.lng) {
-    return [31.7917, -7.0926]; // Default to Morocco center if no car found
+    return [mapConfig.center.lat, mapConfig.center.lng]; // Default to Morocco center if no car position
   }
 
   return [parseFloat(car.value.lat), parseFloat(car.value.lng)];
@@ -200,9 +199,9 @@ const animateMarker = (startPos, endPos, duration = 3000) => {
       animationState.value.duration,
       elapsedTime
     );
-    
-    carMarker.value.leafletObject.setLatLng(currentPos);
-    
+
+    carMarker?.value?.leafletObject.setLatLng(currentPos);
+
     // Continue animation
     animationId.value = requestAnimationFrame(animate);
   };

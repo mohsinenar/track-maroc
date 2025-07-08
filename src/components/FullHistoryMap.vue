@@ -1,5 +1,5 @@
 <template>
-  <l-map :zoom="mapZoom" ref="map" style="height: 100%; width: 100%;" :center="center" :use-global-leaflet="false"
+  <l-map :zoom="mapZoom" :options="mapConfig.options" ref="map" style="height: 100%; width: 100%;" :center="center" :use-global-leaflet="false"
          @ready="fitBounds">
     <map-layers />
     <HistoryStatusMarker v-for="event in events" :event="event" :key="event.id"/>
@@ -11,9 +11,9 @@ import {onMounted, ref} from 'vue';
 import {LMap} from '@vue-leaflet/vue-leaflet';
 import MapLayers from './MapLayers.vue';
 import HistoryStatusMarker from './history/HistoryStatusMarker.vue';
-
-const mapZoom = ref(6);
-const center = ref([31.7917, -7.0926]); // Morocco center coordinates
+import mapConfig from '@/config/mapConfig.ts';
+const mapZoom =  ref(mapConfig.zoom);
+const center = ref([mapConfig.center.lat, mapConfig.center.lng]); // Morocco center coordinates
 const map = ref(null);
 const props = defineProps({
   events: {

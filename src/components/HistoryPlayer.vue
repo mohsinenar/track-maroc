@@ -1,6 +1,6 @@
 <template>
   <div class="history-player-map-container">
-    <l-map ref="mapRef" :zoom="zoom" :center="mapCenter" style="height: 100%; width: 100%;" :use-global-leaflet="false">
+    <l-map  :options="mapConfig.options" ref="mapRef" :zoom="zoom" :center="mapCenter" style="height: 100%; width: 100%;" :use-global-leaflet="false">
       <map-layers />
       <!-- Polyline for the full path -->
       <l-polyline v-if="polyline.length > 1" :lat-lngs="polyline" color="#2dd36f" :weight="1" />
@@ -28,7 +28,7 @@ import { IonButton, IonProgressBar, IonIcon, IonSegment, IonSegmentButton } from
 import { playOutline, pauseOutline, refreshOutline, speedometerOutline } from 'ionicons/icons';
 import { LMap, LCircleMarker, LPolyline, LMarker, LIcon } from '@vue-leaflet/vue-leaflet';
 import MapLayers from './MapLayers.vue';
-
+import mapConfig from '@/config/mapConfig.ts';
 const mapCenter = ref([31.7917, -7.0926]); // Morocco center coordinates
 const props = defineProps({
   events: {
@@ -36,7 +36,7 @@ const props = defineProps({
     required: true,
   }
 });
-const zoom = ref(16);
+const zoom =  ref(mapConfig.zoom);
 const mapRef = ref<any>(null);
 const speed = ref(2); // 1x, 2x, 4x
 const playing = ref(false);

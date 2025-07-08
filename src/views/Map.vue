@@ -10,7 +10,7 @@
     </ion-header>
     <ion-content :fullscreen="true">
       <div class="map-container">
-        <l-map ref="map" v-model:zoom="zoom" :center="center" :use-global-leaflet="false" @ready="onMapReady" >
+        <l-map :options="mapConfig.options" ref="map" v-model:zoom="zoom" :center="center" :use-global-leaflet="false" @ready="onMapReady" >
           <map-layers />
           
           <l-marker
@@ -62,12 +62,12 @@ import {useCarStore} from '@/stores/carStore';
 import CarModal from '@/components/CarModal.vue';
 import MapLayers from '@/components/MapLayers.vue';
 import "leaflet/dist/leaflet.css";
-
+import mapConfig from '@/config/mapConfig.ts';
 import {LIcon, LMap, LMarker, LPolyline, LTooltip} from '@vue-leaflet/vue-leaflet';
 
 const map = ref(null);
-const zoom = ref(6);
-const center = ref([31.7917, -7.0926]); // Morocco center coordinates
+const zoom = ref(mapConfig.zoom);
+const center = ref([mapConfig.center.lat, mapConfig.center.lng]); // Morocco center coordinates
 const isModalOpen = ref(false);
 const selectedCar = ref(null);
 

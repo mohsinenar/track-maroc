@@ -18,6 +18,7 @@
           :center="center" 
           :use-global-leaflet="false"
           @ready="fitAllPoints"
+          :options="mapConfig.options"
         >
           <map-layers />
           <HistoryStatusMarker v-if="event" :event="event" />
@@ -33,7 +34,7 @@ import { LMap } from '@vue-leaflet/vue-leaflet';
 import { onMounted, ref, watch } from 'vue';
 import MapLayers from '../MapLayers.vue';
 import HistoryStatusMarker from './HistoryStatusMarker.vue';
-
+import mapConfig from '@/config/mapConfig.ts';
 const props = defineProps({
   isOpen: Boolean,
   event: Object
@@ -41,9 +42,8 @@ const props = defineProps({
 const emit = defineEmits(['close']);
 
 const map = ref<any>(null);
-const tileLayer = ref<any>(null);
-const center = ref([31.7917, -7.0926]); // Morocco center coordinates
-const mapZoom = ref(6);
+const center = ref([mapConfig.center.lat, mapConfig.center.lng]); // Morocco center coordinates
+const mapZoom = ref(mapConfig.zoom);
 
 onMounted(() => {
   setTimeout(() => {

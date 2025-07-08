@@ -29,12 +29,6 @@
                 </ion-button>
               </ion-col>
 
-              <ion-col size="12">
-                <ion-button expand="block" color="primary" @click="openCommandList">
-                  <ion-icon slot="start" :icon="sendOutline"></ion-icon>
-                  Envoyer commande
-                </ion-button>
-              </ion-col>
 
             </ion-row>
             
@@ -87,12 +81,6 @@
       </ion-list>
     </ion-content>
   </ion-modal>
-  
-  <CommandListModal 
-    :is-open="isCommandModalOpen" 
-    :car="car"
-    @update:isOpen="isCommandModalOpen = $event" 
-  />
 </template>
 
 <script setup lang="ts">
@@ -161,9 +149,6 @@ const goToCarMap = () => {
   router.push({ name: 'CarMap', params: { carId: props.car.id } });
 };
 
-const openCommandList = () => {
-  isCommandModalOpen.value = true;
-};
 const getStatusLabel = (status: string) => {
   if (status === 'online') return 'En marche';
   if (status === 'offline') return 'Arrêté';
@@ -225,7 +210,6 @@ const getSensorColor = (sensor: any) => {
 const historyData = ref<any>(null);
 const loading = ref(false);
 const error = ref('');
-const isCommandModalOpen = ref(false);
 
 watch(
   () => props.isOpen,

@@ -62,7 +62,12 @@ const routes: Array<RouteRecordRaw> = [
     component: () => import('../views/Events.vue'),
     meta: { requiresAuth: true }
   },
-  
+  {
+    path: '/commands',
+    name: 'Commands',
+    component: () => import('../views/Commands.vue'),
+    meta: { requiresAuth: true }
+  }
 ];
 
 const router = createRouter({

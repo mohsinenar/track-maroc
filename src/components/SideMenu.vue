@@ -48,6 +48,8 @@ import {
   menuController
 } from '@ionic/vue';
 import {
+  code,
+  codeOutline,
   documentTextOutline,
   homeOutline,
   listOutline,
@@ -72,6 +74,7 @@ const menuItems = [
   {title: 'Carte (Map)', path: '/map', icon: mapOutline},
   {title: 'Liste des véhicules', path: '/list', icon: listOutline},
   {title: 'Historique', path: '/history', icon: timeOutline},
+  {title: 'Commandes', path: '/commands', icon: codeOutline},
 ];
 
 const isActive = (path: string) => {

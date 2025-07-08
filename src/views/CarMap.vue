@@ -73,7 +73,7 @@ const carId = computed(() => route.params.carId ? parseInt(route.params.carId as
 
 const map = ref(null);
 const carMarker = ref(null);
-const zoom = ref(mapConfig.zoom);
+const zoom = ref(25); // Default zoom level
 const isModalOpen = ref(false);
 const animationId = ref(null);
 const animationState = ref({

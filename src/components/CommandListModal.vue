@@ -18,29 +18,32 @@
             </div>
             <ion-grid v-else>
                 <ion-row>
-                    <ion-col size="6" v-if="availableCommands.includes('start')">
-                        <ion-card button class="command-card start" @click="sendCommand('start')">
-                            <ion-card-content class="command-card-content">
-                                <ion-icon :icon="sendOutline" class="command-card-icon" />
-                                <ion-label class="command-card-label">Démarrer</ion-label>
-                            </ion-card-content>
-                        </ion-card>
+                    <ion-col size="4" v-if="availableCommands.includes('start')">
+                        <div class="command-card-container">
+                            <ion-card button class="command-card" @click="sendCommand('start')"
+                                    :style="{ backgroundImage: `url('/start.png')` }">
+                                <div class="card-aspect-ratio"></div>
+                            </ion-card>
+                            <div class="command-card-label">Démarrer</div>
+                        </div>
                     </ion-col>
-                    <ion-col size="6" v-if="availableCommands.includes('stop')">
-                        <ion-card button class="command-card stop" @click="sendCommand('stop')">
-                            <ion-card-content class="command-card-content">
-                                <ion-icon :icon="stopCircle" class="command-card-icon" />
-                                <ion-label class="command-card-label">Arrêter</ion-label>
-                            </ion-card-content>
-                        </ion-card>
+                    <ion-col size="4" v-if="availableCommands.includes('stop')">
+                        <div class="command-card-container">
+                            <ion-card button class="command-card" @click="sendCommand('stop')"
+                                    :style="{ backgroundImage: `url('/stop.png')` }">
+                                <div class="card-aspect-ratio"></div>
+                            </ion-card>
+                            <div class="command-card-label">Arrêter</div>
+                        </div>
                     </ion-col>
-                    <ion-col size="6" v-if="availableCommands.includes('location')">
-                        <ion-card button class="command-card location" @click="sendCommand('location')">
-                            <ion-card-content class="command-card-content">
-                                <ion-icon :icon="locationOutline" class="command-card-icon" />
-                                <ion-label class="command-card-label">Position</ion-label>
-                            </ion-card-content>
-                        </ion-card>
+                    <ion-col size="4" v-if="availableCommands.includes('location')">
+                        <div class="command-card-container">
+                            <ion-card button class="command-card" @click="sendCommand('location')"
+                                    :style="{ backgroundImage: `url('/location.png')` }">
+                                <div class="card-aspect-ratio"></div>
+                            </ion-card>
+                            <div class="command-card-label">Position</div>
+                        </div>
                     </ion-col>
                 </ion-row>
             </ion-grid>
@@ -121,65 +124,38 @@ const closeModal = () => {
 </script>
 
 <style scoped>
+.command-card-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 16px;
+    padding: 8px;
+}
+
 .command-card {
-    background: #1e1e1e;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
     border-radius: 12px;
-    color: #fff;
-    text-align: center;
-    margin-bottom: 12px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
-    transition: box-shadow 0.2s;
+    border: 1px solid #6d6d6d;
+    position: relative;
+    width: 100%;
+    margin: 0;
+}
+
+.card-aspect-ratio {
+    padding-top: 100%; /* This creates a 1:1 aspect ratio (square) */
 }
 
 .command-card:hover {
     box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
 }
 
-.command-card.start {
-    background: linear-gradient(135deg, rgba(45, 211, 111, 0.2), rgba(45, 211, 111, 0.1));
-    border: 1px solid rgba(45, 211, 111, 0.3);
-}
-
-.command-card.stop {
-    background: linear-gradient(135deg, rgba(235, 68, 90, 0.2), rgba(235, 68, 90, 0.1));
-    border: 1px solid rgba(235, 68, 90, 0.3);
-}
-
-.command-card.location {
-    background: linear-gradient(135deg, rgba(56, 128, 255, 0.2), rgba(56, 128, 255, 0.1));
-    border: 1px solid rgba(56, 128, 255, 0.3);
-}
-
-.command-card-content {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    padding: 20px 0;
-}
-
-.command-card-icon {
-    font-size: 2.5em;
-    margin-bottom: 10px;
-}
-
-.command-card.start .command-card-icon {
-    color: #2dd36f;
-}
-
-.command-card.stop .command-card-icon {
-    color: #eb445a;
-}
-
-.command-card.location .command-card-icon {
-    color: #3880ff;
-}
-
 .command-card-label {
-    font-size: 1.3em;
+    font-size: 1.2em;
     font-weight: bold;
-    color: #fff;
     text-align: center;
+    margin-top: 8px;
 }
 
 .no-commands {

@@ -42,23 +42,8 @@
 </template>
 
 <script setup lang="ts">
-import {
-  IonButton,
-  IonButtons,
-  IonCard,
-  IonCol,
-  IonContent,
-  IonGrid,
-  IonHeader,
-  IonIcon,
-  IonModal,
-  IonRow,
-  IonTitle,
-  IonToolbar,
-  onIonViewWillEnter,
-  useBackButton
-} from '@ionic/vue';
-import {alertCircleOutline, closeOutline} from 'ionicons/icons';
+import {IonCard, IonCol, IonGrid, IonIcon, IonModal, IonRow, onIonViewWillEnter, useBackButton} from '@ionic/vue';
+import {alertCircleOutline} from 'ionicons/icons';
 import {computed} from 'vue';
 
 const props = defineProps({
@@ -174,6 +159,7 @@ const closeModal = () => {
   font-size: 1.1em;
   margin: 0;
 }
+
 ion-modal {
   --height: auto;
 }

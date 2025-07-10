@@ -145,7 +145,7 @@ const closeModal = () => {
 };
 
 onIonViewWillEnter(() => {
-  useBackButton(10, () => {
+  useBackButton(11, () => {
     closeModal();
   });
 });

@@ -788,12 +788,12 @@
   resolved "https://registry.npmjs.org/@capacitor/android/-/android-7.2.0.tgz"
   integrity sha512-zdhEy3jZPG5Toe/pGzKtDgIiBGywjaoEuQWnGVjBYPlSAEUtAhpZ2At7V0SCb26yluAuzrAUV0Ue+LQeEtHwFQ==
 
-"@capacitor/app@7.0.1":
+"@capacitor/app@^7.0.1":
   version "7.0.1"
   resolved "https://registry.npmjs.org/@capacitor/app/-/app-7.0.1.tgz"
   integrity sha512-ArlVZAAla4MwQoKh26x2AaTDOBh5Vhp1VhMKR3RwqZSsZnazKTFGNrPbr9Ez5r1knnEDfApyjwp1uZnXK1WTYQ==
 
-"@capacitor/cli@7.2.0":
+"@capacitor/cli@^7.2.0":
   version "7.2.0"
   resolved "https://registry.npmjs.org/@capacitor/cli/-/cli-7.2.0.tgz"
   integrity sha512-RNW9vtYYYSDmOdguYBSW0VpRnG/d6lGydlc9DLrJ7qbSPxFrotTz9IjkM48O+SruUma61DyuSqJttdbay2xSxg==
@@ -816,10 +816,10 @@
     tslib "^2.8.1"
     xml2js "^0.6.2"
 
-"@capacitor/core@^7.2.0", "@capacitor/core@>=7.0.0":
-  version "7.2.0"
-  resolved "https://registry.npmjs.org/@capacitor/core/-/core-7.2.0.tgz"
-  integrity sha512-2zCnA6RJeZ9ec4470o8QMZEQTWpekw9FNoqm5TLc10jeCrhvHVI8MPgxdZVc3mOdFlyieYu4AS1fNxSqbS57Pw==
+"@capacitor/core@^7.2.0", "@capacitor/core@^7.4.1", "@capacitor/core@>=7.0.0":
+  version "7.4.1"
+  resolved "https://registry.npmjs.org/@capacitor/core/-/core-7.4.1.tgz"
+  integrity sha512-0ap4FzPJItaeg3QiiS1WguPNHY2aD67fQ9wr7DojCRzTFuNXQPvFB6lBkqlrVeQyJ9jCw0KV/LXv25oXjDcsyA==
   dependencies:
     tslib "^2.1.0"
 
@@ -950,12 +950,12 @@
     debug "^4.0.0"
     tslib "^2.0.1"
 
-"@ionic/core@8.5.5":
-  version "8.5.5"
-  resolved "https://registry.npmjs.org/@ionic/core/-/core-8.5.5.tgz"
-  integrity sha512-CrV93791fMLLmr+U81yTjNuHVFCDTspnB+TBhsWxdAHd5ErBzhlWn4tLjfyL/mRUO1vUy6sxU2oU4X6ooXi4Mg==
+"@ionic/core@8.6.4":
+  version "8.6.4"
+  resolved "https://registry.npmjs.org/@ionic/core/-/core-8.6.4.tgz"
+  integrity sha512-6kOx0yQAkXkMvhe6fQPA034LgmCh4aL0nJ+GwzNMwLYAe2fVq6mRdM37jNldGiGIZ0Q9Te2sHTFTM/IGItuIyQ==
   dependencies:
-    "@stencil/core" "4.20.0"
+    "@stencil/core" "4.33.1"
     ionicons "^7.2.2"
     tslib "^2.1.0"
 
@@ -1034,19 +1034,19 @@
     untildify "^4.0.0"
     wrap-ansi "^7.0.0"
 
-"@ionic/vue-router@^8.0.0":
-  version "8.5.5"
-  resolved "https://registry.npmjs.org/@ionic/vue-router/-/vue-router-8.5.5.tgz"
-  integrity sha512-rKxpZs1ys298+CB6xx3uozOMmp5WdR/wf10bCoV/gtJ91JbxHkXvCmhjko3KBRMgpNokZQplM6O0IsuJoxfg1w==
+"@ionic/vue-router@8.6.4":
+  version "8.6.4"
+  resolved "https://registry.npmjs.org/@ionic/vue-router/-/vue-router-8.6.4.tgz"
+  integrity sha512-5d6Tu2IHe2LcOYQpuISsuqVGWJttPwoDCTBMemgjeDJeQUoUSFfS0NggtLm+d+wCQN+lgZubvrZ1os2x63Hvng==
   dependencies:
-    "@ionic/vue" "8.5.5"
+    "@ionic/vue" "8.6.4"
 
-"@ionic/vue@^8.0.0", "@ionic/vue@8.5.5":
-  version "8.5.5"
-  resolved "https://registry.npmjs.org/@ionic/vue/-/vue-8.5.5.tgz"
-  integrity sha512-J2vJTbmsPqH9a/+1Bk/QQxXVbPxz4dvOEFtUIZNBOXlUGzmu5VpNm20kGt/cQlc3Ov4BBwb1KwhkshikJGkjsQ==
+"@ionic/vue@8.6.4":
+  version "8.6.4"
+  resolved "https://registry.npmjs.org/@ionic/vue/-/vue-8.6.4.tgz"
+  integrity sha512-vhFxCUk2hwPbJS1uTcZkVFB+9eFfzeis5TyL1mDmlULFhbGI/YTLTcWcXWSdG/myg4yPeb8brObWpMq36StJVw==
   dependencies:
-    "@ionic/core" "8.5.5"
+    "@ionic/core" "8.6.4"
     "@stencil/vue-output-target" "0.10.7"
     ionicons "^7.0.0"
 
@@ -1140,10 +1140,20 @@
   resolved "https://registry.npmjs.org/@pkgjs/parseargs/-/parseargs-0.11.0.tgz"
   integrity sha512-+1VkjdD0QBLPodGrJUeqarH8VAIvQODIbwh9XpP5Syisf7YoQgsJKPNFoqqLQlu+VQ/tVSshMR6loPMn8U+dPg==
 
+"@rollup/rollup-linux-x64-gnu@4.34.9":
+  version "4.34.9"
+  resolved "https://registry.npmjs.org/@rollup/rollup-linux-x64-gnu/-/rollup-linux-x64-gnu-4.34.9.tgz"
+  integrity sha512-FwBHNSOjUTQLP4MG7y6rR6qbGw4MFeQnIBrMe161QGaQoBQLqSUEKlHIiVgF3g/mb3lxlxzJOpIBhaP+C+KP2A==
+
 "@rollup/rollup-linux-x64-gnu@4.40.0":
   version "4.40.0"
   resolved "https://registry.npmjs.org/@rollup/rollup-linux-x64-gnu/-/rollup-linux-x64-gnu-4.40.0.tgz"
   integrity sha512-RcDGMtqF9EFN8i2RYN2W+64CdHruJ5rPqrlYw+cgM3uOVPSsnAQps7cpjXe9be/yDp8UC7VLoCoKC8J3Kn2FkQ==
+
+"@rollup/rollup-linux-x64-musl@4.34.9":
+  version "4.34.9"
+  resolved "https://registry.npmjs.org/@rollup/rollup-linux-x64-musl/-/rollup-linux-x64-musl-4.34.9.tgz"
+  integrity sha512-cYRpV4650z2I3/s6+5/LONkjIz8MBeqrk+vPXV10ORBnshpn8S32bPqQ2Utv39jCiDcO2eJTuSlPXpnvmaIgRA==
 
 "@rollup/rollup-linux-x64-musl@4.40.0":
   version "4.40.0"
@@ -1155,10 +1165,19 @@
   resolved "https://registry.npmjs.org/@sinclair/typebox/-/typebox-0.27.8.tgz"
   integrity sha512-+Fj43pSMwJs4KRrH/938Uf+uAELIgVBmQzg/q1YG10djyfA3TnrU8N8XzqCh/okZdszqBQTZf96idMfE5lnwTA==
 
-"@stencil/core@^4.0.3", "@stencil/core@>=2.0.0 || >=3 || >= 4.0.0-beta.0 || >= 4.0.0", "@stencil/core@4.20.0":
-  version "4.20.0"
-  resolved "https://registry.npmjs.org/@stencil/core/-/core-4.20.0.tgz"
-  integrity sha512-WPrTHFngvN081RY+dJPneKQLwnOFD60OMCOQGmmSHfCW0f4ujPMzzhwWU1gcSwXPWXz5O+8cBiiCaxAbJU7kAg==
+"@stencil/core@^4.0.3", "@stencil/core@>=2.0.0 || >=3 || >= 4.0.0-beta.0 || >= 4.0.0", "@stencil/core@4.33.1":
+  version "4.33.1"
+  resolved "https://registry.npmjs.org/@stencil/core/-/core-4.33.1.tgz"
+  integrity sha512-12k9xhAJBkpg598it+NRmaYIdEe6TSnsL/v6/KRXDcUyTK11VYwZQej2eHnMWtqot+znJ+GNTqb5YbiXi+5Low==
+  optionalDependencies:
+    "@rollup/rollup-darwin-arm64" "4.34.9"
+    "@rollup/rollup-darwin-x64" "4.34.9"
+    "@rollup/rollup-linux-arm64-gnu" "4.34.9"
+    "@rollup/rollup-linux-arm64-musl" "4.34.9"
+    "@rollup/rollup-linux-x64-gnu" "4.34.9"
+    "@rollup/rollup-linux-x64-musl" "4.34.9"
+    "@rollup/rollup-win32-arm64-msvc" "4.34.9"
+    "@rollup/rollup-win32-x64-msvc" "4.34.9"
 
 "@stencil/vue-output-target@0.10.7":
   version "0.10.7"

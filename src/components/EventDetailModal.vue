@@ -85,8 +85,6 @@ import {
   IonItem,
   IonLabel,
   IonBadge,
-  onIonViewWillEnter,
-  useBackButton
 } from '@ionic/vue';
 import { 
   closeOutline,
@@ -103,11 +101,7 @@ interface Props {
   event: Event | null;
 }
 
-onIonViewWillEnter(() => {
-  useBackButton(10, () => {
-    closeModal();
-  });
-});
+
 
 const props = defineProps<Props>();
 const emit = defineEmits<{

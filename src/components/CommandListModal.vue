@@ -42,7 +42,7 @@
 </template>
 
 <script setup lang="ts">
-import {IonCard, IonCol, IonGrid, IonIcon, IonModal, IonRow, onIonViewWillEnter, useBackButton} from '@ionic/vue';
+import {IonCard, IonCol, IonGrid, IonIcon, IonModal, IonRow} from '@ionic/vue';
 import {alertCircleOutline} from 'ionicons/icons';
 import {computed} from 'vue';
 
@@ -57,11 +57,6 @@ const props = defineProps({
   }
 });
 
-onIonViewWillEnter(() => {
-  useBackButton(10, () => {
-    closeModal();
-  });
-});
 
 const COMMAND_TO_TYPES = {
   "teltonika": {

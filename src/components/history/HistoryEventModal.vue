@@ -29,7 +29,7 @@
 </template>
 
 <script setup lang="ts">
-import { IonButton, IonButtons, IonContent, IonHeader, IonModal, IonTitle, IonToolbar, onIonViewWillEnter, useBackButton } from '@ionic/vue';
+import { IonButton, IonButtons, IonContent, IonHeader, IonModal, IonTitle, IonToolbar } from '@ionic/vue';
 import { LMap } from '@vue-leaflet/vue-leaflet';
 import { onMounted, ref, watch } from 'vue';
 import MapLayers from '../MapLayers.vue';
@@ -51,11 +51,6 @@ onMounted(() => {
   }, 100);
 });
 
-onIonViewWillEnter(() => {
-  useBackButton(10, () => {
-    emit('close');
-  });
-});
 
 watch(() => props.event, (newEvent) => {
     fitAllPoints();

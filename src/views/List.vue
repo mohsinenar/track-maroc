@@ -98,7 +98,7 @@ import {
   IonSegment,
   IonSegmentButton,
   IonTitle,
-  IonToolbar
+  IonToolbar,
 } from '@ionic/vue';
 import {
   carOutline,
@@ -193,12 +193,6 @@ const openCarModal = (car) => {
   isModalOpen.value = true;
 };
 
-const timeStampToDuration = (timestamp: number) => {
-  // Handle both seconds and milliseconds
-  if (!timestamp) return '-';
-  const ts = timestamp < 1e12 ? timestamp * 1000 : timestamp;
-  return formatDistanceToNow(new Date(ts), {addSuffix: true});
-};
 </script>
 
 <style scoped>

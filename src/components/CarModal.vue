@@ -102,8 +102,6 @@ import {
   IonRow,
   IonTitle,
   IonToolbar,
-  onIonViewWillEnter,
-  useBackButton
 } from '@ionic/vue';
 import {
   analyticsOutline,
@@ -125,7 +123,7 @@ import {
 import {useRouter} from 'vue-router';
 import {computeFuel, fetchHistoryUtil} from '@/utils/historyUtils';
 import {format} from 'date-fns';
-import {ref, watch} from 'vue';
+import {ref, watch, onUnmounted} from 'vue';
 
 const props = defineProps({
   isOpen: {
@@ -144,11 +142,6 @@ const closeModal = () => {
   emit('update:isOpen', false);
 };
 
-onIonViewWillEnter(() => {
-  useBackButton(11, () => {
-    closeModal();
-  });
-});
 const goToCarMap = () => {
   closeModal();
   router.push({name: 'CarMap', params: {carId: props.car.id}});

@@ -31,7 +31,7 @@
 
 
             </ion-row>
-            
+
           </ion-grid>
         </ion-item>
         <ion-item-divider v-if="historyData">
@@ -55,7 +55,7 @@
           </ion-label>
         </ion-item>
         <ion-item-divider>
-          <ion-label> Informations: </ion-label>
+          <ion-label> Informations:</ion-label>
         </ion-item-divider>
         <ion-item lines="full">
           <ion-icon :icon="speedometerOutline" slot="start" :color="getSpeedChipColor(car.speed)"></ion-icon>
@@ -87,21 +87,23 @@
 import {
   IonButton,
   IonButtons,
-  IonItemDivider,
-  IonProgressBar,
   IonCol,
   IonContent,
   IonGrid,
   IonHeader,
   IonIcon,
   IonItem,
+  IonItemDivider,
   IonLabel,
   IonList,
   IonModal,
   IonNote,
+  IonProgressBar,
   IonRow,
   IonTitle,
-  IonToolbar
+  IonToolbar,
+  onIonViewWillEnter,
+  useBackButton
 } from '@ionic/vue';
 import {
   analyticsOutline,
@@ -115,17 +117,15 @@ import {
   navigateOutline,
   pauseCircleOutline,
   powerOutline,
-  sendOutline,
   speedometerOutline,
   thermometerOutline,
   toggleOutline,
   waterOutline
 } from 'ionicons/icons';
-import { useRouter } from 'vue-router';
-import { fetchHistoryUtil, computeFuel } from '@/utils/historyUtils';
-import { format } from 'date-fns';
-import { watch, ref } from 'vue';
-import CommandListModal from './CommandListModal.vue';
+import {useRouter} from 'vue-router';
+import {computeFuel, fetchHistoryUtil} from '@/utils/historyUtils';
+import {format} from 'date-fns';
+import {ref, watch} from 'vue';
 
 const props = defineProps({
   isOpen: {
@@ -144,9 +144,14 @@ const closeModal = () => {
   emit('update:isOpen', false);
 };
 
+onIonViewWillEnter(() => {
+  useBackButton(10, () => {
+    closeModal();
+  });
+});
 const goToCarMap = () => {
   closeModal();
-  router.push({ name: 'CarMap', params: { carId: props.car.id } });
+  router.push({name: 'CarMap', params: {carId: props.car.id}});
 };
 
 const getStatusLabel = (status: string) => {
@@ -212,23 +217,23 @@ const loading = ref(false);
 const error = ref('');
 
 watch(
-  () => props.isOpen,
-  async (isOpen) => {
-    if (isOpen && props.car && props.car.id) {
-      const today = format(new Date(), 'yyyy-MM-dd');
-      loading.value = true;
-      error.value = '';
-      historyData.value = null;
-      try {
-        const data = await fetchHistoryUtil(props.car, today);
-        historyData.value = data;
-      } catch (e: any) {
-        error.value = e.message || 'Failed to fetch history';
-      } finally {
-        loading.value = false;
+    () => props.isOpen,
+    async (isOpen) => {
+      if (isOpen && props.car && props.car.id) {
+        const today = format(new Date(), 'yyyy-MM-dd');
+        loading.value = true;
+        error.value = '';
+        historyData.value = null;
+        try {
+          const data = await fetchHistoryUtil(props.car, today);
+          historyData.value = data;
+        } catch (e: any) {
+          error.value = e.message || 'Failed to fetch history';
+        } finally {
+          loading.value = false;
+        }
       }
     }
-  }
 );
 </script>
 

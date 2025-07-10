@@ -10,35 +10,36 @@
     </ion-header>
     <ion-content :fullscreen="true">
       <div class="map-container">
-        <l-map :options="mapConfig.options" v-if="car" ref="map" v-model:zoom="zoom" :center="center" :use-global-leaflet="false"
-          @ready="onMapReady">
-          <map-layers />
+        <l-map :options="mapConfig.options" v-if="car" ref="map" v-model:zoom="zoom" :center="center"
+               :use-global-leaflet="false"
+               @ready="onMapReady">
+          <map-layers/>
 
           <!-- Single car marker with rotation -->
           <l-marker ref="carMarker" :lat-lng="carPosition">
             <l-icon
-              :shadow-anchor="[13, 44]"
-              :shadow-size="[27, 44]"
-              :icon-anchor="[13.5, 44]"
-              :icon-size="[27, 44]"
-              :icon-url="getCarIconUrl(car)"
+                :shadow-anchor="[13, 44]"
+                :shadow-size="[27, 44]"
+                :icon-anchor="[13.5, 44]"
+                :icon-size="[27, 44]"
+                :icon-url="getCarIconUrl(car)"
             />
             <l-tooltip :options="{ permanent: false, direction: 'top' }">
               {{ car.time }}
             </l-tooltip>
           </l-marker>
           <l-polyline v-if="car && carTrail.length > 0" :lat-lngs="carTrail" :color="getCarTrailColor(car)" :weight="3"
-            :opacity="0.7">
+                      :opacity="0.7">
           </l-polyline>
           <ion-fab slot="fixed" vertical="top" horizontal="end">
-            <ion-fab-button size="small" fill="clear" >
-              <ion-icon  :icon="caretDown"></ion-icon>
+            <ion-fab-button size="small" fill="clear">
+              <ion-icon :icon="caretDown"></ion-icon>
             </ion-fab-button>
             <ion-fab-list side="bottom">
               <ion-fab-button @click="openCarModal(car)" size="small">
                 <ion-icon size="small" :icon="informationCircle"></ion-icon>
               </ion-fab-button>
-              <ion-fab-button  @click="shareToMaps" size="small">
+              <ion-fab-button @click="shareToMaps" size="small">
                 <ion-icon size="small" :icon="navigateOutline"></ion-icon>
               </ion-fab-button>
             </ion-fab-list>
@@ -47,26 +48,39 @@
       </div>
 
       <!-- Car Modal Component -->
-      <car-modal :is-open="isModalOpen" :car="car" @update:is-open="isModalOpen = $event" />
+      <car-modal :is-open="isModalOpen" :car="car" @update:is-open="isModalOpen = $event"/>
     </ion-content>
     <div v-if="car" class="digital-odometer">
-      <Speedometer style="transform: scale(0.8);" :speed="car.speed || 0" :max="220" />
+      <Speedometer style="transform: scale(0.8);" :speed="car.speed || 0" :max="220"/>
     </div>
   </ion-page>
 </template>
 
 <script setup lang="ts">
-import { computed, onMounted, ref, watch, onUnmounted } from 'vue';
-import { useRoute } from 'vue-router';
-import { IonBackButton, IonButtons, IonContent, IonFab,IonIcon ,IonFabList ,IonFabButton, IonHeader, IonPage, IonTitle, IonToolbar } from '@ionic/vue';
-import { useCarStore } from '@/stores/carStore';
+import {computed, onMounted, onUnmounted, ref, watch} from 'vue';
+import {useRoute} from 'vue-router';
+import {
+  IonBackButton,
+  IonButtons,
+  IonContent,
+  IonFab,
+  IonFabButton,
+  IonFabList,
+  IonHeader,
+  IonIcon,
+  IonPage,
+  IonTitle,
+  IonToolbar
+} from '@ionic/vue';
+import {useCarStore} from '@/stores/carStore';
 import CarModal from '@/components/CarModal.vue';
 import MapLayers from '@/components/MapLayers.vue';
 import Speedometer from '@/components/Speedometer.vue';
 import "leaflet/dist/leaflet.css";
 import mapConfig from '@/config/mapConfig.ts';
-import { LIcon, LMap, LMarker, LPolyline, LTooltip } from '@vue-leaflet/vue-leaflet';
-import { caretDown, chevronDownCircle, chevronDownCircleOutline, chevronDownCircleSharp, chevronForwardCircle, informationCircle, navigateOutline } from 'ionicons/icons';
+import {LIcon, LMap, LMarker, LPolyline, LTooltip} from '@vue-leaflet/vue-leaflet';
+import {caretDown, informationCircle, navigateOutline} from 'ionicons/icons';
+
 const center = ref([mapConfig.center.lat, mapConfig.center.lng]); // Morocco center coordinates
 const route = useRoute();
 const carId = computed(() => route.params.carId ? parseInt(route.params.carId as string) : null);
@@ -87,7 +101,7 @@ const animationState = ref({
 
 // Import car store
 const carStore = useCarStore();
-const { groups, loading, error, fetchCars } = carStore;
+const {groups, loading, error, fetchCars} = carStore;
 
 // Find the specific car by ID
 const car = computed(() => {
@@ -138,12 +152,12 @@ onMounted(async () => {
 const interpolatePosition = (p1, p2, duration, elapsedTime) => {
   let k = elapsedTime / duration;
   k = Math.max(0, Math.min(1, k)); // Clamp between 0 and 1
-  
+
   // Apply easing function for smoother animation
-  const easeInOutCubic = k < 0.5 
-    ? 4 * k * k * k 
-    : 1 - Math.pow(-2 * k + 2, 3) / 2;
-  
+  const easeInOutCubic = k < 0.5
+      ? 4 * k * k * k
+      : 1 - Math.pow(-2 * k + 2, 3) / 2;
+
   return [
     p1[0] + easeInOutCubic * (p2[0] - p1[0]),
     p1[1] + easeInOutCubic * (p2[1] - p1[1])
@@ -153,12 +167,12 @@ const interpolatePosition = (p1, p2, duration, elapsedTime) => {
 // Enhanced animation function with better state management
 const animateMarker = (startPos, endPos, duration = 3000) => {
   if (!carMarker.value?.leafletObject) return;
-  
+
   // Stop any existing animation
   if (animationState.value.isRunning) {
     stopAnimation();
   }
-  
+
   // Initialize animation state
   animationState.value = {
     isRunning: true,
@@ -168,36 +182,36 @@ const animateMarker = (startPos, endPos, duration = 3000) => {
     startPos: [...startPos],
     endPos: [...endPos]
   };
-  
+
   const animate = (timestamp) => {
     if (!animationState.value.isRunning) return;
-    
+
     // Set start timestamp on first frame
     if (animationState.value.startTimestamp === 0) {
       animationState.value.startTimestamp = timestamp;
     }
-    
+
     const elapsedTime = timestamp - animationState.value.startTimestamp;
-    
+
     if (elapsedTime >= animationState.value.duration) {
       // Animation complete
       carMarker.value.leafletObject.setLatLng(animationState.value.endPos);
       animationState.value.isRunning = false;
-      
+
       // Update map view after animation completes
       if (map.value && map.value.leafletObject) {
         map.value.leafletObject.setView(animationState.value.endPos, zoom.value);
       }
-      
+
       return;
     }
-    
+
     // Calculate interpolated position
     const currentPos = interpolatePosition(
-      animationState.value.startPos,
-      animationState.value.endPos,
-      animationState.value.duration,
-      elapsedTime
+        animationState.value.startPos,
+        animationState.value.endPos,
+        animationState.value.duration,
+        elapsedTime
     );
 
     carMarker?.value?.leafletObject.setLatLng(currentPos);
@@ -205,7 +219,7 @@ const animateMarker = (startPos, endPos, duration = 3000) => {
     // Continue animation
     animationId.value = requestAnimationFrame(animate);
   };
-  
+
   animationId.value = requestAnimationFrame(animate);
 };
 
@@ -221,10 +235,10 @@ const stopAnimation = () => {
 // Function to move marker to new position (similar to MovingMarker's moveTo)
 const moveMarkerTo = (newPosition, duration = 3000) => {
   if (!carMarker.value?.leafletObject) return;
-  
+
   const currentPos = carMarker.value.leafletObject.getLatLng();
   const startPos = [currentPos.lat, currentPos.lng];
-  
+
   animateMarker(startPos, newPosition, duration);
 };
 
@@ -233,13 +247,13 @@ watch(carPosition, (newPosition, oldPosition) => {
   if (carMarker.value && carMarker.value.leafletObject && newPosition && oldPosition) {
     const [newLat, newLng] = newPosition;
     const [oldLat, oldLng] = oldPosition;
-    
+
     // Only animate if position actually changed and not currently animating to avoid conflicts
     if ((newLat !== oldLat || newLng !== oldLng) && !animationState.value.isRunning) {
       moveMarkerTo([newLat, newLng], 3000);
     }
   }
-}, { deep: true });
+}, {deep: true});
 
 // Clean up animation on component unmount
 onUnmounted(() => {
@@ -249,7 +263,7 @@ onUnmounted(() => {
 // Watch for changes in car data - removed setView call since it's now handled in animateMarker
 watch(car, (newCar) => {
   // This watcher can be used for other car data changes if needed
-}, { deep: true });
+}, {deep: true});
 
 // Map ready callback
 const onMapReady = () => {

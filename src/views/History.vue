@@ -176,16 +176,16 @@
         </ion-header>
         <ion-content>
           <HistoryPlayer
-            v-if="historyData && historyData.items && historyData.items.length"
-            :events="historyData.items"
-            :zoom="16"
-            :speed="1"
+              v-if="historyData && historyData.items && historyData.items.length"
+              :events="historyData.items"
+              :zoom="16"
+              :speed="1"
           />
         </ion-content>
       </ion-modal>
 
       <!-- Keep the event modal outside so it can still be used -->
-      <HistoryEventModal :isOpen="showEventModal" :event="selectedEvent" @close="showEventModal = false" />
+      <HistoryEventModal :isOpen="showEventModal" :event="selectedEvent" @close="showEventModal = false"/>
     </ion-content>
   </ion-page>
 </template>
@@ -207,16 +207,12 @@ import {
   IonIcon,
   IonItem,
   IonItemDivider,
-  IonItemGroup,
   IonLabel,
-  IonList,
   IonMenuButton,
   IonModal,
   IonNote,
   IonPage,
   IonRow,
-  IonSegment,
-  IonSegmentButton,
   IonSelect,
   IonSelectOption,
   IonSpinner,
@@ -224,32 +220,21 @@ import {
   IonToolbar
 } from '@ionic/vue';
 import {
-  alertCircleOutline,
   bicycleOutline,
-  buildOutline,
   busOutline,
   calendarClearOutline,
   calendarOutline,
   carOutline,
   carSportOutline,
   hourglassOutline,
-  navigateOutline,
-  pauseOutline,
   searchOutline,
-  speedometerOutline,
-  timeOutline,
   timeSharp,
-  todayOutline,
-  waterOutline
+  todayOutline
 } from 'ionicons/icons';
 import {useCarStore} from '@/stores/carStore';
-import {apiClient} from '@/services/apiClient';
-import {authService} from '@/services/authService';
 import {format} from 'date-fns';
-import HistoryItem from '@/components/history/HistoryItem.vue';
 import HistoryEventModal from '@/components/history/HistoryEventModal.vue';
-import { computeFuel, fetchHistoryUtil } from '@/utils/historyUtils';
-import type { Ref } from 'vue';
+import {fetchHistoryUtil} from '@/utils/historyUtils';
 
 const carStore = useCarStore();
 const cars = computed(() => {

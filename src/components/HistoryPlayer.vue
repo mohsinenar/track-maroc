@@ -1,34 +1,36 @@
 <template>
   <div class="history-player-map-container">
-    <l-map  :options="mapConfig.options" ref="mapRef" :zoom="zoom" :center="mapCenter" style="height: 100%; width: 100%;" :use-global-leaflet="false">
-      <map-layers />
+    <l-map :options="mapConfig.options" ref="mapRef" :zoom="zoom" :center="mapCenter" style="height: 100%; width: 100%;"
+           :use-global-leaflet="false">
+      <map-layers/>
       <!-- Polyline for the full path -->
-      <l-polyline v-if="polyline.length > 1" :lat-lngs="polyline" color="#2dd36f" :weight="1" />
-     
+      <l-polyline v-if="polyline.length > 1" :lat-lngs="polyline" color="#2dd36f" :weight="1"/>
+
       <l-circle-marker ref="currentMarker" v-if="animatedLatLng" :lat-lng="animatedLatLng" :radius="5" color="blue"
-        fill-color="red" :fill-opacity="0.7" />
+                       fill-color="red" :fill-opacity="0.7"/>
     </l-map>
     <div class="player-controls">
       <IonButton @click="play" :disabled="playing" size="small" fill="clear" title="Play">
-        <IonIcon :icon="playOutline" />
+        <IonIcon :icon="playOutline"/>
       </IonButton>
       <IonButton @click="pause" :disabled="!playing" size="small" fill="clear" title="Pause">
-        <IonIcon :icon="pauseOutline" />
+        <IonIcon :icon="pauseOutline"/>
       </IonButton>
       <IonButton @click="reset" size="small" fill="clear" title="Reset">
-        <IonIcon :icon="refreshOutline" />
+        <IonIcon :icon="refreshOutline"/>
       </IonButton>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
-import { ref, watch, computed, onUnmounted, onMounted } from 'vue';
-import { IonButton, IonProgressBar, IonIcon, IonSegment, IonSegmentButton } from '@ionic/vue';
-import { playOutline, pauseOutline, refreshOutline, speedometerOutline } from 'ionicons/icons';
-import { LMap, LCircleMarker, LPolyline, LMarker, LIcon } from '@vue-leaflet/vue-leaflet';
+import {computed, onMounted, onUnmounted, ref, watch} from 'vue';
+import {IonButton, IonIcon} from '@ionic/vue';
+import {pauseOutline, playOutline, refreshOutline} from 'ionicons/icons';
+import {LCircleMarker, LMap, LPolyline} from '@vue-leaflet/vue-leaflet';
 import MapLayers from './MapLayers.vue';
 import mapConfig from '@/config/mapConfig.ts';
+
 const mapCenter = ref([31.7917, -7.0926]); // Morocco center coordinates
 const props = defineProps({
   events: {
@@ -36,7 +38,7 @@ const props = defineProps({
     required: true,
   }
 });
-const zoom =  ref(mapConfig.zoom);
+const zoom = ref(mapConfig.zoom);
 const mapRef = ref<any>(null);
 const speed = ref(2); // 1x, 2x, 4x
 const playing = ref(false);
@@ -104,6 +106,7 @@ function animateToNextPoint() {
       }
     }
   }
+
   animationFrameId = requestAnimationFrame(step);
 }
 
@@ -133,9 +136,9 @@ function reset() {
 function fitAllEventsBounds() {
   if (mapRef.value && mapRef.value.leafletObject && polyline.value.length) {
     if (polyline.value.length === 1) {
-      mapRef.value.leafletObject.setView(polyline.value[0], zoom.value, { animate: true, duration: 3 });
+      mapRef.value.leafletObject.setView(polyline.value[0], zoom.value, {animate: true, duration: 3});
     } else {
-      mapRef.value.leafletObject.flyToBounds(polyline.value, { duration: 1 });
+      mapRef.value.leafletObject.flyToBounds(polyline.value, {duration: 1});
     }
   }
 }
@@ -154,7 +157,7 @@ watch([playing, currentIndex], ([isPlaying]) => {
   const latlng = currentLatLng.value;
   if (latlng && mapRef.value && mapRef.value.leafletObject) {
     previousZoom = mapRef.value.leafletObject.getZoom();
-    mapRef.value.leafletObject.flyTo(latlng, playZoom, { duration: 2 });
+    mapRef.value.leafletObject.flyTo(latlng, playZoom, {duration: 2});
   }
 });
 
@@ -169,7 +172,7 @@ watch(playing, (isPlaying) => {
 
 watch(() => props.events, () => {
   reset();
-}, { deep: true });
+}, {deep: true});
 </script>
 
 <style scoped>

@@ -39,7 +39,7 @@
             <div class="car-status-bar" :style="{ background: getStatusColor(car.online) }"></div>
             <div class="car-card-content">
               <div class="car-card-header">
-                <span class="car-name">{{ car.name  }}</span>
+                <span class="car-name">{{ car.name }}</span>
                 <ion-icon :icon="getStatusIcon(car.online)" class="car-status-icon"
                           :style="{ color: getStatusColor(car.online) }"/>
                 <span class="car-status-label"
@@ -48,19 +48,21 @@
               <div class="car-card-details">
                 <div class="car-detail">
                   <ion-icon :icon="timeOutline" class="car-detail-icon"/>
-                  <span >{{ car.time }}</span>
+                  <span>{{ car.time }}</span>
                 </div>
                 <div class="car-detail">
                   <ion-icon :icon="speedometer" class="car-detail-icon"/>
                   <span :class="['car-speed', getSpeedClass(car.speed)]">{{ car.speed }} km/h</span>
                 </div>
                 <div class="car-detail" v-if="car.address && car.address !== '-' ">
-                  <ion-icon :icon="locationOutline" class="car-detail-icon" />
+                  <ion-icon :icon="locationOutline" class="car-detail-icon"/>
                   <span class="car-address">{{ car.address && car.address !== '-' ? car.address : '-' }}</span>
                 </div>
                 <div class="car-detail" v-if="car.stop_duration && car.stop_duration !== '0s' && car.speed == '0'">
                   <ion-icon :icon="stopSharp" color="danger" class="car-detail-icon"/>
-                  <span class="car-address">{{ car.stop_duration && car.stop_duration !== '0s' ? car.stop_duration : '-' }}</span>
+                  <span class="car-address">{{
+                      car.stop_duration && car.stop_duration !== '0s' ? car.stop_duration : '-'
+                    }}</span>
                 </div>
               </div>
             </div>
@@ -103,15 +105,14 @@ import {
   carSportOutline,
   locationOutline,
   pauseCircleOutline,
-  playSharp,
   powerOutline,
   speedometer,
-  stopCircleOutline,
   stopSharp,
   timeOutline
 } from 'ionicons/icons';
 import CarModal from '@/components/CarModal.vue';
 import {useRoute} from 'vue-router';
+import {formatDistanceToNow} from 'date-fns';
 
 const search = ref('');
 const statusFilter = ref('all');
@@ -191,13 +192,12 @@ const openCarModal = (car) => {
   selectedCar.value = car;
   isModalOpen.value = true;
 };
-import { formatDistanceToNow } from 'date-fns';
 
 const timeStampToDuration = (timestamp: number) => {
   // Handle both seconds and milliseconds
   if (!timestamp) return '-';
   const ts = timestamp < 1e12 ? timestamp * 1000 : timestamp;
-  return formatDistanceToNow(new Date(ts), { addSuffix: true });
+  return formatDistanceToNow(new Date(ts), {addSuffix: true});
 };
 </script>
 
@@ -283,7 +283,6 @@ const timeStampToDuration = (timestamp: number) => {
   font-size: 0.95em; /* Reduced from 1em */
   color: var(--ion-color-medium, #666);
 }
-
 
 
 .car-address {

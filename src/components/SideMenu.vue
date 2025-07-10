@@ -2,19 +2,20 @@
   <ion-menu content-id="main-content" type="overlay">
     <ion-header>
       <ion-toolbar style="padding: 6px;">
-        <ion-icon size="large" slot="start"   color="danger" :icon="map" ></ion-icon>
+        <ion-icon size="large" slot="start" color="danger" :icon="map"></ion-icon>
         <ion-title size="small">Géotracking Maroc</ion-title>
       </ion-toolbar>
     </ion-header>
 
     <ion-content>
       <ion-list>
-        <ion-item lines="full" v-for="item in menuItems" :key="item.path" :router-link="item.path" router-direction="root"
+        <ion-item lines="full" v-for="item in menuItems" :key="item.path" :router-link="item.path"
+                  router-direction="root"
                   :class="{ 'selected': isActive(item.path) }" @click="closeMenu">
           <ion-icon :icon="item.icon" slot="start"></ion-icon>
           <ion-label>{{ item.title }}</ion-label>
         </ion-item>
-        <ion-item lines="full" >
+        <ion-item lines="full">
           <ion-icon :icon="logoWhatsapp" slot="start"></ion-icon>
           <ion-label @click="openWhatsApp">Support</ion-label>
         </ion-item>
@@ -48,16 +49,13 @@ import {
   menuController
 } from '@ionic/vue';
 import {
-  code,
   codeOutline,
-  documentTextOutline,
   homeOutline,
   listOutline,
   logOutOutline,
   logoWhatsapp,
   map,
   mapOutline,
-  mapSharp,
   timeOutline
 } from 'ionicons/icons';
 import {authService} from '@/services/authService';

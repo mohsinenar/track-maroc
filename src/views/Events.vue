@@ -3,7 +3,7 @@
     <ion-header>
       <ion-toolbar>
         <ion-buttons slot="start">
-          <ion-back-button default-href="/" />
+          <ion-back-button default-href="/"/>
         </ion-buttons>
         <ion-title size="small">Événements</ion-title>
         <ion-buttons slot="end">
@@ -16,13 +16,13 @@
     <ion-content :fullscreen="true">
       <ion-refresher slot="fixed" @ionRefresh="handleRefresh($event)">
         <ion-refresher-content
-          pulling-icon="chevron-down-circle-outline"
-          pulling-text="Tirez pour actualiser"
-          refreshing-spinner="crescent"
-          refreshing-text="Actualisation...">
+            pulling-icon="chevron-down-circle-outline"
+            pulling-text="Tirez pour actualiser"
+            refreshing-spinner="crescent"
+            refreshing-text="Actualisation...">
         </ion-refresher-content>
       </ion-refresher>
-      
+
       <!-- Loading spinner -->
       <div v-if="loading" class="loading-container">
         <ion-spinner name="crescent"></ion-spinner>
@@ -41,67 +41,63 @@
       <!-- Events list -->
       <ion-list v-else lines="full">
         <ion-item
-          v-for="event in eventStore.events"
-          :key="event.id"
-          @click="openEventDetail(event)"
+            v-for="event in eventStore.events"
+            :key="event.id"
+            @click="openEventDetail(event)"
         >
-          <ion-icon 
-            :icon="alertCircleOutline" 
-            slot="start" 
-            color="primary"
+          <ion-icon
+              :icon="alertCircleOutline"
+              slot="start"
+              color="primary"
           ></ion-icon>
           <ion-label>
             <h2>{{ event.device_name || 'Véhicule inconnu' }}</h2>
             <p class="car-detail">{{ event.message }} - {{ formatEventDate(event.time) }}</p>
           </ion-label>
         </ion-item>
-        
+
         <!-- No events message -->
         <div v-if="eventStore.events.length === 0" class="no-data-container">
           <ion-icon :icon="alertCircleOutline" color="medium" size="large"></ion-icon>
           <p>Aucun événement trouvé.</p>
         </div>
       </ion-list>
-      
+
       <!-- Event Detail Modal -->
-      <EventDetailModal 
-        :is-open="isModalOpen" 
-        :event="selectedEvent" 
-        @close="closeEventDetail" 
+      <EventDetailModal
+          :is-open="isModalOpen"
+          :event="selectedEvent"
+          @close="closeEventDetail"
       />
     </ion-content>
   </ion-page>
 </template>
 
 <script setup lang="ts">
-import { onMounted, ref } from 'vue';
-import { useEventStore, type Event } from '@/stores/eventStore';
+import {onMounted, ref} from 'vue';
+import {type Event, useEventStore} from '@/stores/eventStore';
 import EventDetailModal from '@/components/EventDetailModal.vue';
 import {
-  IonPage,
-  IonHeader,
-  IonToolbar,
-  IonButtons,
   IonBackButton,
   IonButton,
-  IonTitle,
+  IonButtons,
   IonContent,
-  IonRefresher,
-  IonRefresherContent,
-  IonList,
+  IonHeader,
+  IonIcon,
   IonItem,
   IonLabel,
-  IonNote,
-  IonIcon,
-  IonSpinner
+  IonList,
+  IonPage,
+  IonRefresher,
+  IonRefresherContent,
+  IonSpinner,
+  IonTitle,
+  IonToolbar
 } from '@ionic/vue';
-import { 
-  alertCircleOutline, 
-  refreshOutline
-} from 'ionicons/icons';
+import {alertCircleOutline, refreshOutline} from 'ionicons/icons';
 
 const eventStore = useEventStore();
-const { loading, error } = eventStore;
+const {loading, error} = eventStore;
 
 // Modal state
 const isModalOpen = ref(false);

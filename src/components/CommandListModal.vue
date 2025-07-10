@@ -1,17 +1,7 @@
 <template>
-  <ion-modal :is-open="isOpen" @didDismiss="closeModal">
-    <ion-header>
-      <ion-toolbar>
-        <ion-title size="small">Commandes - {{ car?.name || car?.title || 'Véhicule' }}</ion-title>
-        <ion-buttons slot="end">
-          <ion-button @click="closeModal">
-            <ion-icon :icon="closeOutline" slot="icon-only"></ion-icon>
-          </ion-button>
-        </ion-buttons>
-      </ion-toolbar>
-    </ion-header>
+  <ion-modal :is-open="isOpen" @didDismiss="closeModal" :initial-breakpoint="1" :breakpoints="[0, 1]">
 
-    <ion-content>
+    <ion-card>
       <div v-if="!availableCommands.length" class="no-commands">
         <ion-icon :icon="alertCircleOutline" class="no-commands-icon"></ion-icon>
         <p>Aucune commande disponible pour ce type d'appareil</p>
@@ -47,7 +37,7 @@
           </ion-col>
         </ion-row>
       </ion-grid>
-    </ion-content>
+    </ion-card>
   </ion-modal>
 </template>
 
@@ -183,5 +173,8 @@ const closeModal = () => {
   color: #999;
   font-size: 1.1em;
   margin: 0;
+}
+ion-modal {
+  --height: auto;
 }
 </style>

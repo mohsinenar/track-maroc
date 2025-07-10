@@ -5,12 +5,13 @@ import {
   ActionPerformed
 } from '@capacitor/push-notifications';
 
+
 export default function initializePush() {
   PushNotifications.requestPermissions().then(result => {
     if (result.receive === 'granted') {
       PushNotifications.register();
     } else {
-      // Show permission denied message
+      console.error('Push notification permission not granted');
     }
   });
 

@@ -99,12 +99,12 @@ export default defineComponent({
       isLoading.value = true;
 
       try {
-        await authService.login({
+        const user = await authService.login({
           email: email.value,
           password: password.value
         });
-        ionRouter.push('/home');
         initializePush();
+        ionRouter.push('/home');
       } catch (err: any) {
         error.value = err.message || 'Login failed. Please check your credentials.';
         await presentToast(error.value);

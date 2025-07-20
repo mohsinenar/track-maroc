@@ -54,6 +54,11 @@
             <h2>{{ event.device_name || 'Véhicule inconnu' }}</h2>
             <p class="car-detail">{{ event.message }} - {{ formatEventDate(event.time) }}</p>
           </ion-label>
+          <ion-icon
+            :icon="locationOutline"
+            slot="end"
+            color="medium"
+          ></ion-icon>
         </ion-item>
 
         <!-- No events message -->
@@ -94,7 +99,7 @@ import {
   IonTitle,
   IonToolbar
 } from '@ionic/vue';
-import {alertCircleOutline, refreshOutline} from 'ionicons/icons';
+import {alertCircleOutline, locationOutline, refreshOutline} from 'ionicons/icons';
 
 const eventStore = useEventStore();
 const {loading, error} = eventStore;

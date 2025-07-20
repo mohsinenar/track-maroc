@@ -4,7 +4,8 @@ import {
   Token,
   ActionPerformed
 } from '@capacitor/push-notifications';
-
+import { apiClient } from './apiClient';
+import { authService } from './authService';
 
 export default function initializePush() {
   PushNotifications.requestPermissions().then(result => {
@@ -17,9 +18,19 @@ export default function initializePush() {
 
   // On registration
   PushNotifications.addListener('registration',
-    (token: Token) => {
+    async (token: Token) => {
       console.log('Push registration success, token: ' + token.value);
-      // Send token to your backend server
+
+      try {
+        let authToken = await authService.getToken();
+        const res = await apiClient.post(
+          `/fcm_token?user_api_hash=${encodeURIComponent(authToken)}`,
+          { token: token.value  }
+        );
+        console.log("done MAGIC",JSON.stringify(res))
+      } catch (err) {
+        console.error('Failed to send FCM token to backend', err);
+      }
     }
   );
 

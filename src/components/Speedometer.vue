@@ -2,6 +2,9 @@
   <div class="speedometer-container">
     <canvas ref="gaugeCanvas" width="140" height="140"></canvas>
     <span id="preview-textfield"></span> 
+    <span id="total">
+      {{ odometer }}
+    </span> 
   </div>
 </template>
 
@@ -11,7 +14,8 @@ import { Gauge } from 'gaugeJS';
 
 const props = defineProps({
   speed: { type: Number, default: 0 },
-  max: { type: Number, default: 220 }
+  max: { type: Number, default: 220 },
+  odometer: { type: String, default: '0' }
 });
 
 const gaugeCanvas = ref<HTMLCanvasElement | null>(null);
@@ -24,7 +28,7 @@ const opts = {
   pointer: {
     length: 0.41, // 41/100
     strokeWidth: 0.035, // 35/1000
-    color: "#000" // Pointer color
+    color: "#000000" // Pointer color
   },
   renderTicks: {
     divisions: 5,
@@ -92,15 +96,26 @@ watch(
   align-items: center;
   justify-content: center;
 }
-#preview-textfield {
+#preview-textfield  {
     position: absolute;
-    bottom: 30px;
+    top: 45px;
     left: 50%;
     transform: translateX(-50%);
     font-family: 'Orbitron', 'Courier New', Courier, monospace;
     font-size: 15px; 
     font-weight: 900;
     color: rgb(250, 4, 4);
+}
+
+#total {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: 'Orbitron', 'Courier New', Courier, monospace;
+    font-size: 12px; 
+    font-weight: 900;
+    color: rgb(0, 0, 0);
 }
 #preview-textfield::after {
     content: 'kph';

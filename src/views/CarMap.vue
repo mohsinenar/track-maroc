@@ -51,7 +51,7 @@
       <car-modal :is-open="isModalOpen" :car="car" @update:is-open="isModalOpen = $event"/>
     </ion-content>
     <div v-if="car" class="digital-odometer">
-      <Speedometer style="transform: scale(0.8);" :speed="car.speed || 0" :max="220"/>
+      <Speedometer :odometer="odometer" style="transform: scale(0.8);" :speed="car.speed || 0" :max="220"/>
     </div>
   </ion-page>
 </template>
@@ -103,6 +103,8 @@ const animationState = ref({
 const carStore = useCarStore();
 const {groups, loading, error, fetchCars} = carStore;
 
+
+
 // Find the specific car by ID
 const car = computed(() => {
   if (!carStore.groups || !carId.value) return null;
@@ -116,6 +118,19 @@ const car = computed(() => {
 
   return null;
 });
+
+
+// computed KILOMETRAGE
+
+const odometer = computed(() => {
+  if (!car.value || !Array.isArray(car.value.sensors)) return '0';
+  const odoSensor = car.value.sensors.find(
+    s => s.type === 'odometer' && (s.value || s.odometer_value)
+  );
+  if (!odoSensor) return '0';
+  return odoSensor.value || odoSensor.odometer_value || '0';
+});
+
 
 // Car position for map center
 const carPosition = computed(() => {

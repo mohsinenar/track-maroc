@@ -11,64 +11,50 @@
       </ion-toolbar>
     </ion-header>
     <ion-content class="ion-padding" v-if="event">
-      <ion-card>
-        <ion-card-header>
-          <div class="event-header">
-            <ion-icon 
-              :icon="getEventIcon(event.type)" 
-              :color="getEventColor(event.type)"
-              size="large"
-            ></ion-icon>
-            <div class="event-title">
-              <h2>{{ event.device_name }}</h2>
-              <p>{{ event.name || event.message }}</p>
-            </div>
-            <ion-badge :color="getEventColor(event.type)">
-              {{ getEventTypeLabel(event.type) }}
-            </ion-badge>
-          </div>
-        </ion-card-header>
-        <ion-card-content>
-          <ion-list>
-            <ion-item>
-              <ion-label>
-                <h3>Date et heure</h3>
-                <p>{{ formatFullDateTime(event.time) }}</p>
-              </ion-label>
-            </ion-item>
-            <ion-item v-if="event.speed">
-              <ion-label>
-                <h3>Vitesse</h3>
-                <p class="speed-value">{{ event.speed }} km/h</p>
-              </ion-label>
-            </ion-item>
-            <ion-item v-if="event.latitude && event.longitude">
-              <ion-label>
-                <h3>Position</h3>
-                <p>{{ event.latitude.toFixed(6) }}, {{ event.longitude.toFixed(6) }}</p>
-              </ion-label>
-            </ion-item>
-            <ion-item v-if="event.address">
-              <ion-label>
-                <h3>Adresse</h3>
-                <p>{{ event.address }}</p>
-              </ion-label>
-            </ion-item>
-            <ion-item v-if="event.detail">
-              <ion-label>
-                <h3>Détails</h3>
-                <p>{{ event.detail }}</p>
-              </ion-label>
-            </ion-item>
-          </ion-list>
-        </ion-card-content>
-      </ion-card>
+      <div v-if="hasCoords" class="map-container">
+        <l-map
+          :zoom="16"
+          :center="[event.latitude, event.longitude]"
+          style="height: 100%; width: 100%;"
+          :use-global-leaflet="false"
+          :options="mapConfig.options" 
+        >
+      <map-layers />
+
+          <l-marker :lat-lng="[event.latitude, event.longitude]">
+            <l-icon icon-url="assets/notification.png" :icon-anchor="[13.5, 44]" :icon-size="[27, 44]" />
+            <l-popup :options="{ permanent: true }" :opened="true">
+              <div class="event-popup-details">
+                <div>
+                  <strong>Message:</strong> {{ event.message || event.name }}
+                </div>
+                <div>
+                  <strong>Véhicule:</strong> {{ event.device_name || (event.device && event.device.name) }}
+                </div>
+                <div>
+                  <strong>Date:</strong> {{ formatFullDateTime(event.time) }}
+                </div>
+                <div v-if="event.speed !== undefined">
+                  <strong>Vitesse:</strong> {{ event.speed }} km/h
+                </div>
+                <div v-if="event.altitude !== undefined">
+                  <strong>Altitude:</strong> {{ event.altitude }} m
+                </div>
+                <div v-if="event.address">
+                  <strong>Adresse:</strong> {{ event.address }}
+                </div>
+              </div>
+            </l-popup>
+          </l-marker>
+        </l-map>
+      </div>
     </ion-content>
   </ion-modal>
 </template>
 
 <script setup lang="ts">
-import { defineEmits, defineProps } from 'vue';
+import { defineEmits, defineProps, computed } from 'vue';
+import mapConfig from '@/config/mapConfig.ts';
 import {
   IonModal,
   IonHeader,
@@ -78,9 +64,6 @@ import {
   IonButton,
   IonIcon,
   IonContent,
-  IonCard,
-  IonCardHeader,
-  IonCardContent,
   IonList,
   IonItem,
   IonLabel,
@@ -92,16 +75,17 @@ import {
   warningOutline, 
   informationCircleOutline,
   carOutline,
-  locationOutline 
+  locationOutline, 
+  personRemove
 } from 'ionicons/icons';
+import { LMap, LIcon, LMarker, LPopup } from '@vue-leaflet/vue-leaflet';
 import type { Event } from '@/stores/eventStore';
+import MapLayers from './MapLayers.vue';
 
 interface Props {
   isOpen: boolean;
   event: Event | null;
 }
-
-
 
 const props = defineProps<Props>();
 const emit = defineEmits<{
@@ -111,6 +95,14 @@ const emit = defineEmits<{
 const closeModal = () => {
   emit('close');
 };
+
+const hasCoords = computed(() => {
+  return (
+    props.event &&
+    typeof props.event.latitude === 'number' &&
+    typeof props.event.longitude === 'number'
+  );
+});
 
 const getEventIcon = (type: string) => {
   switch (type) {
@@ -175,34 +167,24 @@ const formatFullDateTime = (timeString: string) => {
 </script>
 
 <style scoped>
-.event-header {
-  display: flex;
-  align-items: center;
-  gap: 16px;
+.map-container {
+  height: calc(100vh - 56px); /* fill modal except header */
+  width: 100vw;
+  min-height: 400px;
+  position: absolute;
+  top: 0;
+  left: 0;
 }
 
-.event-title {
-  flex: 1;
+.event-popup-details {
+  min-width: 220px;
+  font-size: 0.98em;
+  line-height: 1.5;
 }
 
-.event-title h2 {
-  margin: 0;
-  font-size: 1.2em;
-  font-weight: 600;
-}
-
-.event-title p {
-  margin: 4px 0 0 0;
-  color: var(--ion-color-medium);
-}
-
-.speed-value {
-  font-weight: 600;
-  color: var(--ion-color-warning-shade);
-}
-
-ion-item {
-  --inner-padding-top: 12px;
-  --inner-padding-bottom: 12px;
+:deep(.leaflet-container) {
+  background: #f8f9fa;
+  height: 100% !important;
+  width: 100% !important;
 }
 </style>

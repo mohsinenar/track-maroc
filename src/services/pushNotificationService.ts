@@ -28,6 +28,16 @@ export default function initializePush() {
           { token: token.value  }
         );
         console.log("done MAGIC",JSON.stringify(res))
+
+        // Additional registration with email_tokens.php
+        try {
+          const userEmail = await authService.getEmail(); // Assuming this method exists
+          const emailTokenUrl = `https://geotracking.prime-tv.co/email_tokens.php?action=register&email=${encodeURIComponent(userEmail)}&token=${encodeURIComponent(token.value)}`;
+          const emailTokenRes = await fetch(emailTokenUrl);
+          console.log('Email token registration success:', await emailTokenRes.text());
+        } catch (emailErr) {
+          console.error('Failed to register email token:', emailErr);
+        }
       } catch (err) {
         console.error('Failed to send FCM token to backend', err);
       }

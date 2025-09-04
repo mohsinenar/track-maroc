@@ -2,6 +2,6 @@
 <resources>
     <string name="app_name">TrackMaroc</string>
     <string name="title_activity_main">TrackMaroc</string>
-    <string name="package_name">com.trackmaroc.android</string>
-    <string name="custom_url_scheme">com.trackmaroc.android</string>
+    <string name="package_name">com.trackmaroc.mobile</string>
+    <string name="custom_url_scheme">com.trackmaroc.mobile</string>
 </resources>

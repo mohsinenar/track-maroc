@@ -19,9 +19,11 @@ export const authService = {
       const data = await apiClient.post('/login', credentials);
       if (data.user_api_hash) {
         await this.saveToken(data.user_api_hash);
+        await this.setEmail(credentials.email);
         return { token: data.user_api_hash };
       } else if (data.token) {
         await this.saveToken(data.token);
+        await this.setEmail(credentials.email);
         return { token: data.token };
       } else {
         throw new Error('No authentication token in response');
@@ -31,7 +33,17 @@ export const authService = {
     }
   },
 
-  
+  async getEmail(): Promise<string | null> {
+    const { value } = await Preferences.get({ key: 'user_email' });
+    return value || null;
+  },
+  async setEmail(email: string): Promise<void> {
+    await Preferences.set({
+      key: 'user_email',
+      value: email,
+    });
+  },
+
   async saveToken(token: string): Promise<void> {
     await Preferences.set({
       key: AUTH_TOKEN_KEY,

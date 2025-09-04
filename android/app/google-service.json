@@ -1,0 +1,30 @@
+{
+  "project_info": {
+    "project_number": "507735092232",
+    "firebase_url": "https://geotracking-maroc.firebaseio.com",
+    "project_id": "geotracking-maroc",
+    "storage_bucket": "geotracking-maroc.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:507735092232:android:2f438d6e1d266dceb8b5bd",
+        "android_client_info": {
+          "package_name": "com.trackmaroc.mobile"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBj_erklS-rNuB2sfJiDbMs_9Gji9P2_K8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

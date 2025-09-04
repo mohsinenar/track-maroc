@@ -2,13 +2,26 @@
   <l-map :zoom="mapZoom" :options="mapConfig.options" ref="map" style="height: 100%; width: 100%;" :center="center" :use-global-leaflet="false"
          @ready="fitBounds">
     <map-layers />
-    <HistoryStatusMarker v-for="event in events" :event="event" :key="event.id"/>
+
+    <!-- history markers -->
+      <HistoryStatusMarker v-for="event in events" :event="event" :key="event.id"/>
+    <!-- starting marker -->
+    <l-marker  :lat-lng="firstPoint">
+        <l-icon icon-url="assets/start-point.png" :icon-anchor="[25, 25]" :icon-size="[44, 44]" />
+        <l-popup>Debut de trajet</l-popup>
+    </l-marker>
+
+    <!-- ending marker -->
+    <l-marker :lat-lng="lastPoint">
+        <l-icon icon-url="assets/end-point.png" :icon-anchor="[25, 25]" :icon-size="[44, 44]" />
+        <l-popup>Fin de trajet</l-popup>
+    </l-marker>
   </l-map>
 </template>
 
 <script setup lang="ts">
-import {onMounted, ref} from 'vue';
-import {LMap} from '@vue-leaflet/vue-leaflet';
+import {onMounted, ref, computed} from 'vue';
+import {LMap,LMarker,LIcon,LPopup} from '@vue-leaflet/vue-leaflet';
 import MapLayers from './MapLayers.vue';
 import HistoryStatusMarker from './history/HistoryStatusMarker.vue';
 import mapConfig from '@/config/mapConfig.ts';
@@ -66,4 +79,19 @@ const fitBounds = () => {
   }
 };
 
+
+const firstPoint  = computed(() => {
+  return props.events[0].items.length ? [
+    props.events[0].items[0].latitude,
+    props.events[0].items[0].longitude
+  ] : null;
+});
+
+const lastPoint = computed(() => {
+  return props.events[props.events.length - 1].items.length ? [
+    props.events[props.events.length - 1].items[props.events[props.events.length - 1].items.length - 1].latitude,
+    props.events[props.events.length - 1].items[props.events[props.events.length - 1].items.length - 1].longitude
+  ] : null;
+});
 </script>
+

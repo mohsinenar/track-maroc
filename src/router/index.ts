@@ -67,6 +67,12 @@ const routes: Array<RouteRecordRaw> = [
     name: 'Commands',
     component: () => import('../views/Commands.vue'),
     meta: { requiresAuth: true }
+  },
+  {
+    path: '/notifications',
+    name: 'Notifications',
+    component: () => import('../views/Notifications.vue'),
+    meta: { requiresAuth: true }
   }
 ];
 

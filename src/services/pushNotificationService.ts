@@ -4,10 +4,11 @@ import {
   Token,
   ActionPerformed
 } from '@capacitor/push-notifications';
+import { Router } from 'vue-router';
 import { apiClient } from './apiClient';
 import { authService } from './authService';
 
-export default function initializePush() {
+export default function initializePush(router: Router) {
   PushNotifications.requestPermissions().then(result => {
     if (result.receive === 'granted') {
       PushNotifications.register();
@@ -62,6 +63,7 @@ export default function initializePush() {
   PushNotifications.addListener('pushNotificationActionPerformed',
     (action: ActionPerformed) => {
       console.log('Notification action performed', action);
+      router.push('/notifications');
     }
   );
 }

@@ -1,39 +1,38 @@
 <template>
-  <ion-menu content-id="main-content" type="overlay">
-    <ion-header>
-      <ion-toolbar style="padding: 6px;">
-        <ion-icon size="large" slot="start" color="danger" :icon="map"></ion-icon>
-        <ion-title size="small">Géotracking Maroc</ion-title>
-      </ion-toolbar>
-    </ion-header>
+    <ion-menu content-id="main-content" type="overlay">
+      <ion-header>
+        <ion-toolbar style="padding: 6px;">
+          <ion-icon size="large" slot="start" color="danger" :icon="map"></ion-icon>
+          <ion-title size="small">Géotracking Maroc</ion-title>
+        </ion-toolbar>
+      </ion-header>
 
-    <ion-content>
-      <ion-list>
-        <ion-item lines="full" v-for="item in menuItems" :key="item.path" :router-link="item.path"
-                  router-direction="root"
-                  :class="{ 'selected': isActive(item.path) }" @click="closeMenu">
-          <ion-icon :icon="item.icon" slot="start"></ion-icon>
-          <ion-label>{{ item.title }}</ion-label>
-        </ion-item>
-        <ion-item lines="full">
-          <ion-icon :icon="logoWhatsapp" slot="start"></ion-icon>
-          <ion-label @click="openWhatsApp">Support</ion-label>
-        </ion-item>
-      </ion-list>
-    </ion-content>
-    <ion-footer>
-      <ion-toolbar>
-        <ion-button expand="block" color="danger" @click="logout">
-          <ion-icon :icon="logOutOutline" slot="start"></ion-icon>
-          Déconnexion
-        </ion-button>
-      </ion-toolbar>
-    </ion-footer>
-  </ion-menu>
+      <ion-content>
+        <ion-list>
+          <ion-item lines="full" v-for="item in menuItems" :key="item.path" :router-link="item.path"
+            router-direction="root" :class="{ 'selected': isActive(item.path) }" @click="closeMenu">
+            <ion-icon :icon="item.icon" slot="start"></ion-icon>
+            <ion-label>{{ item.title }}</ion-label>
+          </ion-item>
+          <ion-item lines="full">
+            <ion-icon :icon="logoWhatsapp" slot="start"></ion-icon>
+            <ion-label @click="openWhatsApp">Support</ion-label>
+          </ion-item>
+        </ion-list>
+      </ion-content>
+      <ion-footer>
+        <ion-toolbar>
+          <ion-button expand="block" color="danger" @click="logout">
+            <ion-icon :icon="logOutOutline" slot="start"></ion-icon>
+            Déconnexion
+          </ion-button>
+        </ion-toolbar>
+      </ion-footer>
+    </ion-menu>
 </template>
 
 <script lang="ts" setup>
-import {useRoute, useRouter} from 'vue-router';
+import { useRoute, useRouter } from 'vue-router';
 import {
   IonButton,
   IonContent,
@@ -46,7 +45,7 @@ import {
   IonMenu,
   IonTitle,
   IonToolbar,
-  menuController
+  menuController,
 } from '@ionic/vue';
 import {
   codeOutline,
@@ -58,7 +57,7 @@ import {
   mapOutline,
   timeOutline
 } from 'ionicons/icons';
-import {authService} from '@/services/authService';
+import { authService } from '@/services/authService';
 
 const route = useRoute();
 const router = useRouter();
@@ -68,11 +67,11 @@ const openWhatsApp = () => {
   window.open(url, '_blank');
 };
 const menuItems = [
-  {title: 'Accueil', path: '/home', icon: homeOutline},
-  {title: 'Carte (Map)', path: '/map', icon: mapOutline},
-  {title: 'Liste des véhicules', path: '/list', icon: listOutline},
-  {title: 'Historique', path: '/history', icon: timeOutline},
-  {title: 'Commandes', path: '/commands', icon: codeOutline},
+  { title: 'Accueil', path: '/home', icon: homeOutline },
+  { title: 'Carte (Map)', path: '/map', icon: mapOutline },
+  { title: 'Liste des véhicules', path: '/list', icon: listOutline },
+  { title: 'Historique', path: '/history', icon: timeOutline },
+  { title: 'Commandes', path: '/commands', icon: codeOutline },
 ];
 
 const isActive = (path: string) => {

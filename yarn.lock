@@ -879,10 +879,10 @@
   resolved "https://registry.npmjs.org/@capacitor/preferences/-/preferences-7.0.1.tgz"
   integrity sha512-XF9jOHzvoIBZLwZr/EX6aVaUO1d8Mx7TwBLQS33pYHOliCW5knT5KUkFOXNNYxh9qqODYesee9xuQIKNJpQBag==
 
-"@capacitor/push-notifications@^7.0.1":
-  version "7.0.1"
-  resolved "https://registry.npmjs.org/@capacitor/push-notifications/-/push-notifications-7.0.1.tgz"
-  integrity sha512-nSHsMSrTHX5pOkX1Khse75/uvSx/JTcXG+9aT6a66CvzalH6MCs0ha8Jv+xu0k9xW8caO+qSUMjfj5Oy82Uxmw==
+"@capacitor/push-notifications@^7.0.2":
+  version "7.0.2"
+  resolved "https://registry.npmjs.org/@capacitor/push-notifications/-/push-notifications-7.0.2.tgz"
+  integrity sha512-naw1R61V0qlEBa4CsF7+w3ay7V1PdZ4bQ1cJum+lgZB/yz3ASb6fRHm5GPjJFgTR9ET8zN0Q9y7lfgMTBgDOiA==
 
 "@capacitor/status-bar@7.0.1":
   version "7.0.1"

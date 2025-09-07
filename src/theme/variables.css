@@ -1,2 +1,8 @@
 /* For information on how to create your own theme, please see:
 http://ionicframework.com/docs/theming/ */
+ion-app {
+  --ion-safe-area-top: 25px;
+  --ion-safe-area-bottom: 25px;
+  --ion-safe-area-left: 0px;
+  --ion-safe-area-right: 0px;
+}

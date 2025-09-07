@@ -103,7 +103,7 @@ export default defineComponent({
           email: email.value,
           password: password.value
         });
-        initializePush();
+      initializePush();
         ionRouter.push('/home');
       } catch (err: any) {
         error.value = err.message || 'Login failed. Please check your credentials.';

@@ -2,14 +2,17 @@
   <div>
     <!-- Moving: polyline, start and stop markers -->
     <template v-if="status === 1 && polyline.length">
-      <l-polyline :lat-lngs="polyline" color="#2dd36f" :weight="3"  />
-      <l-marker v-if="firstPoint" :lat-lng="firstPoint">
-        <l-popup>{{ eventMessage }}</l-popup>
-        <l-icon icon-url="assets/online.png" :icon-anchor="[13.5, 44]" :icon-size="[27, 44]" />
-      </l-marker>
-      <l-marker v-if="lastPoint" :lat-lng="lastPoint">
-        <l-icon icon-url="assets/offline.png" :icon-anchor="[13.5, 44]" :icon-size="[27, 44]" />
-        <l-popup>{{ eventMessage }}</l-popup>
+      <l-polyline :lat-lngs="polyline" color="#2dd36f" :weight="4" stroke-linecap="round" stroke />
+      <l-marker 
+        v-for="item in event.items" 
+        :lat-lng="[item.latitude, item.longitude]"
+      >
+        <l-icon 
+          :icon-url="`assets/arrow-${roundToFive(item.course) || 0}.png`" 
+          :icon-anchor="[25/2, 25/2]" 
+          :icon-size="[25, 25]"
+        />
+        <l-popup>Vitesse: {{ item.speed }} km/h</l-popup>
       </l-marker>
     </template>
     <!-- Stopped: stop marker -->
@@ -79,6 +82,12 @@ const polyline = computed(() =>
     ])
     : []
 );
+
+const roundToFive = (angle: number) => {
+  if (typeof angle !== 'number' || isNaN(angle)) return 0;
+  return Math.round(angle / 5) * 5;
+};
+
 const firstPoint = computed(() => polyline.value.length ? polyline.value[0] : null);
 const lastPoint = computed(() => polyline.value.length ? polyline.value[polyline.value.length - 1] : null);
 const eventMessage = computed(() => {

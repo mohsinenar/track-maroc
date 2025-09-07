@@ -7,13 +7,13 @@
       <HistoryStatusMarker v-for="event in events" :event="event" :key="event.id"/>
     <!-- starting marker -->
     <l-marker  :lat-lng="firstPoint">
-        <l-icon icon-url="assets/start-point.png" :icon-anchor="[25, 25]" :icon-size="[44, 44]" />
+        <l-icon icon-url="assets/start-point.png" :icon-anchor="[0, 50]" :icon-size="[50, 50]" />
         <l-popup>Debut de trajet</l-popup>
     </l-marker>
 
     <!-- ending marker -->
     <l-marker :lat-lng="lastPoint">
-        <l-icon icon-url="assets/end-point.png" :icon-anchor="[25, 25]" :icon-size="[44, 44]" />
+        <l-icon icon-url="assets/end-point.png" :icon-anchor="[0, 50]" :icon-size="[50, 50]" />
         <l-popup>Fin de trajet</l-popup>
     </l-marker>
   </l-map>

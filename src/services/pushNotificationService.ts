@@ -4,12 +4,17 @@ import {
   Token,
   ActionPerformed
 } from '@capacitor/push-notifications';
-import { Router } from 'vue-router';
 import { apiClient } from './apiClient';
 import { authService } from './authService';
+import closeAllOverlays from '@/utils/navigationUtils';
+import { useEventStore } from '@/stores/eventStore';
 
-export default function initializePush(router: Router) {
-  PushNotifications.requestPermissions().then(result => {
+// const eventStore = useEventStore();
+
+export default async function initializePush(router: any) {
+  await PushNotifications.removeAllListeners();
+  
+  await PushNotifications.requestPermissions().then(result => {
     if (result.receive === 'granted') {
       PushNotifications.register();
     } else {
@@ -18,7 +23,7 @@ export default function initializePush(router: Router) {
   });
 
   // On registration
-  PushNotifications.addListener('registration',
+  await PushNotifications.addListener('registration',
     async (token: Token) => {
       console.log('Push registration success, token: ' + token.value);
 
@@ -28,9 +33,6 @@ export default function initializePush(router: Router) {
           `/fcm_token?user_api_hash=${encodeURIComponent(authToken)}`,
           { token: token.value  }
         );
-        console.log("done MAGIC",JSON.stringify(res))
-
-        // Additional registration with email_tokens.php
         try {
           const userEmail = await authService.getEmail(); // Assuming this method exists
           const emailTokenUrl = `https://geotracking.prime-tv.co/email_tokens.php?action=register&email=${encodeURIComponent(userEmail)}&token=${encodeURIComponent(token.value)}`;
@@ -46,24 +48,24 @@ export default function initializePush(router: Router) {
   );
 
   // On registration error
-  PushNotifications.addListener('registrationError',
+ await PushNotifications.addListener('registrationError',
     (error: any) => {
       console.error('Registration error: ', error);
     }
   );
 
   // On receiving notification
-  PushNotifications.addListener('pushNotificationReceived',
+  await PushNotifications.addListener('pushNotificationReceived',
     (notification: PushNotificationSchema) => {
       console.log('Push received: ', notification);
     }
   );
 
-  // On tapping notification
-  PushNotifications.addListener('pushNotificationActionPerformed',
-    (action: ActionPerformed) => {
-      console.log('Notification action performed', action);
-      router.push('/notifications');
-    }
-  );
+  await PushNotifications.addListener('pushNotificationActionPerformed', async (notification: ActionPerformed) => {
+    await closeAllOverlays();
+   // await eventStore.fetchEvents();
+    router.push('/events');
+    
+ 
+  });
 }

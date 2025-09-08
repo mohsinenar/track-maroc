@@ -59,7 +59,6 @@ import {
 } from '@ionic/vue';
 import {authService} from '@/services/authService';
 import initializePush from '@/services/pushNotificationService';
-
 export default defineComponent({
   name: 'LoginPage',
   components: {
@@ -103,7 +102,7 @@ export default defineComponent({
           email: email.value,
           password: password.value
         });
-      initializePush();
+        await initializePush(ionRouter);
         ionRouter.push('/home');
       } catch (err: any) {
         error.value = err.message || 'Login failed. Please check your credentials.';

@@ -17,15 +17,16 @@
               v-for="car in cars"
               :key="car.id"
               :lat-lng="[car.lat, car.lng]">
-              <l-tooltip :options="{permanent:false,direction:'top'}">
+              <l-popup>
                 {{ car.name }}
                 <br>
                 {{ car.time }} 
-              </l-tooltip>
+              </l-popup>
             <l-icon
               :icon-anchor="[13.5, 44]"
               :icon-size="[27, 44]"
               :icon-url="getCarIconUrl(car)"
+              :popup-anchor="[0, -44]"
             />
           </l-marker>
 
@@ -62,8 +63,8 @@ import {useCarStore} from '@/stores/carStore';
 import CarModal from '@/components/CarModal.vue';
 import MapLayers from '@/components/MapLayers.vue';
 import "leaflet/dist/leaflet.css";
-import mapConfig from '@/config/mapConfig.ts';
-import {LIcon, LMap, LMarker, LPolyline, LTooltip} from '@vue-leaflet/vue-leaflet';
+import mapConfig from '@/config/mapConfig';
+import {LIcon, LMap, LMarker, LPolyline, LPopup} from '@vue-leaflet/vue-leaflet';
 
 const map = ref(null);
 const zoom = ref(mapConfig.zoom);

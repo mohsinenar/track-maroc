@@ -29,7 +29,7 @@ import {IonButton, IonIcon} from '@ionic/vue';
 import {pauseOutline, playOutline, refreshOutline} from 'ionicons/icons';
 import {LCircleMarker, LMap, LPolyline} from '@vue-leaflet/vue-leaflet';
 import MapLayers from './MapLayers.vue';
-import mapConfig from '@/config/mapConfig.ts';
+import mapConfig from '@/config/mapConfig';
 
 const mapCenter = ref([31.7917, -7.0926]); // Morocco center coordinates
 const props = defineProps({

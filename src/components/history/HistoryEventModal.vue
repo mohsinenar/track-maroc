@@ -34,7 +34,7 @@ import { LMap } from '@vue-leaflet/vue-leaflet';
 import { onMounted, ref, watch } from 'vue';
 import MapLayers from '../MapLayers.vue';
 import HistoryStatusMarker from './HistoryStatusMarker.vue';
-import mapConfig from '@/config/mapConfig.ts';
+import mapConfig from '@/config/mapConfig';
 const props = defineProps({
   isOpen: Boolean,
   event: Object

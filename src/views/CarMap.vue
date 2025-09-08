@@ -23,10 +23,11 @@
                 :icon-anchor="[13.5, 44]"
                 :icon-size="[27, 44]"
                 :icon-url="getCarIconUrl(car)"
+                :popup-anchor="[0, -44]"
             />
-            <l-tooltip :options="{ permanent: false, direction: 'top' }">
+            <l-popup>
               {{ car.time }}
-            </l-tooltip>
+            </l-popup>
           </l-marker>
           <l-polyline v-if="car && carTrail.length > 0" :lat-lngs="carTrail" :color="getCarTrailColor(car)" :weight="3"
                       :opacity="0.7">
@@ -77,8 +78,8 @@ import CarModal from '@/components/CarModal.vue';
 import MapLayers from '@/components/MapLayers.vue';
 import Speedometer from '@/components/Speedometer.vue';
 import "leaflet/dist/leaflet.css";
-import mapConfig from '@/config/mapConfig.ts';
-import {LIcon, LMap, LMarker, LPolyline, LTooltip} from '@vue-leaflet/vue-leaflet';
+import mapConfig from '@/config/mapConfig';
+import {LIcon, LMap, LMarker, LPolyline, LPopup} from '@vue-leaflet/vue-leaflet';
 import {caretDown, informationCircle, navigateOutline} from 'ionicons/icons';
 
 const center = ref([mapConfig.center.lat, mapConfig.center.lng]); // Morocco center coordinates

@@ -6,15 +6,21 @@
     <!-- history markers -->
       <HistoryStatusMarker v-for="event in events" :event="event" :key="event.id"/>
     <!-- starting marker -->
-    <l-marker  :lat-lng="firstPoint">
-        <l-icon icon-url="assets/start-point.png" :icon-anchor="[0, 50]" :icon-size="[50, 50]" />
-        <l-popup>Debut de trajet</l-popup>
+    <l-marker  :lat-lng="[firstPoint.lat, firstPoint.lng]" v-if="firstPoint">
+        <l-icon icon-url="assets/start-point.png" :icon-anchor="[0, 50]" :icon-size="[50, 50]" :popup-anchor="[0, -50]" />
+        <l-popup>
+          Debut de trajet<br>
+          {{ firstPoint.date }}
+        </l-popup>
     </l-marker>
 
     <!-- ending marker -->
-    <l-marker :lat-lng="lastPoint">
-        <l-icon icon-url="assets/end-point.png" :icon-anchor="[0, 50]" :icon-size="[50, 50]" />
-        <l-popup>Fin de trajet</l-popup>
+    <l-marker :lat-lng="[lastPoint.lat, lastPoint.lng]" v-if="lastPoint">
+        <l-icon icon-url="assets/end-point.png" :icon-anchor="[0, 50]" :icon-size="[50, 50]" :popup-anchor="[0, -50]" />
+        <l-popup>
+          Fin de trajet<br>
+          {{ lastPoint.date }}
+        </l-popup>
     </l-marker>
   </l-map>
 </template>
@@ -24,7 +30,7 @@ import {onMounted, ref, computed} from 'vue';
 import {LMap,LMarker,LIcon,LPopup} from '@vue-leaflet/vue-leaflet';
 import MapLayers from './MapLayers.vue';
 import HistoryStatusMarker from './history/HistoryStatusMarker.vue';
-import mapConfig from '@/config/mapConfig.ts';
+import mapConfig from '@/config/mapConfig';
 const mapZoom =  ref(mapConfig.zoom);
 const center = ref([mapConfig.center.lat, mapConfig.center.lng]); // Morocco center coordinates
 const map = ref(null);
@@ -80,18 +86,27 @@ const fitBounds = () => {
 };
 
 
-const firstPoint  = computed(() => {
-  return props.events[0].items.length ? [
-    props.events[0].items[0].latitude,
-    props.events[0].items[0].longitude
-  ] : null;
+const firstPoint = computed(() => {
+  if (!props.events[0]?.items?.length) return null;
+  
+  const firstItem = props.events[0].items[0];
+  return {
+    lat: firstItem.latitude,
+    lng: firstItem.longitude,
+    date: firstItem.time,
+  };
 });
 
 const lastPoint = computed(() => {
-  return props.events[props.events.length - 1].items.length ? [
-    props.events[props.events.length - 1].items[props.events[props.events.length - 1].items.length - 1].latitude,
-    props.events[props.events.length - 1].items[props.events[props.events.length - 1].items.length - 1].longitude
-  ] : null;
+  const lastEvent = props.events[props.events.length - 1];
+  if (!lastEvent?.items?.length) return null;
+  
+  const lastItem = lastEvent.items[lastEvent.items.length - 1];
+  return {
+    lat: lastItem.latitude,
+    lng: lastItem.longitude,
+    date: lastItem.time,
+  };
 });
 </script>
 

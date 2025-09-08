@@ -10,62 +10,26 @@
         </ion-buttons>
       </ion-toolbar>
     </ion-header>
-    <ion-content class="ion-padding" v-if="event">
-      <div v-if="hasCoords" class="map-container">
-        <l-map
-          :zoom="16"
-          :center="[event.latitude, event.longitude]"
-          style="height: 250px; width: 100%;"
-          :use-global-leaflet="false"
-        >
-          <l-tile-layer
-            url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-            attribution="&copy; OpenStreetMap contributors"
-          />
-          <l-marker :lat-lng="[event.latitude, event.longitude]" />
+    <ion-content :fullscreen="true" v-if="event">
+      <div class="map-container">
+        <l-map :zoom="16" :options="mapConfig.options" :center="[event.latitude, event.longitude]"
+          style="height: 100%; width: 100%;" :use-global-leaflet="false">
+          <map-layers />
+
+          <l-marker :lat-lng="[event.latitude, event.longitude]">
+            <l-popup >
+                    <div><strong>Type:</strong> {{ getEventTypeLabel(event.type) }}</div>
+                    <div><strong>Message:</strong> {{ event.message || event.name }}</div>
+                    <div><strong>Véhicule:</strong> {{ event.device_name || (event.device && event.device.name) }}</div>
+                    <div><strong>Date:</strong> {{ formatFullDateTime(event.time) }}</div>
+                    <div><strong v-if="event.speed !== undefined">Vitesse:</strong> {{ event.speed }} km/h</div>
+                    <div><strong v-if="event.altitude !== undefined">Altitude:</strong> {{ event.altitude }} m</div>
+                    <strong v-if="event.address">Adresse:</strong> {{ event.address }}
+            </l-popup>
+            <l-icon icon-url="assets/notification.png" :icon-anchor="[13.5, 44]" :icon-size="[27, 44]" :popup-anchor="[0, -44]" />
+          </l-marker>
         </l-map>
       </div>
-      <ion-list>
-        <ion-item>
-          <ion-label>
-            <strong>Type:</strong> {{ getEventTypeLabel(event.type) }}
-          </ion-label>
-          <ion-badge :color="getEventColor(event.type)">
-            <ion-icon :icon="getEventIcon(event.type)" style="margin-right: 4px;" />
-            {{ event.type }}
-          </ion-badge>
-        </ion-item>
-        <ion-item>
-          <ion-label>
-            <strong>Message:</strong> {{ event.message || event.name }}
-          </ion-label>
-        </ion-item>
-        <ion-item>
-          <ion-label>
-            <strong>Véhicule:</strong> {{ event.device_name || (event.device && event.device.name) }}
-          </ion-label>
-        </ion-item>
-        <ion-item>
-          <ion-label>
-            <strong>Date:</strong> {{ formatFullDateTime(event.time) }}
-          </ion-label>
-        </ion-item>
-        <ion-item v-if="event.speed !== undefined">
-          <ion-label>
-            <strong>Vitesse:</strong> {{ event.speed }} km/h
-          </ion-label>
-        </ion-item>
-        <ion-item v-if="event.altitude !== undefined">
-          <ion-label>
-            <strong>Altitude:</strong> {{ event.altitude }} m
-          </ion-label>
-        </ion-item>
-        <ion-item v-if="event.address">
-          <ion-label>
-            <strong>Adresse:</strong> {{ event.address }}
-          </ion-label>
-        </ion-item>
-      </ion-list>
     </ion-content>
   </ion-modal>
 </template>
@@ -86,16 +50,18 @@ import {
   IonLabel,
   IonBadge,
 } from '@ionic/vue';
-import { 
+import MapLayers from './MapLayers.vue';
+import {
   closeOutline,
-  speedometerOutline, 
-  warningOutline, 
+  speedometerOutline,
+  warningOutline,
   informationCircleOutline,
   carOutline,
-  locationOutline 
+  locationOutline
 } from 'ionicons/icons';
-import { LMap, LTileLayer, LMarker } from '@vue-leaflet/vue-leaflet';
+import { LMap, LMarker, LIcon, LPopup } from '@vue-leaflet/vue-leaflet';
 import type { Event } from '@/stores/eventStore';
+import mapConfig from '@/config/mapConfig';
 
 interface Props {
   isOpen: boolean;
@@ -111,13 +77,7 @@ const closeModal = () => {
   emit('close');
 };
 
-const hasCoords = computed(() => {
-  return (
-    props.event &&
-    typeof props.event.latitude === 'number' &&
-    typeof props.event.longitude === 'number'
-  );
-});
+
 
 const getEventIcon = (type: string) => {
   switch (type) {
@@ -214,8 +174,7 @@ ion-item {
 }
 
 .map-container {
-  height: 250px;
   width: 100%;
-  margin-bottom: 16px;
+  height: 100%;
 }
 </style>

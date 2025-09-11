@@ -1,7 +1,11 @@
 <template>
   <div class="speedometer-container">
     <canvas ref="gaugeCanvas" width="140" height="140"></canvas>
-    <span id="preview-textfield"></span> 
+    <span id="speed">
+      <span id="preview-textfield"></span><br>
+      <span id="kph">Kph</span>
+    </span>
+
     <span id="total">
       {{ odometer }}
     </span> 
@@ -28,7 +32,7 @@ const opts = {
   pointer: {
     length: 0.41, // 41/100
     strokeWidth: 0.035, // 35/1000
-    color: "#000000" // Pointer color
+    color: "#00000000" // Pointer color
   },
   renderTicks: {
     divisions: 5,
@@ -96,20 +100,21 @@ watch(
   align-items: center;
   justify-content: center;
 }
-#preview-textfield  {
+#speed { 
     position: absolute;
-    top: 45px;
+    top: 40px;
     left: 50%;
     transform: translateX(-50%);
     font-family: 'Orbitron', 'Courier New', Courier, monospace;
-    font-size: 15px; 
+    font-size: 18px; 
     font-weight: 900;
     color: rgb(250, 4, 4);
+    text-align: center;
 }
 
 #total {
     position: absolute;
-    bottom: 40px;
+    bottom: 45px;
     left: 50%;
     transform: translateX(-50%);
     font-family: 'Orbitron', 'Courier New', Courier, monospace;
@@ -117,7 +122,7 @@ watch(
     font-weight: 900;
     color: rgb(0, 0, 0);
 }
-#preview-textfield::after {
+#kph {
     content: 'kph';
     font-size: 15px;
     font-weight: bold;

@@ -88,7 +88,7 @@ const carId = computed(() => route.params.carId ? parseInt(route.params.carId as
 
 const map = ref(null);
 const carMarker = ref(null);
-const zoom = ref(25); // Default zoom level
+const zoom = ref(18); // Default zoom level
 const isModalOpen = ref(false);
 const animationId = ref(null);
 const animationState = ref({
@@ -209,9 +209,9 @@ const animateMarker = (startPos, endPos, duration = 3000) => {
 
     const elapsedTime = timestamp - animationState.value.startTimestamp;
 
-    if (elapsedTime >= animationState.value.duration) {
+    if (elapsedTime >= animationState.value.duration && carMarker.value) {
       // Animation complete
-      carMarker.value.leafletObject.setLatLng(animationState.value.endPos);
+      carMarker?.value?.leafletObject?.setLatLng(animationState.value.endPos);
       animationState.value.isRunning = false;
 
       // Update map view after animation completes

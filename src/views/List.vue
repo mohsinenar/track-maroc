@@ -21,7 +21,7 @@
             <ion-label>En marche</ion-label>
           </ion-segment-button>
           <ion-segment-button value="ack">
-            <ion-icon :icon="pauseCircleOutline" style="color: #ffc409;"/>
+            <ion-icon :icon="pauseCircle" style="color: #105BC9;"/>
             <ion-label>En parking</ion-label>
           </ion-segment-button>
           <ion-segment-button value="offline">
@@ -104,7 +104,7 @@ import {
   carOutline,
   carSportOutline,
   locationOutline,
-  pauseCircleOutline,
+  pauseCircle,
   powerOutline,
   speedometer,
   stopSharp,
@@ -152,7 +152,7 @@ const getStatusLabel = (status: string) => {
 const getStatusIcon = (status: string) => {
   if (status === 'online') return carSportOutline;
   if (status === 'offline') return powerOutline;
-  if (status === 'ack') return pauseCircleOutline;
+  if (status === 'ack') return pauseCircle;
   return carOutline;
 };
 const getSpeedClass = (speed: number) => {

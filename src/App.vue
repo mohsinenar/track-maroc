@@ -6,23 +6,23 @@
         <ion-router-outlet id="main-content"></ion-router-outlet>
         <ion-tab-bar slot="bottom">
           <ion-tab-button tab="home" href="/home">
-            <ion-icon :icon="homeOutline" />
+            <ion-icon :icon="home" style="color: #6b7280;" />
             <ion-label>Accueil</ion-label>
           </ion-tab-button>
           <ion-tab-button tab="list" href="/list">
-            <ion-icon :icon="listOutline" />
+            <ion-icon :icon="list" style="color: #10b981;" />
             <ion-label>Liste</ion-label>
           </ion-tab-button>
           <ion-tab-button tab="map" href="/map">
-            <ion-icon :icon="mapOutline" />
+            <ion-icon :icon="map" style="color: #3b82f6;" />
             <ion-label>Carte</ion-label>
           </ion-tab-button>
           <ion-tab-button tab="history" href="/events">
-            <ion-icon :icon="timeOutline" />
+            <ion-icon :icon="notifications" style="color: #f59e0b;" />
             <ion-label>Alertes</ion-label>
           </ion-tab-button>
           <ion-tab-button tab="rapports" href="/rapports">
-            <ion-icon :icon="timeOutline" />
+            <ion-icon :icon="time" style="color: #8b5cf6;" />
             <ion-label>Rapports</ion-label>
           </ion-tab-button>
         </ion-tab-bar>
@@ -38,7 +38,7 @@ import SideMenu from '@/components/SideMenu.vue';
 import { computed, onMounted, onUnmounted } from 'vue';
 import { useRoute } from 'vue-router';
 import { useCarStore } from '@/stores/carStore';
-import { homeOutline, listOutline, timeOutline, mapOutline } from 'ionicons/icons';
+import { home, list, time, map,notifications } from 'ionicons/icons';
 
 const route = useRoute();
 const showMenu = computed(() => route.path !== '/login');

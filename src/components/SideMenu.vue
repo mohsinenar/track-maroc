@@ -59,6 +59,8 @@ import {
 } from 'ionicons/icons';
 import { authService } from '@/services/authService';
 
+import { PushNotifications } from '@capacitor/push-notifications';
+
 const route = useRoute();
 const router = useRouter();
 const openWhatsApp = () => {
@@ -83,7 +85,8 @@ const closeMenu = () => {
 };
 
 const logout = async () => {
-  await authService.logout?.(); // If you have a logout method
+  await PushNotifications.removeAllListeners();
+  await authService.logout(); // If you have a logout method
   router.replace('/login');
   menuController.close();
 };

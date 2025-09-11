@@ -9,8 +9,8 @@
       >
         <l-icon 
           :icon-url="`assets/arrow-${roundToFive(item.course) || 0}.png`" 
-          :icon-anchor="[25/2, 25/2]" 
-          :icon-size="[25, 25]"
+          :icon-anchor="[20/2, 20/2]" 
+          :icon-size="[20, 20]"
           :popup-anchor="[0, -12]"
         />
         <l-popup>Vitesse: {{ item.speed }} km/h</l-popup>
@@ -41,14 +41,14 @@
     <template v-else-if="status === 5 && markerPosition">
       <l-marker :lat-lng="markerPosition">
         <l-popup>{{ eventMessage }}</l-popup>
-        <l-icon icon-url="assets/notification.png" :icon-anchor="[13.5, 44]" :icon-size="[27, 44]" :popup-anchor="[0, -44]" />
+        <l-icon icon-url="assets/notification.png" :icon-anchor="[13.5, 40]" :icon-size="[27, 40]" :popup-anchor="[0, -41]" />
       </l-marker>
     </template>
     <!-- Default: notification marker -->
     <template v-else-if="markerPosition">
       <l-marker :lat-lng="markerPosition">
         <l-popup>{{ eventMessage }}</l-popup>
-        <l-icon icon-url="assets/notification.png" :icon-anchor="[13.5, 44]" :icon-size="[27, 44]" :popup-anchor="[0, -44]" />
+        <l-icon icon-url="assets/notification.png" :icon-anchor="[13.5, 40]" :icon-size="[27, 40]" :popup-anchor="[0, -41]" />
       </l-marker>
     </template>
   </div>

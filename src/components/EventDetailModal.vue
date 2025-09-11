@@ -26,7 +26,7 @@
                     <div><strong v-if="event.altitude !== undefined">Altitude:</strong> {{ event.altitude }} m</div>
                     <strong v-if="event.address">Adresse:</strong> {{ event.address }}
             </l-popup>
-            <l-icon icon-url="assets/notification.png" :icon-anchor="[13.5, 44]" :icon-size="[27, 44]" :popup-anchor="[0, -44]" />
+            <l-icon icon-url="assets/notification.png" :icon-anchor="[13.5, 20]" :icon-size="[27, 40]" :popup-anchor="[0, -41]" />
           </l-marker>
         </l-map>
       </div>

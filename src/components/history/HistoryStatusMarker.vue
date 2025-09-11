@@ -3,18 +3,20 @@
     <!-- Moving: polyline, start and stop markers -->
     <template v-if="status === 1 && polyline.length">
       <l-polyline :lat-lngs="polyline" color="#2dd36f" :weight="4" stroke-linecap="round" stroke />
-      <l-marker 
-        v-for="item in event.items" 
-        :lat-lng="[item.latitude, item.longitude]"
-      >
-        <l-icon 
-          :icon-url="`assets/arrow-${roundToFive(item.course) || 0}.png`" 
-          :icon-anchor="[20/2, 20/2]" 
-          :icon-size="[20, 20]"
-          :popup-anchor="[0, -12]"
-        />
-        <l-popup>Vitesse: {{ item.speed }} km/h</l-popup>
-      </l-marker>
+      <template v-for="(item, index) in event.items" :key="index">
+        <l-marker 
+          v-if="index % 6 === 0"
+          :lat-lng="[item.latitude, item.longitude]"
+        >
+          <l-icon 
+            :icon-url="`assets/arrow-${roundToFive(item.course) || 0}.png`" 
+            :icon-anchor="[20/2, 20/2]" 
+            :icon-size="[20, 20]"
+            :popup-anchor="[0, -12]"
+          />
+          <l-popup>Vitesse: {{ item.speed }} km/h</l-popup>
+        </l-marker>
+      </template>
     </template>
     <!-- Stopped: stop marker -->
     <template v-else-if="status === 2 && markerPosition">

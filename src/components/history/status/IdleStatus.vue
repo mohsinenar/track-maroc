@@ -8,7 +8,7 @@
           <p class="status-subtitle">{{ formatTime(event.raw_time) }}</p>
         </div>
       </div>
-      <ion-badge color="warning" class="status-badge">En parking</ion-badge>
+      <ion-badge color="#1A4988" class="status-badge">En parking</ion-badge>
     </div>
 
     <div class="card-content" v-if="event.time">

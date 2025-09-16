@@ -21,8 +21,8 @@
             <ion-label>En marche</ion-label>
           </ion-segment-button>
           <ion-segment-button value="ack">
-            <ion-icon :icon="pauseCircle" style="color: #105BC9;"/>
-            <ion-label>En parking</ion-label>
+            <img :src="ParkingIcon" style="width: 22px; height: 22px; margin-top: 12px;" />
+            <ion-label style="margin-bottom: 12px; margin-top: 6px;">En parking</ion-label>
           </ion-segment-button>
           <ion-segment-button value="offline">
             <ion-icon :icon="powerOutline" style="color: #eb445a;"/>
@@ -40,7 +40,10 @@
             <div class="car-card-content">
               <div class="car-card-header">
                 <span class="car-name">{{ car.name }}</span>
-                <ion-icon :icon="getStatusIcon(car.online)" class="car-status-icon"
+                <img v-if="car.online === 'ack'" :src="ParkingIcon" class="car-status-icon" 
+                     style="width: 1.1em; height: 1.1em;" 
+                     />
+                <ion-icon v-else :icon="getStatusIcon(car.online)" class="car-status-icon"
                           :style="{ color: getStatusColor(car.online) }"/>
                 <span class="car-status-label"
                       :style="{ color: getStatusColor(car.online) }">{{ getStatusLabel(car.online) }}</span>
@@ -111,8 +114,8 @@ import {
   timeOutline
 } from 'ionicons/icons';
 import CarModal from '@/components/CarModal.vue';
+import ParkingIcon from '@/assets/icons/Parking_icon.png?url';
 import {useRoute} from 'vue-router';
-import {formatDistanceToNow} from 'date-fns';
 
 const search = ref('');
 const statusFilter = ref('all');
@@ -140,7 +143,7 @@ onMounted(() => {
 const getStatusColor = (status: string) => {
   if (status === 'online') return '#2dd36f'; // green
   if (status === 'offline') return '#eb445a'; // red
-  if (status === 'ack') return '#ffc409'; // yellow
+  if (status === 'ack') return '#1A4988'; // yellow
   return '#92949c'; // gray
 };
 const getStatusLabel = (status: string) => {
@@ -152,7 +155,7 @@ const getStatusLabel = (status: string) => {
 const getStatusIcon = (status: string) => {
   if (status === 'online') return carSportOutline;
   if (status === 'offline') return powerOutline;
-  if (status === 'ack') return pauseCircle;
+  if (status === 'ack') return ParkingIcon; // Use custom parking SVG
   return carOutline;
 };
 const getSpeedClass = (speed: number) => {

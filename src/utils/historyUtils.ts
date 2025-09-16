@@ -23,7 +23,7 @@ export function computeFuel(historyData: any) {
   const last_array = historyData.items[historyData.items.length - 1].items[0].other_arr;
   const getFuel = function (arr: string[]): number {
     for (const item of arr) {
-      if (item.split(":")[0] === 'io107') {
+      if (item.split(":")[0] === 'io107' || item.split(":")[0] === 'io83') {
         return Number(item.split(":")[1]);
       }
     }

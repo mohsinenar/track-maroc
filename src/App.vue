@@ -22,7 +22,7 @@
             <ion-label>Alertes</ion-label>
           </ion-tab-button>
           <ion-tab-button tab="rapports" href="/rapports">
-            <ion-icon :icon="time" style="color: #8b5cf6;" />
+            <ion-icon :icon="barChart" style="color: #8b5cf6;" />
             <ion-label>Rapports</ion-label>
           </ion-tab-button>
         </ion-tab-bar>
@@ -38,7 +38,7 @@ import SideMenu from '@/components/SideMenu.vue';
 import { computed, onMounted, onUnmounted } from 'vue';
 import { useRoute } from 'vue-router';
 import { useCarStore } from '@/stores/carStore';
-import { home, list, time, map,notifications } from 'ionicons/icons';
+import { home, list, barChart, map, notifications } from 'ionicons/icons';
 
 const route = useRoute();
 const showMenu = computed(() => route.path !== '/login');

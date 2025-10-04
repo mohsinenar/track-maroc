@@ -1,11 +1,10 @@
 <template>
   <div class="speedometer-container">
     <canvas ref="gaugeCanvas" width="140" height="140"></canvas>
-    <span id="speed">
-      <span id="preview-textfield"></span><br>
+    <div id="speed">
+      <span id="preview-textfield"></span>
       <span id="kph">Kph</span>
-    </span>
-
+    </div>
     <span id="total">
       {{ odometer }}
     </span> 
@@ -105,16 +104,18 @@ watch(
     top: 40px;
     left: 50%;
     transform: translateX(-50%);
-    font-family: 'Orbitron', 'Courier New', Courier, monospace;
-    font-size: 18px; 
-    font-weight: 900;
-    color: rgb(250, 4, 4);
     text-align: center;
 }
+#preview-textfield{
+    font-size: 35px; 
+    font-weight: bolder;
+    color: rgb(250, 4, 4);
+    display: block;
 
+}
 #total {
     position: absolute;
-    bottom: 45px;
+    bottom: 40px;
     left: 50%;
     transform: translateX(-50%);
     font-family: 'Orbitron', 'Courier New', Courier, monospace;
@@ -125,7 +126,6 @@ watch(
 #kph {
     content: 'kph';
     font-size: 15px;
-    font-weight: bold;
     color: rgb(250, 4, 4);
 }
 </style>

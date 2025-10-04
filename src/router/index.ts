@@ -63,6 +63,12 @@ const routes: Array<RouteRecordRaw> = [
     meta: { requiresAuth: true }
   },
   {
+    path: '/subscriptions',
+    name: 'Subscriptions',
+    component: () => import('../views/Subscriptions.vue'),
+    meta: { requiresAuth: true }
+  },
+  {
     path: '/commands',
     name: 'Commands',
     component: () => import('../views/Commands.vue'),

@@ -49,13 +49,19 @@ import {
 } from '@ionic/vue';
 import {
   codeOutline,
+  codeSharp,
   homeOutline,
+  homeSharp,
   listOutline,
+  listSharp,
   logOutOutline,
   logoWhatsapp,
   map,
   mapOutline,
-  timeOutline
+  mapSharp,
+  syncCircleSharp,
+  timeOutline,
+  timeSharp
 } from 'ionicons/icons';
 import { authService } from '@/services/authService';
 
@@ -69,11 +75,12 @@ const openWhatsApp = () => {
   window.open(url, '_blank');
 };
 const menuItems = [
-  { title: 'Accueil', path: '/home', icon: homeOutline },
-  { title: 'Carte (Map)', path: '/map', icon: mapOutline },
-  { title: 'Liste des véhicules', path: '/list', icon: listOutline },
-  { title: 'Historique', path: '/history', icon: timeOutline },
-  { title: 'Commandes', path: '/commands', icon: codeOutline },
+  { title: 'Accueil', path: '/home', icon: homeSharp },
+  { title: 'Carte (Map)', path: '/map', icon: mapSharp },
+  { title: 'Liste des véhicules', path: '/list', icon: listSharp },
+  { title: 'Historique', path: '/history', icon: timeSharp },
+  { title: 'Commandes', path: '/commands', icon: codeSharp },
+  { title: 'Abonnements', path: '/subscriptions', icon: syncCircleSharp },
 ];
 
 const isActive = (path: string) => {

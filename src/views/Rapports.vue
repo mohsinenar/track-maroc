@@ -201,13 +201,13 @@
                 <ion-card-content>
                   <div class="summary-row">
                     <div class="summary-tile">
-                      <ion-icon :icon="waterOutline" color="danger"></ion-icon>
+                       <img :src="FuelPumpIcon" style="width: 30px; height: 30px; margin-top: 12px;" />
                       <div class="summary-value">{{ computeFuel(historyData) || '0' }} <span>L</span></div>
                       <div class="summary-label">Consommation Carburant</div>
                     </div>
 
                     <div class="summary-tile">
-                      <ion-icon :icon="navigateOutline" color="tertiary"></ion-icon>
+                       <img :src="DistanceIcon" style="width: 30px; height: 30px; margin-top: 12px;" />
                       <div class="summary-value">{{ historyData.distance_sum || '0' }} <span>km</span></div>
                       <div class="summary-label">Distance</div>
                     </div>
@@ -221,8 +221,8 @@
                     </div>
 
                     <div class="summary-tile">
-                      <ion-icon :icon="pauseOutline" color="warning"></ion-icon>
-                      <div class="summary-value">{{ historyData.stop_duration || '0:00' }}</div>
+                       <img :src="ParkingIcon" style="width: 30px; height: 30px; margin-top: 12px;" />
+                       <div class="summary-value">{{ historyData.stop_duration || '0:00' }}</div>
                       <div class="summary-label">À l'arrêt</div>
                     </div>
                   </div>
@@ -278,6 +278,10 @@
 </template>
 
 <script setup lang="ts">
+import ParkingIcon from '@/assets/icons/Parking_icon.png?url';
+import FuelPumpIcon from '@/assets/icons/fuel-pump.png?url';
+import DistanceIcon from '@/assets/icons/distance.png?url';
+
 import {computed, onMounted, ref} from 'vue';
 import {
   IonButton,

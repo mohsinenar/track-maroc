@@ -5,7 +5,7 @@
         <ion-buttons slot="start">
           <ion-back-button default-href="/map"></ion-back-button>
         </ion-buttons>
-        <ion-title size="small">{{ carName }}</ion-title>
+        <ion-title size="small">{{ carName }} /// zoom:{{ zoom }}</ion-title>
       </ion-toolbar>
     </ion-header>
     <ion-content :fullscreen="true">
@@ -88,7 +88,7 @@ const carId = computed(() => route.params.carId ? parseInt(route.params.carId as
 
 const map = ref(null);
 const carMarker = ref(null);
-const zoom = ref(18); // Default zoom level
+const zoom = ref(15); // Default zoom level
 const isModalOpen = ref(false);
 const animationId = ref(null);
 const animationState = ref({

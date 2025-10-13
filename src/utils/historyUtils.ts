@@ -3,7 +3,7 @@ import {authService} from '@/services/authService';
 import {format} from 'date-fns';
 
 export async function fetchHistoryUtil(car: { id: string | number }, date: string) {
-  var yesterday = new Date();
+  let yesterday = new Date();
   yesterday.setDate(yesterday.getDate() - 1);
   const token = await authService.getToken();
   if (!token) throw new Error('Authentication required');

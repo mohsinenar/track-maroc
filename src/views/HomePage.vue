@@ -42,7 +42,7 @@
             <div class="status-ui-card parking" @click="goTo('/list', { statusFilter: 'ack' })">
               <div class="status-card-content">
                 <div class="status-icon-circle parking">
-                  <ion-icon :icon="pauseCircleOutline"/>
+                  <img :src="ParkingIcon" alt="Parking Icon"/>
                 </div>
                 <div class="status-text">
                   <div class="status-count">{{ ackCount }}</div>
@@ -157,6 +157,7 @@ import {
 import {useCarStore} from '@/stores/carStore';
 import {computed} from 'vue';
 import {useRouter} from 'vue-router';
+import ParkingIcon from '@/assets/icons/Parking_icon.png?url';
 
 const carStore = useCarStore();
 const router = useRouter();
@@ -210,7 +211,6 @@ function contactSupport() {
   justify-content: center;
   position: relative;
   font-size: 1.5em; /* Reduced from 1.7em */
-  background: #2a2a2a;
 }
 
 .status-icon-circle.total {
@@ -221,11 +221,6 @@ function contactSupport() {
 .status-icon-circle.marche {
   background: rgba(45, 211, 111, 0.2);
   color: #2dd36f;
-}
-
-.status-icon-circle.parking {
-  background: rgba(255, 196, 9, 0.2);
-  color: #ffc409;
 }
 
 .status-icon-circle.stop {

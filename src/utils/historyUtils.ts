@@ -49,13 +49,12 @@ export function _computeFuel(historyData: any,attribute:string) {
         return 0;
     };
     const fuelDifference = getFuel(last_array_result) - getFuel(first_array_result);
-    console.log('Fuel difference:', fuelDifference);
     return Math.round(fuelDifference * 0.1);
 }
 
 export function computeFuel(historyData: any) {
   if (!historyData?.items?.length) return 0;
-  const io_107 = _computeFuel(historyData,'io107');
-  if(io_107!==0) return io_107;
-    return _computeFuel(historyData, 'io83');
+    const io83 = _computeFuel(historyData,'io83');
+    return io83 || _computeFuel(historyData, 'io107') || 0;
+
 }

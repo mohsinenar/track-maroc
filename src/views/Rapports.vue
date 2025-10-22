@@ -208,7 +208,7 @@
 
                     <div class="summary-tile">
                        <img :src="DistanceIcon" style="width: 30px; height: 30px; margin-top: 12px;" />
-                      <div class="summary-value">{{ historyData.distance_sum || '0' }} <span>km</span></div>
+                      <div class="summary-value">{{ historyData.distance_sum || '0' }} </div>
                       <div class="summary-label">Distance</div>
                     </div>
                   </div>
@@ -324,14 +324,11 @@ import {
   carSportOutline,
   closeOutline,
   hourglassOutline,
-  navigateOutline,
-  pauseOutline,
   searchOutline,
   speedometerOutline,
   timeOutline,
   timeSharp,
-  todayOutline,
-  waterOutline
+  todayOutline
 } from 'ionicons/icons';
 import {useCarStore} from '@/stores/carStore';
 import {format} from 'date-fns';
@@ -339,6 +336,7 @@ import HistoryItem from '@/components/history/HistoryItem.vue';
 import HistoryEventModal from '@/components/history/HistoryEventModal.vue';
 import {computeFuel, fetchHistoryUtil} from '@/utils/historyUtils';
 import FullHistoryMap from '@/components/FullHistoryMap.vue';
+
 const content = ref(null);
 const carStore = useCarStore();
 const cars = computed(() => {
@@ -443,8 +441,14 @@ const fetchHistory = async () => {
   historyData.value = null;
   try {
     const car = cars.value.find((c: any) => c.id === selectedDeviceId.value);
-    const data = await fetchHistoryUtil(car, fromDate.value);
-    historyData.value = data;
+    const history_args = {
+      car,
+      from_date:fromDate.value,
+      from_time:fromTime.value,
+      to_date:toDate.value,
+      to_time:toTime.value
+    };
+    historyData.value = await fetchHistoryUtil(history_args);
     
     // Show results in modal
     showResultsModal.value = true;

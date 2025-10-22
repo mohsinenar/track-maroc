@@ -51,7 +51,7 @@
           <ion-icon :icon="waterOutline" slot="start" color="success"></ion-icon>
           <ion-label>
             <ion-note>Consommation :</ion-note>
-            <p><strong>{{ computeFuel(historyData) }} L</strong></p>
+            <p><strong>{{ computedFuel }} L</strong></p>
           </ion-label>
         </ion-item>
         <ion-item-divider>
@@ -123,7 +123,7 @@ import {
 import {useRouter} from 'vue-router';
 import {computeFuel, fetchHistoryUtil} from '@/utils/historyUtils';
 import {format} from 'date-fns';
-import {ref, watch, onUnmounted} from 'vue';
+import {computed, ref, watch} from 'vue';
 
 const props = defineProps({
   isOpen: {
@@ -153,6 +153,11 @@ const getStatusLabel = (status: string) => {
   if (status === 'ack') return 'En parking';
   return status;
 };
+
+const computedFuel = computed(()=>{
+  if (!historyData.value) return 0;
+  return computeFuel(historyData.value);
+})
 
 const getStatusIcon = (status: string) => {
   if (status === 'online') return carSportOutline;
@@ -213,13 +218,24 @@ watch(
     () => props.isOpen,
     async (isOpen) => {
       if (isOpen && props.car && props.car.id) {
-        const today = format(new Date(), 'yyyy-MM-dd');
+        const from_date = format(new Date(), 'yyyy-MM-dd');
+        const from_time = '00:00';
+        const to_date = format(new Date(), 'yyyy-MM-dd');
+        const to_time = '23:59';
+        const history_args = {
+          car: props.car,
+          from_date,
+          from_time,
+          to_date,
+          to_time
+        };
+        let yesterday = new Date();
+        yesterday.setDate(yesterday.getDate() - 1);
+        historyData.value = null;
         loading.value = true;
         error.value = '';
-        historyData.value = null;
         try {
-          const data = await fetchHistoryUtil(props.car, today);
-          historyData.value = data;
+          historyData.value = await fetchHistoryUtil(history_args);
         } catch (e: any) {
           error.value = e.message || 'Failed to fetch history';
         } finally {

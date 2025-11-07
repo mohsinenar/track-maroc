@@ -57,6 +57,12 @@ const routes: Array<RouteRecordRaw> = [
     meta: { requiresAuth: true }
   },
   {
+    path: '/alerts-config',
+    name: 'AlertsConfig',
+    component: () => import('../views/AlertsConfig.vue'),
+    meta: { requiresAuth: true }
+  },
+  {
     path: '/events',
     name: 'Events',
     component: () => import('../views/Events.vue'),

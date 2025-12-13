@@ -345,7 +345,7 @@ const fetchHistory = async () => {
       showPlayerModal.value = true;
     }
   } catch (err: any) {
-    error.value = err.message || 'Failed to load history data';
+    error.value = err.message || 'Échec du chargement de l\'historique';
   } finally {
     loading.value = false;
   }

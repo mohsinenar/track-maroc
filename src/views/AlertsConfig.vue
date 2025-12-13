@@ -7,6 +7,9 @@
         </ion-buttons>
         <ion-title size="small">Configuration des alertes</ion-title>
         <ion-buttons slot="end">
+          <ion-button @click="openAlertSettings(null)" :disabled="alertStore.loading">
+            <ion-icon :icon="addOutline"></ion-icon>
+          </ion-button>
           <ion-button @click="refreshAlerts" :disabled="alertStore.loading">
             <ion-icon :icon="refreshOutline"></ion-icon>
           </ion-button>
@@ -41,33 +44,32 @@
 
       <!-- Alerts list -->
       <ion-list v-else lines="full">
-        <ion-item
-            v-for="alert in alertStore.alerts"
-            :key="alert.id"
-            @click="openAlertSettings(alert)"
-        >
+        <ion-item v-for="alert in alertStore.alerts" :key="alert.id">
           <ion-icon
             :icon="notificationsOutline"
             slot="start"
             color="primary"
           ></ion-icon>
-          <ion-label>
+          <ion-label @click="openAlertSettings(alert)" class="clickable-label">
             <h2>{{ alert.name }}</h2>
-            <p class="alert-detail">
-              {{ getAlertTypeLabel(alert.type || 'custom') }}
-              <span v-if="alert.overspeed_speed"> - Limite: {{ alert.overspeed_speed }} km/h</span>
-              <span v-if="alert.devices && alert.devices.length > 0"> - {{ alert.devices.length }} véhicule(s)</span>
-            </p>
-            <p v-if="alert.email || alert.mobile_phone" class="notification-indicators">
-              <ion-icon v-if="alert.email" :icon="mailOutline" color="primary" size="small"></ion-icon>
-              <ion-icon v-if="alert.mobile_phone" :icon="chatbubbleOutline" color="secondary" size="small"></ion-icon>
-            </p>
           </ion-label>
-          <ion-icon
-            :icon="settingsOutline"
+          <ion-button 
+            @click="deleteAlert(alert)" 
+            fill="clear" 
+            color="danger" 
             slot="end"
-            color="medium"
-          ></ion-icon>
+            :disabled="alertStore.loading"
+          >
+            <ion-icon :icon="trashOutline" slot="icon-only"></ion-icon>
+          </ion-button>
+          <ion-button 
+            @click="openAlertSettings(alert)" 
+            fill="clear" 
+            color="medium" 
+            slot="end"
+          >
+            <ion-icon :icon="settingsOutline" slot="icon-only"></ion-icon>
+          </ion-button>
         </ion-item>
 
         <!-- No alerts message -->
@@ -114,12 +116,18 @@ import {
   notificationsOffOutline, 
   notificationsOutline,
   refreshOutline,
-  settingsOutline
+  settingsOutline,
+  trashOutline
 } from 'ionicons/icons';
+import { addOutline } from 'ionicons/icons';
 import { useAlertStore, type Alert } from '@/stores/alertStore';
 import AlertSettingsModal from '@/components/AlertSettingsModal.vue';
+import { apiClient } from '@/services/apiClient';
+import { authService } from '@/services/authService';
+import { useCarStore } from '@/stores/carStore';
 
 const alertStore = useAlertStore();
+const carStore = useCarStore();
 
 // Modal state
 const isModalOpen = ref(false);
@@ -135,7 +143,7 @@ const alertTypeLabels: { [key: string]: string } = {
   'stop_duration': 'Arrêt prolongé',
   'move_duration': 'Mouvement prolongé',
   'idle_duration': 'Ralenti prolongé',
-  'ignition_on': 'Contact mis',
+  'ignition_on': 'Démarrage véhicule',
   'ignition_off': 'Contact coupé',
   'fuel_drop': 'Chute de carburant',
   'maintenance': 'Maintenance',
@@ -147,7 +155,7 @@ const getAlertTypeLabel = (type: string): string => {
 };
 
 // Modal functions
-const openAlertSettings = (alert: Alert) => {
+const openAlertSettings = (alert: Alert | null = null) => {
   selectedAlert.value = alert;
   isModalOpen.value = true;
 };
@@ -155,10 +163,83 @@ const openAlertSettings = (alert: Alert) => {
 const closeAlertSettings = () => {
   isModalOpen.value = false;
   selectedAlert.value = null;
+  // Refresh alerts list to reflect any changes (edit)
+  alertStore.fetchAlerts();
+};
+
+// Map device IDs to friendly labels using carStore
+const getDeviceLabels = (devices: number[] | undefined) => {
+  if (!devices || devices.length === 0) return [];
+  const flattened = (carStore.groups?.flatMap((g: any) => g.items || []) || []).map((c: any) => ({...c, id: Number(c.id)}));
+  return devices.map((d: any) => {
+    const id = typeof d === 'object' ? (d.id ?? d.device_id ?? (d.pivot && d.pivot.device_id)) : d;
+    const car = flattened.find(c => c.id === Number(id));
+    if (car) return `${car.name}${car.plate_number ? ' (' + car.plate_number + ')' : ''}`;
+    return `ID: ${id}`;
+  });
 };
 
 const refreshAlerts = async () => {
   await alertStore.fetchAlerts();
+};
+
+// Helper function to decode HTML entities and extract error message
+const getErrorMessage = (error: any, defaultMessage: string): string => {
+  let errorMessage = defaultMessage;
+  
+  if (error?.message) {
+    errorMessage = error.message;
+  } else if (error?.data?.message) {
+    errorMessage = error.data.message;
+  } else if (error?.response?.data?.message) {
+    errorMessage = error.response.data.message;
+  }
+  
+  // Decode HTML entities
+  return errorMessage
+    .replace(/&#39;/g, "'")
+    .replace(/&quot;/g, '"')
+    .replace(/&amp;/g, '&')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>');
+};
+
+// Delete alert function
+const deleteAlert = async (alert: Alert) => {
+  // Show confirmation dialog
+  const confirmed = confirm(`Êtes-vous sûr de vouloir supprimer l'alerte "${alert.name}" ?`);
+  if (!confirmed) return;
+  
+  try {
+    const token = await authService.getToken();
+    if (!token) {
+      throw new Error('Authentification requise');
+    }
+
+    // Call destroy alert API
+    const response = await apiClient.get('/destroy_alert', {
+      params: {
+        user_api_hash: token,
+        alert_id: alert.id
+      }
+    });
+    
+    // Check if the API response indicates success
+    if (response && response.status === 0) {
+      // API returned an error status
+      const errorMessage = getErrorMessage(response, 'Échec de la suppression de l\'alerte. Veuillez réessayer.');
+      window.alert(errorMessage);
+      return;
+    }
+    
+    // Refresh alerts list to reflect the deletion
+    await alertStore.fetchAlerts();
+    
+  } catch (error: any) {
+    console.error('Échec de la suppression de l\'alerte:', error);
+    const errorMessage = getErrorMessage(error, 'Échec de la suppression de l\'alerte. Veuillez réessayer.');
+    window.alert(errorMessage);
+  }
 };
 
 // Handle pull-to-refresh
@@ -169,6 +250,7 @@ const handleRefresh = async (event: any) => {
 
 onMounted(() => {
   alertStore.fetchAlerts();
+  if (!carStore.groups?.length) carStore.fetchCars();
 });
 </script>
 
@@ -218,5 +300,9 @@ onMounted(() => {
   padding: 24px;
   gap: 12px;
   text-align: center;
+}
+
+.clickable-label {
+  cursor: pointer;
 }
 </style>

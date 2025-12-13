@@ -7,6 +7,7 @@ export const useCarStore = defineStore('carStore', {
         groups: [],
         loading: false,
         error: ''
+        ,fetched: false
     }),
 
     getters: {
@@ -21,7 +22,7 @@ export const useCarStore = defineStore('carStore', {
             try {
                 const token = await authService.getToken();
                 if (!token) {
-                    this.error = 'Authentication required';
+                    this.error = 'Authentification requise';
                     this.loading = false;
                     return;
                 }
@@ -48,10 +49,11 @@ export const useCarStore = defineStore('carStore', {
                     this.groups = [];
                 }
             } catch (err: any) {
-                this.error = err.message || 'Failed to load cars';
+                this.error = err.message || 'Échec du chargement des véhicules';
                 this.groups = [];
             } finally {
                 this.loading = false;
+                this.fetched = true;
             }
         }
     }

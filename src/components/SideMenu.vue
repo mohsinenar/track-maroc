@@ -83,7 +83,7 @@ const menuItems = [
   { title: 'Historique', path: '/history', icon: timeSharp },
   { title: 'Commandes', path: '/commands', icon: codeSharp },
   { title: 'Abonnements', path: '/subscriptions', icon: syncCircleSharp },
-  { title: 'Alertes', path: '/alerts-config', icon: notificationsSharp },
+  { title: 'Paramètres des alertes', path: '/alerts-config', icon: notificationsSharp },
 ];
 
 const isActive = (path: string) => {

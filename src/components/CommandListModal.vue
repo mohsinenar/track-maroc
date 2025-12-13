@@ -86,7 +86,7 @@ const sendCommand = (command: string) => {
   // open sms app with command to the device
   const commandText = COMMAND_TO_TYPES[deviceModel.value]?.[command];
   if (!commandText) {
-    console.error(`Command text for ${command} not found for device model ${deviceModel.value}`);
+    console.error(`Texte de commande pour ${command} introuvable pour le modèle d'appareil ${deviceModel.value}`);
     return;
   }
   window.open(`sms:${simNumber.value}?body=${commandText}`, '_blank');

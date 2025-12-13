@@ -18,7 +18,7 @@ export default async function initializePush(router: any) {
     if (result.receive === 'granted') {
       PushNotifications.register();
     } else {
-      console.error('Push notification permission not granted');
+      console.error('Autorisation des notifications push non accordée');
     }
   });
 
@@ -39,10 +39,10 @@ export default async function initializePush(router: any) {
           const emailTokenRes = await fetch(emailTokenUrl);
           console.log('Email token registration success:', await emailTokenRes.text());
         } catch (emailErr) {
-          console.error('Failed to register email token:', emailErr);
+          console.error('Échec de l\'enregistrement du jeton e-mail :', emailErr);
         }
       } catch (err) {
-        console.error('Failed to send FCM token to backend', err);
+        console.error('Échec de l\'envoi du token FCM au backend', err);
       }
     }
   );
@@ -50,7 +50,7 @@ export default async function initializePush(router: any) {
   // On registration error
  await PushNotifications.addListener('registrationError',
     (error: any) => {
-      console.error('Registration error: ', error);
+      console.error('Erreur d\'enregistrement : ', error);
     }
   );
 

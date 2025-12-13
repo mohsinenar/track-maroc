@@ -42,7 +42,7 @@ export const useEventStore = defineStore('eventStore', {
             try {
                 const token = await authService.getToken();
                 if (!token) {
-                    this.error = 'Authentication required';
+                    this.error = 'Authentification requise';
                     this.loading = false;
                     return;
                 }
@@ -51,7 +51,7 @@ export const useEventStore = defineStore('eventStore', {
                 });
                 this.events = response.items.data || [];
             } catch (err: any) {
-                this.error = err.message || 'Failed to load events';
+                this.error = err.message || 'Échec du chargement des événements';
                 this.events = [];
             } finally {
                 this.loading = false;

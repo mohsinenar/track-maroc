@@ -133,7 +133,7 @@ const getProgressValue = (device_data) => {
     
     return Math.max(0, Math.min(1, progress));
   } catch (e) {
-    console.error("Error calculating progress:", e);
+    console.error("Erreur lors du calcul de la progression:", e);
     return 0;
   }
 };

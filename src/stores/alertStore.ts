@@ -2,6 +2,27 @@ import {defineStore} from 'pinia';
 import {authService} from '@/services/authService';
 import {apiClient} from '@/services/apiClient';
 
+// Helper function to decode HTML entities and extract error message
+const getErrorMessage = (error: any, defaultMessage: string): string => {
+  let errorMessage = defaultMessage;
+  
+  if (error?.message) {
+    errorMessage = error.message;
+  } else if (error?.data?.message) {
+    errorMessage = error.data.message;
+  } else if (error?.response?.data?.message) {
+    errorMessage = error.response.data.message;
+  }
+  
+  // Decode HTML entities
+  return errorMessage
+    .replace(/&#39;/g, "'")
+    .replace(/&quot;/g, '"')
+    .replace(/&amp;/g, '&')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>');
+};
+
 export interface Alert {
   id: number;
   user_id: number;
@@ -51,7 +72,7 @@ export const useAlertStore = defineStore('alertStore', {
             try {
                 const token = await authService.getToken();
                 if (!token) {
-                    this.error = 'Authentication required';
+                    this.error = 'Authentification requise';
                     this.loading = false;
                     return;
                 }
@@ -62,11 +83,15 @@ export const useAlertStore = defineStore('alertStore', {
 
                 if (response && response.status === 1 && response.items && response.items.alerts) {
                     this.alerts = response.items.alerts;
+                } else if (response && response.status === 0) {
+                    // API returned an error status
+                    this.error = getErrorMessage(response, 'Échec du chargement des alertes');
+                    this.alerts = [];
                 } else {
                     this.alerts = [];
                 }
             } catch (err: any) {
-                this.error = err.message || 'Failed to load alerts';
+                this.error = getErrorMessage(err, 'Échec du chargement des alertes');
                 this.alerts = [];
             } finally {
                 this.loading = false;
@@ -83,7 +108,7 @@ export const useAlertStore = defineStore('alertStore', {
             try {
                 const token = await authService.getToken();
                 if (!token) {
-                    this.error = 'Authentication required';
+                    this.error = 'Authentification requise';
                     return;
                 }
 
@@ -91,7 +116,7 @@ export const useAlertStore = defineStore('alertStore', {
                 alert.active = newStatus;
 
                 // Call API to update on server
-                await apiClient.get('/change_active_alert', {
+                const response = await apiClient.get('/change_active_alert', {
                     params: {
                         user_api_hash: token,
                         id: alertId,
@@ -99,10 +124,18 @@ export const useAlertStore = defineStore('alertStore', {
                     }
                 });
 
+                // Check if the API response indicates an error
+                if (response && response.status === 0) {
+                    // API returned an error status, revert the change
+                    alert.active = originalStatus;
+                    this.error = getErrorMessage(response, 'Échec de la mise à jour du statut de l\'alerte');
+                    return;
+                }
+
             } catch (err: any) {
                 // Revert the change if API call failed
                 alert.active = originalStatus;
-                this.error = err.message || 'Failed to update alert status';
+                this.error = getErrorMessage(err, 'Échec de la mise à jour du statut de l\'alerte');
             }
         }
     }

@@ -5,7 +5,7 @@ import {format} from 'date-fns';
 export async function fetchHistoryUtil(args) {
   const token = await authService.getToken();
   console.trace(fetchHistoryUtil)
-  if (!token) throw new Error('Authentication required');
+    if (!token) throw new Error('Authentification requise');
   const params = {
     device_id: args.car.id,
     from_date: args.from_date,

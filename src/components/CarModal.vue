@@ -237,7 +237,7 @@ watch(
         try {
           historyData.value = await fetchHistoryUtil(history_args);
         } catch (e: any) {
-          error.value = e.message || 'Failed to fetch history';
+          error.value = e.message || 'Échec de la récupération de l\'historique';
         } finally {
           loading.value = false;
         }

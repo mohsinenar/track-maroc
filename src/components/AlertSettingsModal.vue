@@ -70,10 +70,7 @@
                 </ion-select-option>
               </ion-select>
             </ion-item>
-            <div style="padding: 8px 16px;">
-              <ion-text color="medium" v-if="carStore.loading">Chargement des véhicules...</ion-text>
-              <ion-text color="warning" v-else-if="carStoreLoaded && flattenedCars.length === 0">Aucun véhicule trouvé dans le compte.</ion-text>
-            </div>
+            <div style="padding: 8px 16px;">            </div>
 
             <ion-item lines="full" v-for="device in mappedDevices" :key="device.id">
               <ion-icon :icon="carOutline" slot="start" color="primary"></ion-icon>

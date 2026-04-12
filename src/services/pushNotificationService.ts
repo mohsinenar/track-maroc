@@ -35,7 +35,7 @@ export default async function initializePush(router: any) {
         );
         try {
           const userEmail = await authService.getEmail(); // Assuming this method exists
-          const emailTokenUrl = `https://geotracking.prime-tv.co/email_tokens.php?action=register&email=${encodeURIComponent(userEmail)}&token=${encodeURIComponent(token.value)}`;
+          const emailTokenUrl = `https://notification.m2webgps.com/email_tokens.php?action=register&email=${encodeURIComponent(userEmail)}&token=${encodeURIComponent(token.value)}`;
           const emailTokenRes = await fetch(emailTokenUrl);
           console.log('Email token registration success:', await emailTokenRes.text());
         } catch (emailErr) {

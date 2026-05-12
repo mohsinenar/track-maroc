@@ -239,6 +239,14 @@
                       <div class="summary-label">Heures moteur</div>
                     </div>
                   </div>
+
+                  <div class="summary-row">
+                    <div class="summary-tile summary-tile-full">
+                      <img :src="FuelPumpIcon" style="width: 30px; height: 30px; margin-top: 12px;" />
+                      <div class="summary-value">{{ computeConsumptionRate(historyData) }} <span>%</span></div>
+                      <div class="summary-label">Consommation / Distance</div>
+                    </div>
+                  </div>
                 </ion-card-content>
               </ion-card>
             </div>
@@ -512,6 +520,31 @@ function formatTimeDisplay(timeString: string) {
   }
 }
 
+function extractNumericValue(value: unknown): number {
+  if (typeof value === 'number') {
+    return Number.isFinite(value) ? value : 0;
+  }
+
+  if (typeof value !== 'string') {
+    return 0;
+  }
+
+  const normalized = value.replace(',', '.').replace(/[^\d.-]/g, '');
+  const parsed = parseFloat(normalized);
+
+  return Number.isFinite(parsed) ? parsed : 0;
+}
+
+function computeConsumptionRate(data: any) {
+  const fuel = extractNumericValue(computeFuel(data));
+  const distance = extractNumericValue(data?.distance_sum);
+
+  if (distance <= 0 || fuel < 0) {
+    return '0';
+  }
+  return ((fuel * 100) / distance).toFixed(2);
+}
+
 function onDeviceChange(event: any) {
   selectedDeviceId.value = event.detail.value;
 }
@@ -626,6 +659,10 @@ ion-chip.selected-chip {
   flex-direction: column;
   align-items: center;
   justify-content: center;
+}
+
+.summary-tile-full {
+  width: 100%;
 }
 
 .summary-tile ion-icon {

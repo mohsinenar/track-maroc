@@ -18,6 +18,11 @@
               </ion-item>
 
               <ion-item lines="full" class="custom-input">
+                <ion-label position="stacked">Serveur (IP ou domaine)</ion-label>
+                <ion-input fill="outline" v-model="server" placeholder="trackmaroc.com" required></ion-input>
+              </ion-item>
+
+              <ion-item lines="full" class="custom-input">
                 <ion-label position="stacked">Mot de passe</ion-label>
                 <ion-input fill="outline" v-model="password" type="password" required autocomplete="current-password"></ion-input>
               </ion-item>
@@ -67,6 +72,7 @@ import ParkingIcon from '@/assets/icons/geotrack-logo.png?url';
 
 const email = ref('');
 const password = ref('');
+const server = ref('trackmaroc.com');
 const error = ref('');
 const isLoading = ref(false);
 const ionRouter = useIonRouter();
@@ -86,6 +92,7 @@ const handleLogin = async () => {
   isLoading.value = true;
 
   try {
+    await authService.setServerUrl(server.value);
     const user = await authService.login({
       email: email.value,
       password: password.value

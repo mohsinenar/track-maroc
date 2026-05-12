@@ -1,10 +1,16 @@
 import {CapacitorHttp} from '@capacitor/core';
+import {Preferences} from '@capacitor/preferences';
 
-const BASE_URL = 'http://trackmaroc.com/api';
+async function getBaseUrl(): Promise<string> {
+  const { value } = await Preferences.get({ key: 'server_url' });
+  const server = value || 'trackmaroc.com';
+  return `http://${server}/api`;
+}
 
 export const apiClient = {
   async get(path: string, options: { params?: any } = {}) {
-    const url = `${BASE_URL}${path}`;
+    const baseUrl = await getBaseUrl();
+    const url = `${baseUrl}${path}`;
     const response = await CapacitorHttp.get({
       url,
       params: options.params || {},
@@ -16,7 +22,8 @@ export const apiClient = {
   },
 
   async post(path: string, data: any) {
-    const url = `${BASE_URL}${path}`;
+    const baseUrl = await getBaseUrl();
+    const url = `${baseUrl}${path}`;
     const response = await CapacitorHttp.post({
       url,
       data,

@@ -65,5 +65,17 @@ export const authService = {
 
   async logout(): Promise<void> {
     await Preferences.remove({ key: AUTH_TOKEN_KEY });
+  },
+
+  async getServerUrl(): Promise<string | null> {
+    const { value } = await Preferences.get({ key: 'server_url' });
+    return value || null;
+  },
+
+  async setServerUrl(url: string): Promise<void> {
+    await Preferences.set({
+      key: 'server_url',
+      value: url,
+    });
   }
 };

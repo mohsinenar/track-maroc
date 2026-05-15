@@ -28,7 +28,7 @@ export const authService = {
         await this.setEmail(credentials.email);
         return { token: data.token };
       } else {
-        throw new Error('No authentication token in response');
+        throw new Error(data.message || 'No authentication token in response');
       }
     } catch (error: any) {
       throw new Error(error.message || 'Login failed');

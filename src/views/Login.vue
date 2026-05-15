@@ -1,91 +1,71 @@
 <template>
-  <ion-page>
-    <ion-content class="ion-padding">
-      <div class="login-container">
-        <div class="logo-container">
-          <img :src="ParkingIcon" alt="Logo" class="app-logo" />
-        </div>
-        
-        <h1 class="welcome-text">Bienvenue</h1>
-        <p class="subtitle">Connectez-vous pour accéder à votre compte</p>
-        
-        <ion-card class="login-card">
-          <ion-card-content>
-            <form @submit.prevent="handleLogin">
-              <ion-item lines="full" class="custom-input">
-                <ion-label position="stacked">Adresse email</ion-label>
-                <ion-input fill="outline" v-model="email" type="email" required autocomplete="email"></ion-input>
-              </ion-item>
-
-              <ion-item lines="full" class="custom-input">
-                <ion-label position="stacked">Serveur (IP ou domaine)</ion-label>
-                <ion-input fill="outline" v-model="server" placeholder="trackmaroc.com" required></ion-input>
-              </ion-item>
-
-              <ion-item lines="full" class="custom-input">
-                <ion-label position="stacked">Mot de passe</ion-label>
-                <ion-input fill="outline" v-model="password" type="password" required autocomplete="current-password"></ion-input>
-              </ion-item>
-              
-
-
-              <ion-button type="submit" expand="block" class="login-button" :disabled="isLoading">
-                <ion-spinner v-if="isLoading" name="crescent"></ion-spinner>
-                <span v-else>Se connecter</span>
-              </ion-button>
-            </form>
-
-            <ion-text color="danger" v-if="error">
-              <p class="error-message">{{ error }}</p>
-            </ion-text>
-          </ion-card-content>
-        </ion-card>
-        
-        <div class="version-info">
-          <ion-text color="medium">v1.0.0</ion-text>
-        </div>
+  <div class="login-page">
+    <div class="login-card">
+      <div class="brand">
+        <img :src="ParkingIcon" alt="Track Maroc logo" class="app-logo" />
+        <h1>Bienvenue</h1>
       </div>
-    </ion-content>
-  </ion-page>
+
+      <p class="subtitle">Connectez-vous pour accéder à votre compte</p>
+
+      <form @submit.prevent="handleLogin" class="login-form">
+        <label class="field">
+          <span>Serveur (IP ou domaine)</span>
+          <input
+            v-model="server"
+            type="text"
+            placeholder="trackmaroc.com"
+            required
+          />
+        </label>
+
+        <label class="field">
+          <span>Adresse email</span>
+          <input
+            v-model="email"
+            type="email"
+            placeholder="email@exemple.com"
+            autocomplete="email"
+            required
+          />
+        </label>
+
+        <label class="field">
+          <span>Mot de passe</span>
+          <input
+            v-model="password"
+            type="password"
+            placeholder="Mot de passe"
+            autocomplete="current-password"
+            required
+          />
+        </label>
+
+        <button class="login-button" type="submit" :disabled="isLoading">
+          {{ isLoading ? 'Connexion...' : 'Se connecter' }}
+        </button>
+
+        <p class="error-message" v-if="error">{{ error }}</p>
+      </form>
+
+      <p class="version-info">v1.0.0</p>
+    </div>
+  </div>
 </template>
 
 <script setup lang="ts">
-import {ref} from 'vue';
-import {
-  IonButton,
-  IonCard,
-  IonCardContent,
-  IonContent,
-  IonInput,
-  IonItem,
-  IonLabel,
-  IonPage,
-  IonSpinner,
-  IonText,
-  toastController,
-  useIonRouter
-} from '@ionic/vue';
-import {authService} from '@/services/authService';
+import { ref } from 'vue';
+import { useRouter } from 'vue-router';
+import { authService } from '@/services/authService';
 import initializePush from '@/services/pushNotificationService';
 import ParkingIcon from '@/assets/icons/geotrack-logo.png?url';
-
 
 const email = ref('');
 const password = ref('');
 const server = ref('trackmaroc.com');
 const error = ref('');
 const isLoading = ref(false);
-const ionRouter = useIonRouter();
-
-const presentToast = async (message: string, color: string = 'danger') => {
-  const toast = await toastController.create({
-    message: message,
-    duration: 3000,
-    position: 'bottom',
-    color: color
-  });
-  await toast.present();
-};
+const router = useRouter();
 
 const handleLogin = async () => {
   error.value = '';
@@ -93,124 +73,181 @@ const handleLogin = async () => {
 
   try {
     await authService.setServerUrl(server.value);
-    const user = await authService.login({
+    await authService.login({
       email: email.value,
       password: password.value
     });
-    await initializePush(ionRouter);
-    
-    // Show success toast before navigation
-    await presentToast('Connexion réussie', 'success');
-    ionRouter.push('/home');
+
+    await initializePush(router);
+    router.push('/home');
   } catch (err: any) {
-    error.value = err.message || 'La connexion a échoué. Veuillez vérifier vos identifiants.';
-    await presentToast(error.value);
+    error.value = err?.message || 'La connexion a échoué. Veuillez vérifier vos identifiants.';
   } finally {
     isLoading.value = false;
   }
 };
-
-
 </script>
 
 <style scoped>
-.login-container {
-  height: 100%;
+.login-page {
+  min-height: 100vh;
   display: flex;
-  flex-direction: column;
+  align-items: center;
   justify-content: center;
-  padding: 0 24px;
-  max-width: 420px;
-  margin: 0 auto;
+  padding: 24px;
+  background: radial-gradient(circle at top, rgba(2, 81, 137, 0.16), transparent 40%),
+    linear-gradient(180deg, #eef6fb 0%, #f8fbff 100%);
 }
 
-.logo-container {
+.login-card {
+  width: 100%;
+  max-width: 420px;
+  background: #ffffff;
+  border-radius: 24px;
+  padding: 1px 10px;
+  box-shadow: 0 24px 80px rgba(14, 54, 96, 0.12);
+  border: 1px solid rgba(15, 84, 166, 0.08);
+}
+
+.brand {
   display: flex;
-  justify-content: center;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
   margin-bottom: 24px;
 }
 
 .app-logo {
-  width: 120px;
+  width: 110px;
   height: auto;
-  animation: fadeIn 1s ease-in-out;
+  animation: fadeIn 0.9s ease-in-out;
 }
 
-.welcome-text {
-  font-size: 28px;
+.brand h1 {
+  font-size: 1.95rem;
   font-weight: 700;
-  margin-bottom: 8px;
+  margin: 0;
+  color: #072a4c;
   text-align: center;
-  color: var(--ion-color-dark);
 }
 
 .subtitle {
   text-align: center;
-  color: var(--ion-color-medium);
-  margin-bottom: 32px;
-  font-size: 16px;
+  color: #5e6d82;
+  margin-bottom: 30px;
+  line-height: 1.55;
 }
 
-.login-card {
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
-  border-radius: 16px;
-  margin: 0;
+.login-form {
+  display: grid;
+  gap: 18px;
 }
 
-.custom-input {
-  --padding-start: 0;
-  --border-color: transparent;
-  --highlight-color: var(--ion-color-primary);
-  margin-bottom: 16px;
+.field {
+  display: grid;
+  gap: 10px;
+  font-size: 0.95rem;
+  color: #33475b;
 }
 
-.remember-forgot {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 24px;
-  font-size: 14px;
+.field span {
+  font-weight: 600;
 }
 
-.forgot-password {
-  cursor: pointer;
+.field input {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 14px;
+  border: 1px solid #d9dde3;
+  border-radius: 14px;
+  background: #f9fbfd;
+  color: #142837;
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.field input:focus {
+  border-color: #1474ff;
+  box-shadow: 0 0 0 4px rgba(20, 116, 255, 0.12);
+  background: #ffffff;
 }
 
 .login-button {
-  --border-radius: 10px;
-  height: 48px;
-  font-weight: 600;
-  margin-top: 8px;
-  --box-shadow: 0 4px 12px rgba(var(--ion-color-primary-rgb), 0.35);
+  width: 100%;
+  min-height: 52px;
+  border: none;
+  border-radius: 14px;
+  background: #1474ff;
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.login-button:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 16px 30px rgba(20, 116, 255, 0.2);
+}
+
+.login-button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
 }
 
 .error-message {
+  margin: 0;
+  color: #d64550;
+  font-size: 0.95rem;
   text-align: center;
-  font-size: 14px;
-  margin-top: 16px;
 }
 
 .version-info {
+  margin-top: 24px;
   text-align: center;
-  margin-top: 32px;
-  font-size: 12px;
+  color: #8f9aac;
+  font-size: 0.85rem;
 }
 
 @keyframes fadeIn {
-  0% {
+  from {
     opacity: 0;
-    transform: translateY(-10px);
+    transform: translateY(-12px);
   }
-  100% {
+  to {
     opacity: 1;
     transform: translateY(0);
   }
 }
 
-/* Dark mode adjustments */
 @media (prefers-color-scheme: dark) {
+  .login-page {
+    background: #071923;
+  }
+
   .login-card {
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    background: #0f1e33;
+    border-color: rgba(255, 255, 255, 0.08);
+    box-shadow: 0 24px 80px rgba(0, 0, 0, 0.35);
+  }
+
+  .brand h1,
+  .field span,
+  .subtitle,
+  .field input,
+  .version-info {
+    color: #e6f1ff;
+  }
+
+  .field input {
+    background: #122239;
+    border-color: #22304b;
+    color: #e8f4ff;
+  }
+
+  .login-button {
+    background: #3c82ff;
   }
 }
 </style>

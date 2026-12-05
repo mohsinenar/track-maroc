@@ -8,6 +8,25 @@
   "client": [
     {
       "client_info": {
+        "mobilesdk_app_id": "1:507735092232:android:e92e371ea95b668bb8b5bd",
+        "android_client_info": {
+          "package_name": "com.track.maroc.mobile"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBj_erklS-rNuB2sfJiDbMs_9Gji9P2_K8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
         "mobilesdk_app_id": "1:507735092232:android:2f438d6e1d266dceb8b5bd",
         "android_client_info": {
           "package_name": "com.trackmaroc.mobile"

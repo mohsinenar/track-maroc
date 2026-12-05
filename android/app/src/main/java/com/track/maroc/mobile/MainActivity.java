@@ -1,4 +1,4 @@
-package com.trackmaroc.mobile;
+package com.track.maroc.mobile;
 
 import com.getcapacitor.BridgeActivity;
 

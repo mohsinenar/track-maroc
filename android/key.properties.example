@@ -1,0 +1,17 @@
+# ==============================================================================
+# Android Release Signing Configuration (key.properties)
+# Copy this file to 'android/key.properties' and fill in your real keystore details.
+# DO NOT COMMIT 'key.properties' TO VERSION CONTROL.
+# ==============================================================================
+
+# Relative to 'android/' directory or absolute path:
+storeFile=../release-upload.keystore
+
+# Keystore password:
+storePassword=your_keystore_password
+
+# Key alias inside the keystore:
+keyAlias=trackmaroc
+
+# Key alias password (often identical to storePassword):
+keyPassword=your_key_password

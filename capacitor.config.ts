@@ -1,7 +1,7 @@
 import type { CapacitorConfig } from '@capacitor/cli';
 
 const config: CapacitorConfig = {
-  appId: 'com.trackmaroc.mobile',
+  appId: 'com.track.maroc.mobile',
   appName: 'TrackMaroc',
   webDir: 'dist',
   android: {

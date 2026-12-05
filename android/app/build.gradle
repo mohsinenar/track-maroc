@@ -1,14 +1,52 @@
 apply plugin: 'com.android.application'
 
+ext.keyProperties = new Properties()
+def keyPropertiesFile = rootProject.file('key.properties')
+if (!keyPropertiesFile.exists()) {
+    keyPropertiesFile = file('key.properties')
+}
+if (keyPropertiesFile.exists()) {
+    ext.keyProperties.load(new FileInputStream(keyPropertiesFile))
+}
+
+def resolveConfigValue(String key, String envKey = null) {
+    if (project.hasProperty(key)) return project.property(key).toString()
+    if (envKey && System.getenv(envKey)) return System.getenv(envKey)
+    if (System.getenv(key)) return System.getenv(key)
+    if (ext.keyProperties.containsKey(key)) return ext.keyProperties.getProperty(key)
+    return null
+}
+
+def resolveStoreFile(String storeFilePath) {
+    if (!storeFilePath) return null
+    def f = file(storeFilePath)
+    if (f.exists()) return f
+    f = rootProject.file(storeFilePath)
+    if (f.exists()) return f
+    f = rootProject.file("../" + storeFilePath)
+    if (f.exists()) return f
+    return null
+}
+
+def getCustomVersionCode() {
+    def code = resolveConfigValue('appVersionCode', 'APP_VERSION_CODE') ?: resolveConfigValue('versionCode')
+    return code ? code.toInteger() : 1
+}
+
+def getCustomVersionName() {
+    def name = resolveConfigValue('appVersionName', 'APP_VERSION_NAME') ?: resolveConfigValue('versionName')
+    return name ?: "1.0"
+}
+
 android {
-    namespace "com.trackmaroc.mobile"
+    namespace "com.track.maroc.mobile"
     compileSdk rootProject.ext.compileSdkVersion
     defaultConfig {
-        applicationId "com.trackmaroc.mobile"
+        applicationId "com.track.maroc.mobile"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 1
-        versionName "1.0"
+        versionCode getCustomVersionCode()
+        versionName getCustomVersionName()
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
@@ -16,8 +54,26 @@ android {
             ignoreAssetsPattern '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
         }
     }
+    signingConfigs {
+        release {
+            def storeFilePath = resolveConfigValue('RELEASE_STORE_FILE', 'KEYSTORE_PATH') ?: resolveConfigValue('storeFile')
+            def storeFileObj = resolveStoreFile(storeFilePath)
+            if (storeFileObj) {
+                storeFile storeFileObj
+                storePassword resolveConfigValue('RELEASE_STORE_PASSWORD', 'KEYSTORE_PASSWORD') ?: resolveConfigValue('storePassword')
+                keyAlias resolveConfigValue('RELEASE_KEY_ALIAS', 'KEY_ALIAS') ?: resolveConfigValue('keyAlias')
+                def keyPass = resolveConfigValue('RELEASE_KEY_PASSWORD', 'KEY_PASSWORD') ?: resolveConfigValue('keyPassword')
+                keyPassword keyPass ?: (resolveConfigValue('RELEASE_STORE_PASSWORD', 'KEYSTORE_PASSWORD') ?: resolveConfigValue('storePassword'))
+            }
+        }
+    }
     buildTypes {
         release {
+            def storeFilePath = resolveConfigValue('RELEASE_STORE_FILE', 'KEYSTORE_PATH') ?: resolveConfigValue('storeFile')
+            def storeFileObj = resolveStoreFile(storeFilePath)
+            if (storeFileObj) {
+                signingConfig signingConfigs.release
+            }
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
         }

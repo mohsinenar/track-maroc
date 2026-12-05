@@ -30,3 +30,12 @@ npm-debug.log*
 /platforms
 /plugins
 /www
+/release
+/build-output
+*.keystore
+*.jks
+key.properties
+
+.env.local
+.env.production
+track.zip

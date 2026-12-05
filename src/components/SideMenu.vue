@@ -68,6 +68,7 @@ import {
 import { authService } from '@/services/authService';
 
 import { PushNotifications } from '@capacitor/push-notifications';
+import { unregisterDeviceToken } from '@/services/convexNotifications';
 
 const route = useRoute();
 const router = useRouter();
@@ -95,6 +96,11 @@ const closeMenu = () => {
 };
 
 const logout = async () => {
+  try {
+    await unregisterDeviceToken();
+  } catch (err) {
+    console.error('Échec de la désinscription des notifications :', err);
+  }
   await PushNotifications.removeAllListeners();
   await authService.logout(); // If you have a logout method
   router.replace('/login');

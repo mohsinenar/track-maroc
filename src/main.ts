@@ -5,6 +5,9 @@ import router from './router';
 import { IonicVue} from '@ionic/vue';
 import { createPinia } from 'pinia';
 import { App as AppSys } from '@capacitor/app';
+import { Capacitor } from '@capacitor/core';
+import initializePush from './services/pushNotificationService';
+import { authService } from './services/authService';
 
 /* Core CSS required for Ionic components to work properly */
 import '@ionic/vue/css/core.css';
@@ -35,6 +38,8 @@ import '@ionic/vue/css/palettes/dark.system.css';
 /* Theme variables */
 import './theme/variables.css';
 import closeAllOverlays from './utils/navigationUtils';
+import cookieConsentManager from './utils/cookieConsent';
+void cookieConsentManager;
 
 const pinia = createPinia();
 
@@ -48,8 +53,13 @@ const app = createApp(App)
   .use(pinia)
   .use(router);
 
-router.isReady().then(() => {
+router.isReady().then(async () => {
   app.mount('#app');
+
+  // Re-register push token for users who are already logged in
+  if (Capacitor.isNativePlatform() && (await authService.isAuthenticated())) {
+    initializePush(router).catch((err) => console.error('Push init failed at startup', err));
+  }
 });
 
 

@@ -6,6 +6,7 @@ import {
 } from '@capacitor/push-notifications';
 import { apiClient } from './apiClient';
 import { authService } from './authService';
+import { registerDeviceToken } from './convexNotifications';
 import closeAllOverlays from '@/utils/navigationUtils';
 import { useEventStore } from '@/stores/eventStore';
 
@@ -28,21 +29,23 @@ export default async function initializePush(router: any) {
       console.log('Push registration success, token: ' + token.value);
 
       try {
-        let authToken = await authService.getToken();
-        const res = await apiClient.post(
-          `/fcm_token?user_api_hash=${encodeURIComponent(authToken)}`,
-          { token: token.value  }
+        const authToken = await authService.getToken();
+        await apiClient.post(
+          `/fcm_token?user_api_hash=${encodeURIComponent(authToken ?? '')}`,
+          { token: token.value }
         );
-        try {
-          const userEmail = await authService.getEmail(); // Assuming this method exists
-          const emailTokenUrl = `https://notification.m2webgps.com/email_tokens.php?action=register&email=${encodeURIComponent(userEmail)}&token=${encodeURIComponent(token.value)}`;
-          const emailTokenRes = await fetch(emailTokenUrl);
-          console.log('Email token registration success:', await emailTokenRes.text());
-        } catch (emailErr) {
-          console.error('Échec de l\'enregistrement du jeton e-mail :', emailErr);
-        }
       } catch (err) {
         console.error('Échec de l\'envoi du token FCM au backend', err);
+      }
+
+      try {
+        const userEmail = await authService.getEmail();
+        if (userEmail) {
+          await registerDeviceToken(userEmail, token.value);
+          console.log('Convex token registration success');
+        }
+      } catch (err) {
+        console.error('Échec de l\'enregistrement du jeton sur Convex :', err);
       }
     }
   );

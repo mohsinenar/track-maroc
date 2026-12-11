@@ -38,8 +38,6 @@ import '@ionic/vue/css/palettes/dark.system.css';
 /* Theme variables */
 import './theme/variables.css';
 import closeAllOverlays from './utils/navigationUtils';
-import cookieConsentManager from './utils/cookieConsent';
-void cookieConsentManager;
 
 const pinia = createPinia();
 

@@ -1,7 +1,7 @@
 {
   "name": "app",
   "private": true,
-  "version": "0.0.1",
+  "version": "1.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -9,16 +9,18 @@
     "preview": "vite preview",
     "test:e2e": "cypress run",
     "test:unit": "vitest",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "ios:sync": "node scripts/sync-ios-version.mjs && npx cap sync ios"
   },
   "dependencies": {
+    "@capacitor-firebase/messaging": "^7.5.0",
     "@capacitor/android": "7.2.0",
     "@capacitor/app": "^7.0.1",
     "@capacitor/core": "^7.2.0",
     "@capacitor/haptics": "7.0.1",
+    "@capacitor/ios": "7.2.0",
     "@capacitor/keyboard": "7.0.1",
     "@capacitor/preferences": "^7.0.1",
-    "@capacitor/push-notifications": "^7.0.2",
     "@capacitor/status-bar": "7.0.1",
     "@ionic/vue": "8.6.4",
     "@ionic/vue-router": "8.6.4",
@@ -26,6 +28,7 @@
     "axios": "^1.8.4",
     "convex": "^1.51.1",
     "date-fns": "^4.1.0",
+    "firebase": "^11.10.0",
     "firebase-admin": "^14.5.1",
     "gaugeJS": "^1.3.9",
     "ionicons": "^7.0.0",

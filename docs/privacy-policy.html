@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Politique de confidentialité – TrackMaroc</title>
+  <style>
+    :root { color-scheme: light dark; --accent: #d32f2f; --muted: #6b7280; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; line-height: 1.6;
+           max-width: 760px; margin: 0 auto; padding: 24px 20px 64px; }
+    h1 { font-size: 1.8rem; margin-bottom: 0.2rem; }
+    h2 { font-size: 1.2rem; margin-top: 2rem; border-bottom: 2px solid var(--accent); padding-bottom: 4px; }
+    .updated { color: var(--muted); margin-top: 0; }
+    table { border-collapse: collapse; width: 100%; font-size: 0.95rem; }
+    th, td { border: 1px solid #d1d5db; padding: 8px; text-align: left; vertical-align: top; }
+    th { background: rgba(127,127,127,0.12); }
+    a { color: var(--accent); }
+    /* TODO markers: replace every highlighted value before publishing, then delete this rule's usage. */
+    mark { background: #fde047; color: #000; padding: 0 3px; }
+  </style>
+</head>
+<body>
+  <h1>Politique de confidentialité</h1>
+  <p class="updated">Application mobile TrackMaroc – dernière mise à jour : <mark>[JJ/MM/AAAA]</mark></p>
+
+  <p>
+    La présente politique explique quelles données personnelles sont traitées lorsque vous utilisez
+    l'application mobile <strong>TrackMaroc</strong> (Android et iOS), pourquoi elles le sont, et quels sont vos droits.
+  </p>
+
+  <h2>1. Responsable du traitement</h2>
+  <p>
+    <mark>[Raison sociale de la société]</mark>, <mark>[forme juridique]</mark>,
+    <mark>[adresse du siège]</mark>, Maroc<br />
+    RC : <mark>[numéro]</mark> – ICE : <mark>[numéro]</mark><br />
+    Contact : <mark>[adresse e-mail de contact]</mark> – WhatsApp : +212 662 244 939
+  </p>
+  <p>
+    Les données sont traitées conformément à la loi n° 09-08 relative à la protection des personnes physiques
+    à l'égard du traitement des données à caractère personnel.
+    <mark>[Numéro de déclaration / autorisation CNDP, le cas échéant]</mark>
+  </p>
+
+  <h2>2. Qui peut utiliser l'application</h2>
+  <p>
+    L'application est réservée aux clients du service de géolocalisation de véhicules TrackMaroc.
+    Les comptes sont créés par TrackMaroc ou par votre revendeur ; il n'est pas possible de créer un compte
+    depuis l'application.
+  </p>
+
+  <h2>3. Données traitées</h2>
+  <table>
+    <thead>
+      <tr><th>Donnée</th><th>Origine</th><th>Finalité</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Adresse e-mail et mot de passe</td>
+        <td>Saisis par vous à la connexion</td>
+        <td>Vous authentifier auprès du serveur de géolocalisation. Le mot de passe n'est pas conservé sur le téléphone.</td>
+      </tr>
+      <tr>
+        <td>Adresse du serveur et jeton de session</td>
+        <td>Saisie à la connexion / renvoyé par le serveur</td>
+        <td>Rester connecté. Conservés uniquement sur votre téléphone et supprimés à la déconnexion (jeton).</td>
+      </tr>
+      <tr>
+        <td>Positions, trajets, vitesse, historique et événements de vos véhicules</td>
+        <td>Boîtiers GPS installés dans vos véhicules</td>
+        <td>Afficher la carte, la liste des véhicules, l'historique, les rapports et les alertes.</td>
+      </tr>
+      <tr>
+        <td>Informations sur les véhicules et abonnements (nom, numéro de carte SIM, dates d'expiration)</td>
+        <td>Votre compte sur le serveur</td>
+        <td>Afficher vos véhicules et l'état de vos abonnements.</td>
+      </tr>
+      <tr>
+        <td>Paramètres d'alertes</td>
+        <td>Configurés par vous dans l'application</td>
+        <td>Déclencher les alertes demandées (excès de vitesse, etc.).</td>
+      </tr>
+      <tr>
+        <td>Jeton de notification de l'appareil, associé à votre e-mail</td>
+        <td>Généré par Firebase Cloud Messaging sur votre téléphone</td>
+        <td>Vous envoyer les notifications d'alerte. Il est supprimé à la déconnexion ou lorsqu'il n'est plus valide.</td>
+      </tr>
+    </tbody>
+  </table>
+  <p>
+    L'application <strong>n'utilise pas la localisation de votre téléphone</strong> : les positions affichées
+    proviennent des boîtiers GPS de vos véhicules. L'application ne contient ni publicité, ni outil d'analyse
+    d'audience, et ne vous suit pas à travers d'autres applications ou sites.
+  </p>
+  <p>
+    Les commandes envoyées aux boîtiers par SMS sont envoyées par l'application SMS de votre téléphone ;
+    TrackMaroc ne reçoit pas le contenu de ces SMS.
+  </p>
+
+  <h2>4. Destinataires et sous-traitants</h2>
+  <p>Vos données ne sont jamais vendues. Elles sont accessibles uniquement :</p>
+  <ul>
+    <li>au personnel de TrackMaroc et, le cas échéant, à votre revendeur, pour assurer le service et le support ;</li>
+    <li>à l'hébergeur du serveur de géolocalisation : <mark>[nom de l'hébergeur et pays]</mark> ;</li>
+    <li>à <strong>Google (Firebase Cloud Messaging)</strong>, pour acheminer les notifications ;</li>
+    <li>à <strong>Convex</strong>, qui conserve le jeton de notification associé à votre e-mail pour envoyer les alertes ;</li>
+    <li>au fournisseur des fonds de carte, qui reçoit les zones de carte affichées et l'adresse IP de votre téléphone ;</li>
+    <li>aux autorités, uniquement lorsque la loi l'exige.</li>
+  </ul>
+  <p>
+    Certains de ces prestataires (Google, Convex) hébergent les données hors du Maroc, notamment
+    aux États-Unis ou dans l'Union européenne.
+  </p>
+
+  <h2>5. Durée de conservation</h2>
+  <ul>
+    <li>Données du compte : pendant toute la durée de votre abonnement, puis <mark>[durée]</mark> après sa fin.</li>
+    <li>Historique des positions et des événements : <mark>[durée, par ex. 12 mois]</mark>.</li>
+    <li>Jeton de notification : jusqu'à la déconnexion, à la suppression du compte ou à son expiration.</li>
+    <li>Données stockées sur le téléphone : jusqu'à la déconnexion ou la désinstallation de l'application.</li>
+  </ul>
+
+  <h2>6. Sécurité</h2>
+  <p>
+    Nous mettons en œuvre des mesures techniques et organisationnelles raisonnables pour protéger vos données
+    contre l'accès, la modification ou la divulgation non autorisés.
+  </p>
+
+  <h2>7. Vos droits</h2>
+  <p>
+    Conformément à la loi n° 09-08, vous disposez d'un droit d'accès, de rectification et d'opposition, pour des
+    motifs légitimes, au traitement de vos données. Pour exercer ces droits, contactez-nous à
+    <mark>[adresse e-mail de contact]</mark> ou par WhatsApp au +212 662 244 939.
+    Vous pouvez également saisir la Commission Nationale de contrôle de la protection des Données à caractère
+    Personnel (CNDP) – <a href="https://www.cndp.ma">www.cndp.ma</a>.
+  </p>
+
+  <h2>8. Suppression du compte</h2>
+  <p>
+    Dans l'application, ouvrez le menu puis choisissez <strong>« Supprimer mon compte »</strong> : une demande
+    est envoyée au support TrackMaroc. Vous pouvez aussi écrire à <mark>[adresse e-mail de contact]</mark>.
+    Votre compte et les données associées sont supprimés sous <mark>[délai, par ex. 30 jours]</mark>, sauf
+    obligation légale de conservation.
+  </p>
+
+  <h2>9. Enfants</h2>
+  <p>L'application est destinée aux professionnels et aux adultes. Elle ne s'adresse pas aux enfants de moins de 16 ans.</p>
+
+  <h2>10. Modifications</h2>
+  <p>
+    Nous pouvons mettre à jour cette politique. La date de dernière mise à jour figure en haut de cette page.
+    En cas de changement important, nous vous en informerons dans l'application ou par e-mail.
+  </p>
+</body>
+</html>

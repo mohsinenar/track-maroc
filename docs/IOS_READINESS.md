@@ -32,7 +32,7 @@ _Last reviewed: 2026-12-05_
 - [ ] Get an Apple Developer account as an **Organization**, plus access to a Mac or a cloud Mac service.
 - [ ] Enable HTTPS on `trackmaroc.com`.
 - [ ] Create a demo account with at least one vehicle that sends live data.
-- [ ] Publish a privacy policy page.
+- [ ] Publish a privacy policy page. _Draft in `docs/privacy-policy.html`: fill in the highlighted placeholders, then upload it to `https://trackmaroc.com/privacy`._
 
 ### Phase 1: Code changes (can be done on Linux) — done 2026-12-11
 - [x] Add `@capacitor/ios` and generate the `ios/` project.

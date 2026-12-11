@@ -14,9 +14,17 @@
             <ion-icon :icon="item.icon" slot="start"></ion-icon>
             <ion-label>{{ item.title }}</ion-label>
           </ion-item>
-          <ion-item lines="full">
+          <ion-item lines="full" button @click="openWhatsApp">
             <ion-icon :icon="logoWhatsapp" slot="start"></ion-icon>
-            <ion-label @click="openWhatsApp">Support</ion-label>
+            <ion-label>Support</ion-label>
+          </ion-item>
+          <ion-item lines="full" button @click="openPrivacyPolicy">
+            <ion-icon :icon="shieldCheckmarkOutline" slot="start"></ion-icon>
+            <ion-label>Politique de confidentialité</ion-label>
+          </ion-item>
+          <ion-item lines="full" button @click="requestAccountDeletion">
+            <ion-icon :icon="trashOutline" slot="start" color="danger"></ion-icon>
+            <ion-label>Supprimer mon compte</ion-label>
           </ion-item>
         </ion-list>
       </ion-content>
@@ -45,37 +53,63 @@ import {
   IonMenu,
   IonTitle,
   IonToolbar,
+  alertController,
   menuController,
 } from '@ionic/vue';
 import {
-  codeOutline,
   codeSharp,
-  homeOutline,
   homeSharp,
-  listOutline,
   listSharp,
   logOutOutline,
   logoWhatsapp,
   map,
-  mapOutline,
   mapSharp,
-  notificationsOutline,
   notificationsSharp,
+  shieldCheckmarkOutline,
   syncCircleSharp,
-  timeOutline,
-  timeSharp
+  timeSharp,
+  trashOutline
 } from 'ionicons/icons';
 import { authService } from '@/services/authService';
 
-import { PushNotifications } from '@capacitor/push-notifications';
+import { Capacitor } from '@capacitor/core';
+import { stopPushListeners } from '@/services/pushNotificationService';
 import { unregisterDeviceToken } from '@/services/convexNotifications';
+import { PRIVACY_POLICY_URL, whatsAppSupportUrl } from '@/config/appConfig';
 
 const route = useRoute();
 const router = useRouter();
 const openWhatsApp = () => {
-  const phoneNumber = '212662244939'; // Replace with the actual phone number
-  const url = `https://wa.me/${phoneNumber}?text=`;
-  window.open(url, '_blank');
+  window.open(whatsAppSupportUrl(), '_blank');
+};
+
+const openPrivacyPolicy = () => {
+  window.open(PRIVACY_POLICY_URL, '_blank');
+};
+
+// Accounts are created by dealers, so deletion goes through support
+// (App Store guideline 5.1.1(v) requires an in-app way to start it).
+const requestAccountDeletion = async () => {
+  const email = await authService.getEmail();
+  const alert = await alertController.create({
+    header: 'Supprimer mon compte',
+    message:
+      'Votre compte a été créé par votre revendeur. Envoyez une demande au support TrackMaroc ' +
+      'pour supprimer votre compte et les données associées.',
+    buttons: [
+      { text: 'Annuler', role: 'cancel' },
+      {
+        text: 'Envoyer la demande',
+        handler: () => {
+          const message =
+            'Bonjour, je souhaite supprimer mon compte TrackMaroc et les données associées.' +
+            (email ? ` Email du compte : ${email}` : '');
+          window.open(whatsAppSupportUrl(message), '_blank');
+        },
+      },
+    ],
+  });
+  await alert.present();
 };
 const menuItems = [
   { title: 'Accueil', path: '/home', icon: homeSharp },
@@ -101,7 +135,9 @@ const logout = async () => {
   } catch (err) {
     console.error('Échec de la désinscription des notifications :', err);
   }
-  await PushNotifications.removeAllListeners();
+  if (Capacitor.isNativePlatform()) {
+    await stopPushListeners().catch((err) => console.error(err));
+  }
   await authService.logout(); // If you have a logout method
   router.replace('/login');
   menuController.close();

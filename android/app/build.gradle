@@ -35,7 +35,14 @@ def getCustomVersionCode() {
 
 def getCustomVersionName() {
     def name = resolveConfigValue('appVersionName', 'APP_VERSION_NAME') ?: resolveConfigValue('versionName')
-    return name ?: "1.0"
+    if (name) return name
+    // Fall back to package.json, the single version source shared with iOS and the login screen.
+    def pkg = rootProject.file('../package.json')
+    if (pkg.exists()) {
+        def version = new groovy.json.JsonSlurper().parse(pkg).version
+        if (version) return version.toString()
+    }
+    return "1.0"
 }
 
 android {

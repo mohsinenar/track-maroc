@@ -1,3 +1,4 @@
+/// <reference types="@capacitor-firebase/messaging" />
 import type { CapacitorConfig } from '@capacitor/cli';
 
 const config: CapacitorConfig = {
@@ -9,7 +10,8 @@ const config: CapacitorConfig = {
     backgroundColor: '#ffffff',
   },
   plugins: {
-    PushNotifications: {
+    FirebaseMessaging: {
+      // iOS only: show alarms (with sound) while the app is open.
       presentationOptions: ['badge', 'sound', 'alert'],
     },
   },

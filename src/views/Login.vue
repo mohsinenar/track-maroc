@@ -48,16 +48,18 @@
         <p class="error-message" v-if="error">{{ error }}</p>
       </form>
 
-      <p class="version-info">v1.0.0</p>
+      <p class="version-info" v-if="appVersion">v{{ appVersion }}</p>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue';
+import { onMounted, ref } from 'vue';
 import { useRouter } from 'vue-router';
+import { Capacitor } from '@capacitor/core';
 import { authService } from '@/services/authService';
 import initializePush from '@/services/pushNotificationService';
+import { getAppVersion } from '@/utils/appVersion';
 import ParkingIcon from '@/assets/icons/geotrack-logo.png?url';
 
 const email = ref('');
@@ -66,6 +68,11 @@ const server = ref('trackmaroc.com');
 const error = ref('');
 const isLoading = ref(false);
 const router = useRouter();
+const appVersion = ref('');
+
+onMounted(async () => {
+  appVersion.value = await getAppVersion();
+});
 
 const handleLogin = async () => {
   error.value = '';
@@ -78,7 +85,10 @@ const handleLogin = async () => {
       password: password.value
     });
 
-    await initializePush(router);
+    if (Capacitor.isNativePlatform()) {
+      // A push setup failure must not block the login itself.
+      initializePush(router).catch((err) => console.error('Push init failed after login', err));
+    }
     router.push('/home');
   } catch (err: any) {
     error.value = err?.message || 'La connexion a échoué. Veuillez vérifier vos identifiants.';

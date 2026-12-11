@@ -34,14 +34,19 @@ _Last reviewed: 2026-12-05_
 - [ ] Create a demo account with at least one vehicle that sends live data.
 - [ ] Publish a privacy policy page.
 
-### Phase 1: Code changes (can be done on Linux)
-- [ ] Add `@capacitor/ios` and generate the `ios/` project.
-- [ ] Replace the push plugin with `@capacitor-firebase/messaging` and adapt `src/services/pushNotificationService.ts`. Android behaviour stays the same.
-- [ ] Add the iOS sound settings in `convex/push.ts` and deploy them.
-- [ ] Delete the placeholder compliance code. Add a privacy policy link and a "delete account" link to the side menu.
-- [ ] Set up `Info.plist` (network exception, push, background modes) and `PrivacyInfo.xcprivacy`.
-- [ ] Make the version shown on screen match the build version, and generate the iOS icons and splash screens.
+### Phase 1: Code changes (can be done on Linux) — done 2026-12-11
+- [x] Add `@capacitor/ios` and generate the `ios/` project.
+- [x] Replace the push plugin with `@capacitor-firebase/messaging` and adapt `src/services/pushNotificationService.ts`. Android behaviour stays the same. The `AppDelegate.swift` forwarding methods the plugin needs are in place.
+- [ ] Add the iOS sound settings in `convex/push.ts` and deploy them. _The code change is done; it still has to be deployed with `npx convex deploy`._
+- [x] Delete the placeholder compliance code. Add a privacy policy link and a "delete account" link to the side menu. _The link points to `https://trackmaroc.com/privacy` unless `VITE_PRIVACY_POLICY_URL` is set; that page still has to exist (Phase 0). "Supprimer mon compte" sends a prefilled WhatsApp request to support._
+- [x] Set up `Info.plist` (network exception, push, background modes) and `PrivacyInfo.xcprivacy`. _Also added `App.entitlements` (push) and `ITSAppUsesNonExemptEncryption = NO`._
+- [x] Make the version shown on screen match the build version, and generate the iOS icons and splash screens. _`package.json` `version` (now `1.0.0`) is the single source. Android: `build.sh` and the Gradle fallback read it. iOS: `npm run ios:sync` writes it to Xcode. The login screen shows the installed build's version. The iOS icon is the same "G" icon Android shows (`assets/icon-foreground.png`)._
 - [ ] Optional: switch the map tiles to a licensed provider.
+
+#### Notes for the first Mac build
+- `GoogleService-Info.plist` is already referenced in the Xcode project but the file does not exist yet: download it in Phase 2 and save it as `ios/App/App/GoogleService-Info.plist`. Until then the Xcode build fails with "file not found". That is deliberate: without it the Firebase plugin would crash the app at launch.
+- CocoaPods could not run on Linux. On the Mac run `npm ci`, then `npm run ios:sync` (it runs `pod install`), then open `ios/App/App.xcworkspace` (not the `.xcodeproj`).
+- `npm run ios:sync` sets the build number to the git commit count. Pass `node scripts/sync-ios-version.mjs --build <n>` to choose it; each TestFlight upload needs a higher number.
 
 ### Phase 2: Firebase and Apple setup
 - [ ] Register an iOS app in Firebase with bundle ID `com.track.maroc.mobile` and download `GoogleService-Info.plist`.

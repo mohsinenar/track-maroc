@@ -69,8 +69,6 @@ export const sendForWebhook = internalAction({
         body: parseMessage(body),
       },
       data: flattenData(body),
-      // iOS plays no sound unless the APNs payload asks for one.
-      apns: { payload: { aps: { sound: "default" } } },
     });
 
     const dead: string[] = [];
